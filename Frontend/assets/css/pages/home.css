@@ -1754,3 +1754,64 @@ body.theme-dark #portalSection .home-portal-btn-technician:focus-visible {
     min-height: 100%;
   }
 }
+
+
+/* =========================================================
+   PORTAL — fondo full-bleed y modo claro menos brillante
+   ui.css aplica zoom: .85 al documento; compensamos el alto
+   para que el portal cubra el viewport físico completo.
+   ========================================================= */
+#portalSection.home-portal {
+  height: calc(100dvh / .85) !important;
+  min-height: calc(100dvh / .85) !important;
+  max-height: none !important;
+}
+#portalSection .home-auth-bg {
+  background-image: url("../../img/portal-taller.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* En claro se conserva la misma foto; solo se suaviza el contraste. */
+body.theme-light #portalSection .home-auth-bg {
+  background-color: #cbd5df !important;
+  background-image: url("../../img/portal-taller.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+body.theme-light #portalSection .home-auth-bg::before {
+  background:
+    linear-gradient(100deg, rgba(232,237,241,.58), rgba(224,231,237,.48) 50%, rgba(232,237,241,.58)),
+    linear-gradient(180deg, rgba(230,235,240,.22), rgba(205,215,224,.30)) !important;
+}
+body.theme-light #portalSection .home-auth-bg::after {
+  opacity: .82;
+}
+body.theme-light #portalSection .home-portal-card {
+  background: rgba(248,249,250,.88) !important;
+  border-color: rgba(255,255,255,.78) !important;
+  box-shadow: 0 14px 34px rgba(25,35,45,.13), inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+body.theme-light #portalSection .home-portal-header {
+  background: rgba(245,247,249,.48);
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 1rem;
+  padding: .65rem 1.1rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+body.theme-light #portalSection .home-portal-title {
+  color: #20252b !important;
+}
+body.theme-light #portalSection .home-portal-subtitle {
+  color: #48515a !important;
+}
+@media (max-width: 767.98px) {
+  #portalSection.home-portal {
+    height: auto !important;
+    min-height: calc(100dvh / .85) !important;
+    max-height: none !important;
+  }
+}
