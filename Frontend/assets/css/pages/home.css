@@ -2253,3 +2253,78 @@ body:not(.theme-light) #appHeader .home-header-eyebrow{color:#f4f4f5!important}
 body:not(.theme-light) #appHeader .home-header-btn{background:#292d34;border-color:#3b4048;color:#f4f4f5}
 body:not(.theme-light) #appHeader .home-header-btn:hover{background:#383b40;border-color:#ffdc16}
 
+
+
+/* ===== Corrección de encuadre y proporciones del panel Empresa ===== */
+@media (min-width:768px){
+  html,body{max-width:100%;overflow-x:hidden}
+  body:has(#appSection:not(.hidden)) main{
+    box-sizing:border-box!important;display:block!important;
+    width:auto!important;max-width:none!important;min-width:0!important;
+    margin:0 0 0 224px!important;padding:22px 28px!important;
+    overflow-x:clip!important;
+  }
+  body.sidebar-collapsed:has(#appSection:not(.hidden)) main{
+    margin-left:72px!important;padding-left:24px!important;padding-right:24px!important;
+  }
+  body:has(#appSection:not(.hidden)) #appSection{
+    box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+    min-height:calc(100vh - 80px);overflow:visible;
+  }
+  body:has(#appSection:not(.hidden)) #companySidebar{
+    box-sizing:border-box!important;top:80px!important;bottom:0!important;
+    height:calc(100vh - 80px)!important;overflow:hidden!important;
+  }
+  #companySidebar .company-sidebar-logo{
+    width:104px!important;height:42px!important;max-width:104px!important;
+    object-fit:contain!important;flex:0 0 104px!important;
+  }
+  #companySidebar .company-sidebar-nav{min-width:0!important}
+  #companySidebar .sidebar-nav-tab{box-sizing:border-box!important;min-width:0!important}
+  #appSection #tab-home{width:100%;min-width:0}
+  #appSection #tab-home>.flex.items-center.justify-center{
+    box-sizing:border-box;width:100%;min-height:calc(100vh - 124px)!important;
+    padding:18px 12px!important;
+  }
+  #appSection #tab-home .home-welcome-card{
+    box-sizing:border-box!important;width:100%!important;max-width:660px!important;
+    min-width:0!important;margin:0 auto!important;
+  }
+}
+#appSection #tab-home .home-welcome-icon-ring{
+  box-sizing:border-box!important;display:flex!important;
+  width:64px!important;min-width:64px!important;max-width:64px!important;
+  height:64px!important;min-height:64px!important;max-height:64px!important;
+  flex:0 0 64px!important;aspect-ratio:1/1!important;
+  border-radius:50%!important;padding:0!important;align-self:center!important;
+}
+#appSection #tab-home .home-welcome-icon-ring svg{
+  display:block!important;width:30px!important;height:30px!important;
+  min-width:30px!important;max-width:30px!important;flex:0 0 30px!important;
+}
+#appSection #tab-home .home-welcome-card>.relative.z-10{width:100%;min-width:0}
+#appSection #tab-home .home-welcome-divider.grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%;min-width:0;
+}
+#appSection #tab-home .home-welcome-divider.grid>a{min-width:0;box-sizing:border-box}
+body:not(.theme-light) #companySidebar{
+  background:#202329!important;color:#f4f4f5!important;border-right:1px solid #383d45!important;
+}
+body:not(.theme-light) #companySidebar .company-sidebar-brand{border-bottom-color:#383d45!important}
+body:not(.theme-light) #companySidebar .company-sidebar-label{color:#a7abb3!important}
+body:not(.theme-light) #companySidebar .sidebar-nav-tab{color:#e5e7eb!important}
+body:not(.theme-light) #companySidebar .sidebar-nav-tab:hover{background:rgba(255,220,22,.12)!important;color:#fff!important}
+body:not(.theme-light) #companySidebar .sidebar-nav-tab.active{background:#ffdc16!important;color:#252525!important}
+body:not(.theme-light) #companySidebar .company-sidebar-logo{content:url("../../lightlogo.png")!important}
+body.theme-light #companySidebar{
+  background:#fff!important;color:#252932!important;border-right:1px solid #e7e8eb!important;
+}
+body.theme-light #companySidebar .sidebar-nav-tab{color:#343941!important}
+body.theme-light #companySidebar .sidebar-nav-tab.active{background:#ffdc16!important;color:#252525!important}
+body.theme-light #companySidebar .company-sidebar-logo{content:url("../../darklogo.png")!important}
+@media(max-width:767px){
+  html,body{max-width:100%;overflow-x:hidden}
+  #appSection,#appSection #tab-home{width:100%;max-width:100%;min-width:0}
+  #appSection #tab-home .home-welcome-icon-ring{width:60px!important;height:60px!important;min-width:60px!important;max-width:60px!important;min-height:60px!important;max-height:60px!important;flex-basis:60px!important}
+}
