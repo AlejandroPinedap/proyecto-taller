@@ -1835,3 +1835,55 @@ body.theme-dark #portalSection .home-portal-title {
 body.theme-dark #portalSection .home-portal-subtitle {
   color: rgba(245,248,252,.86) !important;
 }
+
+
+/* Selector de tema integrado al lenguaje visual industrial del portal. */
+#portalSection .home-auth-theme-btn {
+  top: 1.35rem !important;
+  right: 1.5rem !important;
+  width: 3.15rem !important;
+  min-width: 3.15rem !important;
+  height: 3.15rem !important;
+  min-height: 3.15rem !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1px solid rgba(255,255,255,.34) !important;
+  border-radius: 1rem !important;
+  background: rgba(30,35,42,.42) !important;
+  color: #fff !important;
+  font-size: 1.25rem !important;
+  line-height: 1 !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.16) !important;
+  backdrop-filter: blur(14px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+#portalSection .home-auth-theme-btn:hover {
+  transform: translateY(-1px) !important;
+  background: rgba(30,35,42,.62) !important;
+  border-color: rgba(255,196,0,.72) !important;
+  box-shadow: 0 7px 20px rgba(0,0,0,.2), 0 0 0 2px rgba(255,196,0,.12) !important;
+}
+body.theme-light #portalSection .home-auth-theme-btn {
+  background: rgba(248,249,250,.52) !important;
+  color: #24282d !important;
+  border-color: rgba(50,60,70,.18) !important;
+  box-shadow: 0 5px 18px rgba(35,45,55,.10), inset 0 1px 0 rgba(255,255,255,.72) !important;
+}
+body.theme-light #portalSection .home-auth-theme-btn:hover {
+  background: rgba(255,255,255,.76) !important;
+  border-color: rgba(220,25,35,.48) !important;
+  box-shadow: 0 7px 20px rgba(35,45,55,.14), 0 0 0 2px rgba(220,25,35,.08) !important;
+}
+@media (max-width: 620px) {
+  #portalSection .home-auth-theme-btn {
+    top: .8rem !important;
+    right: .8rem !important;
+    width: 2.9rem !important;
+    min-width: 2.9rem !important;
+    height: 2.9rem !important;
+    min-height: 2.9rem !important;
+    border-radius: .85rem !important;
+  }
+}
