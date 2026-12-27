@@ -406,6 +406,7 @@ function setupNavigation() {
 
 function enterApp() {
   sectionLogin?.classList.add('hidden');
+  document.body.classList.remove('company-login-open');
   sectionApp?.classList.remove('hidden');
   appHeader?.classList.remove('hidden');
   portalSection?.classList.add('hidden');
@@ -614,15 +615,36 @@ async function doLogin(isRegister = false) {
 function initializeEventListeners() {
   loginBtn?.addEventListener('click', () => doLogin(false));
   registerBtn?.addEventListener('click', () => doLogin(true));
+  const closeCompanyLogin = () => {
+    sectionLogin?.classList.add('hidden');
+    portalSection?.classList.remove('hidden');
+    portalCompanyBtn?.focus();
+  };
+
   portalCompanyBtn?.addEventListener('click', () => {
-    portalSection?.classList.add('hidden');
+    // El portal permanece visible detrás del modal.
     sectionLogin?.classList.remove('hidden');
-    try {
-      document.getElementById('email')?.focus();
-    } catch {}
-    try {
-      sectionLogin?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch {}
+    document.body.classList.add('company-login-open');
+    window.setTimeout(() => document.getElementById('email')?.focus(), 80);
+  });
+
+  document.getElementById('closeCompanyLogin')?.addEventListener('click', () => {
+    closeCompanyLogin();
+    document.body.classList.remove('company-login-open');
+  });
+
+  sectionLogin?.addEventListener('click', (event) => {
+    if (event.target === sectionLogin) {
+      closeCompanyLogin();
+      document.body.classList.remove('company-login-open');
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && sectionLogin && !sectionLogin.classList.contains('hidden')) {
+      closeCompanyLogin();
+      document.body.classList.remove('company-login-open');
+    }
   });
 }
 
