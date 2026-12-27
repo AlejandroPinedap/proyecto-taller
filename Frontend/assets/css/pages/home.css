@@ -1815,3 +1815,23 @@ body.theme-light #portalSection .home-portal-subtitle {
     max-height: none !important;
   }
 }
+
+
+/* Modo oscuro: encabezado de acceso ligero y translúcido,
+   con el mismo efecto de cristal difuminado del modo claro. */
+body.theme-dark #portalSection .home-portal-header {
+  background: rgba(225,232,240,.12) !important;
+  border: 1px solid rgba(255,255,255,.17) !important;
+  border-radius: 1rem !important;
+  padding: .65rem 1.1rem !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  backdrop-filter: blur(12px) saturate(1.12) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.12) !important;
+}
+body.theme-dark #portalSection .home-portal-title {
+  color: #f7f8fa !important;
+  text-shadow: 0 1px 8px rgba(0,0,0,.16);
+}
+body.theme-dark #portalSection .home-portal-subtitle {
+  color: rgba(245,248,252,.86) !important;
+}
