@@ -153,6 +153,13 @@ document.addEventListener('DOMContentLoaded', ()=>{
   initializeDOMElements();
   initializeEventListeners();
   initializeLogoutListener();
+  // Navegación lateral: estado expandido/contraído controlado por clase CSS.
+  const sidebar = document.getElementById('companySidebar');
+  if (sidebar) {
+    const collapseButton = sidebar.querySelector('.company-sidebar-collapse');
+    collapseButton?.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
+  }
+
   initializeAuth();
   if (!window.MMTheme?.setTheme) applyTheme(detectInitialTheme());
   
