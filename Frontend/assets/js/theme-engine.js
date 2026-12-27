@@ -45,11 +45,10 @@
       btn.setAttribute("aria-label", btn.getAttribute("title"));
     });
 
-    const logo = document.getElementById("brandLogo");
-    if (logo) {
-      const src = isLight ? "assets/darklogo.png" : "assets/lightlogo.png";
-      if (logo.getAttribute("src") !== src) logo.setAttribute("src", src);
-    }
+    const logoSrc = isLight ? "assets/darklogo.png" : "assets/lightlogo.png";
+    document.querySelectorAll("#brandLogo, #portalBrandLogo").forEach((logo) => {
+      if (logo.getAttribute("src") !== logoSrc) logo.setAttribute("src", logoSrc);
+    });
   }
 
   function toggleTheme() {
