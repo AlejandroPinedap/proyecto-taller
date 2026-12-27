@@ -161,10 +161,11 @@
       new MutationObserver(syncLogo).observe(brandLogo, { attributes: true, attributeFilter: ["src"] });
     }
 
-    appSection.classList.remove("sidebar-expanded");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Expandir menú");
-    toggle.title = "Expandir menú";
+    // El menú comienza abierto en escritorio; el usuario puede contraerlo a iconos.
+    appSection.classList.add("sidebar-expanded");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Contraer menú");
+    toggle.title = "Contraer menú";
 
     toggle.addEventListener("click", () => {
       const expanded = appSection.classList.toggle("sidebar-expanded");
