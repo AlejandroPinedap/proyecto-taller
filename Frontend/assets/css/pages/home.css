@@ -2258,15 +2258,22 @@ body.sidebar-collapsed .company-sidebar-footer{justify-content:center;margin-inl
     margin-left:var(--company-sidebar-collapsed);padding-inline:22px;
   }
   body:has(#appSection:not(.hidden)) #appSection{
-    position:relative;isolation:isolate;box-sizing:border-box;
+    position:relative;isolation:isolate;z-index:0;box-sizing:border-box;
     width:100%;max-width:none;min-width:0;min-height:calc(100vh - var(--company-header-height) - 36px);
-    overflow:hidden;background:#f3f5f8;
+    overflow:visible;background:#f3f5f8;
   }
+  /* El fondo queda en una capa positiva controlada; el contenido siempre encima. */
   body:has(#appSection:not(.hidden)) #appSection::before{
-    content:"";position:absolute;z-index:-1;inset:0;
+    content:"";position:absolute;z-index:0;inset:0;
     background-image:linear-gradient(rgba(245,247,250,.91),rgba(245,247,250,.94)),url("../../img/portal-taller.jpg");
     background-size:cover;background-position:center;background-repeat:no-repeat;
     opacity:1;pointer-events:none;
+  }
+  body:has(#appSection:not(.hidden)) #appSection>*{
+    position:relative;z-index:1;
+  }
+  body:has(#appSection:not(.hidden)) #appSection>#modal{
+    position:fixed;z-index:1200;
   }
   #appSection #tab-home{width:100%;min-width:0;min-height:calc(100vh - 92px)}
   #appSection #tab-home>.home-dashboard{
