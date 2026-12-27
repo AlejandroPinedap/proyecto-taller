@@ -2259,7 +2259,7 @@ body.sidebar-collapsed .company-sidebar-footer{justify-content:center;margin-inl
   }
   body:has(#appSection:not(.hidden)) #appSection{
     position:relative;isolation:isolate;box-sizing:border-box;
-    width:100%;max-width:none;min-width:0;min-height:calc(100vh - var(--company-header-height));
+    width:100%;max-width:none;min-width:0;min-height:calc(100vh - var(--company-header-height) - 36px);
     overflow:hidden;background:#f3f5f8;
   }
   body:has(#appSection:not(.hidden)) #appSection::before{
