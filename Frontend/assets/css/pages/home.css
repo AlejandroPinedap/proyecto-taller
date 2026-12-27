@@ -1967,3 +1967,108 @@ body.theme-dark #portalSection .home-auth-theme-btn .theme-choice-sun {
     flex-basis: 2rem;
   }
 }
+
+
+/* =========================================================
+   LOGIN EMPRESA — modal sobre el portal existente
+   ========================================================= */
+#loginSection.home-login {
+  z-index: 1200;
+  isolation: isolate;
+  background: transparent !important;
+}
+#loginSection.home-login[aria-modal="true"] {
+  overscroll-behavior: contain;
+}
+#loginSection.home-login::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(8, 11, 16, .58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#loginSection.home-login .home-auth-bg,
+#loginSection.home-login #themeToggleLogin {
+  display: none !important;
+}
+#loginSection.home-login > .w-full.max-w-md {
+  width: min(100%, 29rem);
+  margin: auto;
+}
+#loginSection.home-login .home-login-card {
+  position: relative;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 1.35rem;
+  background: rgba(25, 29, 36, .88);
+  color: #f8fafc;
+  box-shadow: 0 28px 90px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+}
+body.theme-light #loginSection.home-login .home-login-card {
+  background: rgba(250, 251, 252, .94);
+  border-color: rgba(255,255,255,.78);
+  color: #20252b;
+  box-shadow: 0 28px 80px rgba(20,30,40,.24), inset 0 1px 0 rgba(255,255,255,.95);
+}
+#loginSection.home-login .home-login-title { color: inherit !important; }
+#loginSection.home-login .home-login-subtitle { color: rgba(235,239,244,.72) !important; }
+body.theme-light #loginSection.home-login .home-login-subtitle { color: #5b6570 !important; }
+#loginSection.home-login .home-login-label { color: inherit !important; }
+#loginSection.home-login .home-login-input {
+  color: #f8fafc;
+  background: rgba(10,13,18,.48);
+  border-color: rgba(255,255,255,.18);
+}
+body.theme-light #loginSection.home-login .home-login-input {
+  color: #20252b;
+  background: rgba(255,255,255,.86);
+  border-color: rgba(45,55,65,.18);
+}
+#loginSection.home-login .home-login-btn-primary {
+  color: #171717 !important;
+  background: #ffc400 !important;
+  border: 1px solid #e4b000 !important;
+}
+#loginSection.home-login .home-login-btn-primary:hover {
+  background: #ffd12e !important;
+  box-shadow: 0 0 20px rgba(255,196,0,.25);
+}
+#loginSection.home-login .home-login-btn-secondary {
+  color: inherit !important;
+  background: rgba(130,140,150,.14);
+  border: 1px solid rgba(130,140,150,.34);
+}
+#loginSection.home-login .home-login-forgot { color: #e7b500 !important; }
+#loginSection.home-login .home-company-login-close {
+  position: absolute;
+  top: .85rem;
+  right: .85rem;
+  z-index: 3;
+  width: 2.35rem;
+  height: 2.35rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(140,150,160,.28);
+  border-radius: .75rem;
+  background: rgba(120,130,140,.12);
+  color: inherit;
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease;
+}
+#loginSection.home-login .home-company-login-close:hover {
+  background: rgba(220,25,35,.18);
+  transform: translateY(-1px);
+}
+#loginSection.home-login .home-company-login-close:focus-visible {
+  outline: 3px solid #ffc400;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  #loginSection.home-login { padding: 1rem; }
+  #loginSection.home-login .home-login-card { padding: 1.35rem !important; }
+}
