@@ -1351,3 +1351,776 @@ body.theme-light #tab-home .home-welcome-check {
     box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.1), 0 4px 6px -1px rgba(0, 0, 0, 0.06) !important;
   }
 }
+
+
+/* =========================================================
+   PORTAL DE ACCESO M&M — rediseño visual
+   La fotografía se comparte entre ambos temas; solo cambia
+   la capa de contraste. No afecta login ni panel interno.
+   ========================================================= */
+#portalSection.home-portal {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  padding: clamp(5.5rem, 8vh, 7rem) clamp(1rem, 4vw, 4rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: #111318;
+}
+#portalSection .home-auth-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("../../img/portal-taller.jpg");
+  background-size: cover;
+  background-position: center 52%;
+  background-repeat: no-repeat;
+  transform: scale(1.015);
+}
+#portalSection .home-auth-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  filter: none;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.72), rgba(255,255,255,.56) 48%, rgba(255,255,255,.68)),
+    linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.34));
+}
+#portalSection .home-auth-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  filter: none;
+  background:
+    linear-gradient(135deg, transparent 0 8%, rgba(255,196,0,.98) 8.1% 10.4%, transparent 10.5%),
+    linear-gradient(315deg, transparent 0 5%, rgba(220,25,35,.96) 5.1% 7.2%, transparent 7.3%);
+  opacity: .92;
+  pointer-events: none;
+}
+body.theme-dark #portalSection .home-auth-bg::before {
+  background:
+    linear-gradient(90deg, rgba(8,10,14,.82), rgba(8,10,14,.68) 48%, rgba(8,10,14,.78)),
+    linear-gradient(180deg, rgba(8,10,14,.28), rgba(8,10,14,.44));
+}
+body.theme-dark #portalSection .home-auth-bg::after {
+  background:
+    linear-gradient(135deg, transparent 0 8%, rgba(255,196,0,.98) 8.1% 10.4%, transparent 10.5%),
+    linear-gradient(315deg, transparent 0 5%, rgba(220,25,35,.96) 5.1% 7.2%, transparent 7.3%);
+}
+#portalSection .home-portal-content {
+  max-width: 1320px;
+  margin-inline: auto;
+}
+#portalSection .home-auth-theme-btn {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.5rem;
+  z-index: 5;
+  min-width: 3.2rem;
+  min-height: 3.2rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(15,23,42,.18);
+  border-radius: 999px;
+  background: rgba(255,255,255,.84);
+  color: #111827;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+}
+body.theme-dark #portalSection .home-auth-theme-btn {
+  border-color: rgba(255,255,255,.2);
+  background: rgba(17,19,24,.82);
+  color: #fff;
+}
+#portalSection .home-portal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.8rem, 2vw, 1.5rem);
+  margin: 0 auto clamp(2.25rem, 5vh, 3.5rem);
+  text-align: left;
+}
+#portalSection .home-portal-brand-logo {
+  display: block;
+  width: clamp(4.5rem, 7vw, 6.5rem);
+  height: clamp(4.5rem, 7vw, 6.5rem);
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.12));
+}
+#portalSection .home-portal-heading { min-width: 0; }
+#portalSection .home-portal-title {
+  margin: 0;
+  color: #15171b !important;
+  font-size: clamp(1.8rem, 3vw, 2.65rem);
+  line-height: 1.08;
+  font-weight: 850;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+#portalSection .home-portal-subtitle {
+  margin: .55rem 0 0;
+  color: #343a40 !important;
+  font-size: clamp(.9rem, 1.25vw, 1.05rem);
+}
+#portalSection .home-portal-heading-rule {
+  display: block;
+  width: 8rem;
+  height: 4px;
+  margin-top: .85rem;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#ffc400 0 48%,#df1d2d 48% 100%);
+}
+body.theme-dark #portalSection .home-portal-title { color: #fff !important; }
+body.theme-dark #portalSection .home-portal-subtitle { color: rgba(255,255,255,.86) !important; }
+#portalSection .home-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+#portalSection .home-portal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 17rem;
+  padding: clamp(1.25rem, 2vw, 1.8rem);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 1.35rem;
+  background: rgba(255,255,255,.86);
+  color: #17191d;
+  box-shadow: 0 18px 48px rgba(0,0,0,.17), inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+#portalSection .home-portal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 55px rgba(0,0,0,.22);
+}
+body.theme-dark #portalSection .home-portal-card {
+  border-color: rgba(255,255,255,.14);
+  background: rgba(27,29,34,.88);
+  color: #f8fafc;
+  box-shadow: 0 20px 50px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.07);
+}
+#portalSection .home-portal-card-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 5rem;
+  height: 4.5rem;
+  background: var(--portal-accent);
+  clip-path: polygon(0 0,100% 0,100% 100%);
+}
+#portalSection .home-portal-card--company { --portal-accent: #ffc400; }
+#portalSection .home-portal-card--admin { --portal-accent: #df1d2d; }
+#portalSection .home-portal-card--technician { --portal-accent: #aeb3bb; }
+#portalSection .home-portal-card-head {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin-bottom: 1.15rem;
+}
+#portalSection .home-portal-card-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3.35rem;
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--portal-accent) 24%, white);
+  color: #191b20;
+}
+body.theme-dark #portalSection .home-portal-card-icon {
+  background: color-mix(in srgb, var(--portal-accent) 30%, #24262b);
+  color: #fff;
+}
+#portalSection .home-portal-card-icon svg { width: 1.9rem; height: 1.9rem; }
+#portalSection .home-portal-card-title {
+  margin: 0;
+  color: #17191d !important;
+  font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+  font-weight: 800;
+}
+body.theme-dark #portalSection .home-portal-card-title { color: #fff !important; }
+#portalSection .home-portal-card-text {
+  flex: 1;
+  margin: 0 0 1.5rem;
+  color: #30343a !important;
+  font-size: clamp(.92rem, 1.1vw, 1.02rem);
+  line-height: 1.48;
+}
+body.theme-dark #portalSection .home-portal-card-text { color: #e0e3e8 !important; }
+#portalSection .home-portal-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  width: 100%;
+  min-height: 3.2rem;
+  padding: .8rem 1rem;
+  border-radius: .9rem;
+  font-size: .98rem;
+  line-height: 1.2;
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+#portalSection .home-portal-btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+#portalSection .home-portal-btn:focus-visible,
+#portalSection .home-auth-theme-btn:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+#portalSection .home-portal-btn svg { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; }
+#portalSection .home-portal-arrow { font-size: 1.3rem; line-height: 1; }
+#portalSection .home-portal-btn-company {
+  border: 1px solid #e4b000;
+  background: #ffc400;
+  color: #171717 !important;
+  box-shadow: 0 7px 18px rgba(210,155,0,.24);
+}
+#portalSection .home-portal-btn-admin {
+  border: 1px solid #cf1725;
+  background: #df1d2d;
+  color: #fff !important;
+  box-shadow: 0 7px 18px rgba(190,20,35,.22);
+}
+#portalSection .home-portal-btn-technician {
+  border: 2px solid #df1d2d;
+  background: rgba(255,255,255,.58);
+  color: #17191d !important;
+}
+body.theme-dark #portalSection .home-portal-btn-technician {
+  background: rgba(20,22,27,.75);
+  color: #fff !important;
+}
+@media (max-width: 900px) {
+  #portalSection .home-portal-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #portalSection .home-portal-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  #portalSection.home-portal {
+    padding: 5.5rem 1rem 2rem;
+    overflow: visible;
+  }
+  #portalSection .home-portal-header {
+    flex-direction: column;
+    gap: .65rem;
+    margin-bottom: 1.6rem;
+    text-align: center;
+  }
+  #portalSection .home-portal-brand-logo { width: 4.25rem; height: 4.25rem; }
+  #portalSection .home-portal-heading-rule { margin-inline: auto; }
+  #portalSection .home-portal-title { font-size: 1.7rem; }
+  #portalSection .home-portal-grid { grid-template-columns: 1fr; gap: 1rem; }
+  #portalSection .home-portal-card:last-child { grid-column: auto; }
+  #portalSection .home-portal-card { min-height: 0; padding: 1.25rem; }
+  #portalSection .home-auth-theme-btn { top: .8rem; right: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #portalSection .home-portal-card,
+  #portalSection .home-portal-btn { transition: none; }
+}
+
+
+/* =========================================================
+   AJUSTES FINOS PORTAL — coherencia de color y fondo completo
+   ========================================================= */
+
+/* El portal ocupa el viewport completo y la foto llega hasta abajo. */
+#portalSection.home-portal {
+  position: relative;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #111318 !important;
+}
+#portalSection .home-auth-bg {
+  z-index: 0 !important;
+  inset: 0 !important;
+  transform: none;
+}
+#portalSection .home-portal-content {
+  position: relative;
+  z-index: 2 !important;
+}
+#portalSection .home-auth-theme-btn {
+  z-index: 5 !important;
+}
+
+/* El fondo de la página no deja asomar una franja distinta. */
+body:has(#portalSection:not(.hidden)) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #111318 !important;
+}
+body.theme-light:has(#portalSection:not(.hidden)) {
+  background: #e9eef3 !important;
+}
+
+/* Paleta corporativa fija en ambos temas. */
+#portalSection .home-portal-btn-company,
+body.theme-light #portalSection .home-portal-btn-company {
+  color: #171717 !important;
+  background: #ffc400 !important;
+  border: 1px solid #e4b000 !important;
+  box-shadow: 0 6px 16px rgba(210,155,0,.20) !important;
+}
+#portalSection .home-portal-btn-admin,
+body.theme-light #portalSection .home-portal-btn-admin {
+  color: #fff !important;
+  background: #df1d2d !important;
+  border: 1px solid #c91625 !important;
+  box-shadow: 0 6px 16px rgba(190,20,35,.20) !important;
+}
+#portalSection .home-portal-btn-technician,
+body.theme-light #portalSection .home-portal-btn-technician {
+  color: #17191d !important;
+  background: rgba(255,255,255,.78) !important;
+  border: 1.5px solid #df1d2d !important;
+  box-shadow: none !important;
+}
+body.theme-dark #portalSection .home-portal-btn-technician {
+  color: #fff !important;
+  background: rgba(20,22,27,.82) !important;
+  border-color: #df1d2d !important;
+}
+
+/* Hover: el halo coincide con el color real del botón. */
+#portalSection .home-portal-btn-company:hover,
+#portalSection .home-portal-btn-company:focus-visible,
+body.theme-light #portalSection .home-portal-btn-company:hover,
+body.theme-light #portalSection .home-portal-btn-company:focus-visible {
+  background: #ffd12e !important;
+  border-color: #e4b000 !important;
+  box-shadow: 0 0 0 2px rgba(255,196,0,.16), 0 0 22px rgba(255,196,0,.42) !important;
+  filter: none !important;
+}
+#portalSection .home-portal-btn-admin:hover,
+#portalSection .home-portal-btn-admin:focus-visible,
+body.theme-light #portalSection .home-portal-btn-admin:hover,
+body.theme-light #portalSection .home-portal-btn-admin:focus-visible {
+  background: #ed2939 !important;
+  border-color: #df1d2d !important;
+  box-shadow: 0 0 0 2px rgba(223,29,45,.16), 0 0 22px rgba(223,29,45,.42) !important;
+  filter: none !important;
+}
+#portalSection .home-portal-btn-technician:hover,
+#portalSection .home-portal-btn-technician:focus-visible,
+body.theme-light #portalSection .home-portal-btn-technician:hover,
+body.theme-light #portalSection .home-portal-btn-technician:focus-visible {
+  background: rgba(255,245,245,.96) !important;
+  border-color: #df1d2d !important;
+  box-shadow: 0 0 0 2px rgba(223,29,45,.10), 0 0 18px rgba(223,29,45,.24) !important;
+  filter: none !important;
+}
+body.theme-dark #portalSection .home-portal-btn-technician:hover,
+body.theme-dark #portalSection .home-portal-btn-technician:focus-visible {
+  background: rgba(48,25,29,.96) !important;
+  color: #fff !important;
+  border-color: #f04452 !important;
+  box-shadow: 0 0 0 2px rgba(223,29,45,.12), 0 0 18px rgba(223,29,45,.30) !important;
+}
+
+/* Sin transiciones de filtros heredados que tiñan el halo de azul. */
+#portalSection .home-portal-btn {
+  filter: none;
+  transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+@media (max-width: 767.98px) {
+  #portalSection.home-portal {
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  #portalSection .home-auth-bg {
+    position: absolute;
+    min-height: 100%;
+  }
+}
+
+
+/* =========================================================
+   PORTAL — fondo full-bleed y modo claro menos brillante
+   ui.css aplica zoom: .85 al documento; compensamos el alto
+   para que el portal cubra el viewport físico completo.
+   ========================================================= */
+#portalSection.home-portal {
+  height: calc(100dvh / .85) !important;
+  min-height: calc(100dvh / .85) !important;
+  max-height: none !important;
+}
+#portalSection .home-auth-bg {
+  background-image: url("../../img/portal-taller.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* En claro se conserva la misma foto; solo se suaviza el contraste. */
+body.theme-light #portalSection .home-auth-bg {
+  background-color: #cbd5df !important;
+  background-image: url("../../img/portal-taller.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+body.theme-light #portalSection .home-auth-bg::before {
+  background:
+    linear-gradient(100deg, rgba(232,237,241,.58), rgba(224,231,237,.48) 50%, rgba(232,237,241,.58)),
+    linear-gradient(180deg, rgba(230,235,240,.22), rgba(205,215,224,.30)) !important;
+}
+body.theme-light #portalSection .home-auth-bg::after {
+  opacity: .82;
+}
+body.theme-light #portalSection .home-portal-card {
+  background: rgba(248,249,250,.88) !important;
+  border-color: rgba(255,255,255,.78) !important;
+  box-shadow: 0 14px 34px rgba(25,35,45,.13), inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+body.theme-light #portalSection .home-portal-header {
+  background: rgba(245,247,249,.48);
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 1rem;
+  padding: .65rem 1.1rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+body.theme-light #portalSection .home-portal-title {
+  color: #20252b !important;
+}
+body.theme-light #portalSection .home-portal-subtitle {
+  color: #48515a !important;
+}
+@media (max-width: 767.98px) {
+  #portalSection.home-portal {
+    height: auto !important;
+    min-height: calc(100dvh / .85) !important;
+    max-height: none !important;
+  }
+}
+
+
+/* Modo oscuro: encabezado de acceso ligero y translúcido,
+   con el mismo efecto de cristal difuminado del modo claro. */
+body.theme-dark #portalSection .home-portal-header {
+  background: rgba(225,232,240,.12) !important;
+  border: 1px solid rgba(255,255,255,.17) !important;
+  border-radius: 1rem !important;
+  padding: .65rem 1.1rem !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  backdrop-filter: blur(12px) saturate(1.12) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.12) !important;
+}
+body.theme-dark #portalSection .home-portal-title {
+  color: #f7f8fa !important;
+  text-shadow: 0 1px 8px rgba(0,0,0,.16);
+}
+body.theme-dark #portalSection .home-portal-subtitle {
+  color: rgba(245,248,252,.86) !important;
+}
+
+
+/* Selector de tema integrado al lenguaje visual industrial del portal. */
+#portalSection .home-auth-theme-btn {
+  top: 1.35rem !important;
+  right: 1.5rem !important;
+  width: 3.15rem !important;
+  min-width: 3.15rem !important;
+  height: 3.15rem !important;
+  min-height: 3.15rem !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1px solid rgba(255,255,255,.34) !important;
+  border-radius: 1rem !important;
+  background: rgba(30,35,42,.42) !important;
+  color: #fff !important;
+  font-size: 1.25rem !important;
+  line-height: 1 !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.16) !important;
+  backdrop-filter: blur(14px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+#portalSection .home-auth-theme-btn:hover {
+  transform: translateY(-1px) !important;
+  background: rgba(30,35,42,.62) !important;
+  border-color: rgba(255,196,0,.72) !important;
+  box-shadow: 0 7px 20px rgba(0,0,0,.2), 0 0 0 2px rgba(255,196,0,.12) !important;
+}
+body.theme-light #portalSection .home-auth-theme-btn {
+  background: rgba(248,249,250,.52) !important;
+  color: #24282d !important;
+  border-color: rgba(50,60,70,.18) !important;
+  box-shadow: 0 5px 18px rgba(35,45,55,.10), inset 0 1px 0 rgba(255,255,255,.72) !important;
+}
+body.theme-light #portalSection .home-auth-theme-btn:hover {
+  background: rgba(255,255,255,.76) !important;
+  border-color: rgba(220,25,35,.48) !important;
+  box-shadow: 0 7px 20px rgba(35,45,55,.14), 0 0 0 2px rgba(220,25,35,.08) !important;
+}
+@media (max-width: 620px) {
+  #portalSection .home-auth-theme-btn {
+    top: .8rem !important;
+    right: .8rem !important;
+    width: 2.9rem !important;
+    min-width: 2.9rem !important;
+    height: 2.9rem !important;
+    min-height: 2.9rem !important;
+    border-radius: .85rem !important;
+  }
+}
+
+/* Selector segmentado de tema, inspirado en el boceto original. */
+#portalSection .home-auth-theme-btn {
+  width: 5.1rem !important;
+  min-width: 5.1rem !important;
+  height: 2.55rem !important;
+  min-height: 2.55rem !important;
+  padding: .22rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: .12rem !important;
+  border-radius: 999px !important;
+  background: rgba(28,32,38,.48) !important;
+  border: 1px solid rgba(255,255,255,.30) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.14) !important;
+  backdrop-filter: blur(14px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
+}
+#portalSection .home-auth-theme-btn .theme-choice {
+  width: 2.12rem;
+  height: 2.05rem;
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.12rem;
+  border-radius: 50%;
+  color: currentColor;
+  opacity: .72;
+  transition: background .2s ease, color .2s ease, opacity .2s ease, box-shadow .2s ease;
+}
+#portalSection .home-auth-theme-btn .theme-choice svg {
+  width: 1.12rem;
+  height: 1.12rem;
+  display: block;
+}
+body.theme-light #portalSection .home-auth-theme-btn {
+  background: rgba(248,249,250,.58) !important;
+  border-color: rgba(50,60,70,.18) !important;
+  color: #353b42 !important;
+}
+body.theme-light #portalSection .home-auth-theme-btn .theme-choice-sun {
+  color: #272727;
+  background: #ffc400;
+  opacity: 1;
+  box-shadow: 0 2px 8px rgba(210,155,0,.24);
+}
+body.theme-light #portalSection .home-auth-theme-btn .theme-choice-moon {
+  opacity: .55;
+}
+body.theme-dark #portalSection .home-auth-theme-btn .theme-choice-moon {
+  color: #252525;
+  background: #ffc400;
+  opacity: 1;
+  box-shadow: 0 2px 8px rgba(210,155,0,.24);
+}
+body.theme-dark #portalSection .home-auth-theme-btn .theme-choice-sun {
+  opacity: .62;
+}
+#portalSection .home-auth-theme-btn:hover {
+  transform: translateY(-1px) !important;
+  border-color: rgba(255,196,0,.58) !important;
+}
+#portalSection .home-auth-theme-btn:focus-visible {
+  outline: 3px solid rgba(255,196,0,.72) !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 620px) {
+  #portalSection .home-auth-theme-btn {
+    width: 4.8rem !important;
+    min-width: 4.8rem !important;
+    height: 2.4rem !important;
+    min-height: 2.4rem !important;
+  }
+  #portalSection .home-auth-theme-btn .theme-choice {
+    width: 2rem;
+    height: 1.95rem;
+    flex-basis: 2rem;
+  }
+}
+
+
+/* =========================================================
+   LOGIN EMPRESA — modal sobre el portal existente
+   ========================================================= */
+#loginSection.home-login {
+  z-index: 1200;
+  isolation: isolate;
+  background: transparent !important;
+}
+#loginSection.home-login[aria-modal="true"] {
+  overscroll-behavior: contain;
+}
+#loginSection.home-login::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(8, 11, 16, .58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#loginSection.home-login .home-auth-bg,
+#loginSection.home-login #themeToggleLogin {
+  display: none !important;
+}
+#loginSection.home-login > .w-full.max-w-md {
+  width: min(100%, 29rem);
+  margin: auto;
+}
+#loginSection.home-login .home-login-card {
+  position: relative;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 1.35rem;
+  background: rgba(25, 29, 36, .88);
+  color: #f8fafc;
+  box-shadow: 0 28px 90px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+}
+body.theme-light #loginSection.home-login .home-login-card {
+  background: rgba(250, 251, 252, .94);
+  border-color: rgba(255,255,255,.78);
+  color: #20252b;
+  box-shadow: 0 28px 80px rgba(20,30,40,.24), inset 0 1px 0 rgba(255,255,255,.95);
+}
+#loginSection.home-login .home-login-title { color: inherit !important; }
+#loginSection.home-login .home-login-subtitle { color: rgba(235,239,244,.72) !important; }
+body.theme-light #loginSection.home-login .home-login-subtitle { color: #5b6570 !important; }
+#loginSection.home-login .home-login-label { color: inherit !important; }
+#loginSection.home-login .home-login-input {
+  color: #f8fafc;
+  background: rgba(10,13,18,.48);
+  border-color: rgba(255,255,255,.18);
+}
+body.theme-light #loginSection.home-login .home-login-input {
+  color: #20252b;
+  background: rgba(255,255,255,.86);
+  border-color: rgba(45,55,65,.18);
+}
+#loginSection.home-login .home-login-btn-primary {
+  color: #171717 !important;
+  background: #ffc400 !important;
+  border: 1px solid #e4b000 !important;
+}
+#loginSection.home-login .home-login-btn-primary:hover {
+  background: #ffd12e !important;
+  box-shadow: 0 0 20px rgba(255,196,0,.25);
+}
+#loginSection.home-login .home-login-btn-secondary {
+  color: inherit !important;
+  background: rgba(130,140,150,.14);
+  border: 1px solid rgba(130,140,150,.34);
+}
+#loginSection.home-login .home-login-forgot { color: #e7b500 !important; }
+#loginSection.home-login .home-company-login-close {
+  position: absolute;
+  top: .85rem;
+  right: .85rem;
+  z-index: 3;
+  width: 2.35rem;
+  height: 2.35rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(140,150,160,.28);
+  border-radius: .75rem;
+  background: rgba(120,130,140,.12);
+  color: inherit;
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease;
+}
+#loginSection.home-login .home-company-login-close:hover {
+  background: rgba(220,25,35,.18);
+  transform: translateY(-1px);
+}
+#loginSection.home-login .home-company-login-close:focus-visible {
+  outline: 3px solid #ffc400;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  #loginSection.home-login { padding: 1rem; }
+  #loginSection.home-login .home-login-card { padding: 1.35rem !important; }
+}
+
+
+/* LOGIN EMPRESA — corrección de centrado y capa de fondo */
+#loginSection.home-login:not(.hidden) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: calc(100vw / .85) !important;
+  height: calc(100dvh / .85) !important;
+  min-height: calc(100dvh / .85) !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 2rem 1rem !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: rgba(8, 11, 16, .62) !important;
+  -webkit-backdrop-filter: blur(7px) !important;
+  backdrop-filter: blur(7px) !important;
+  z-index: 12000 !important;
+}
+#loginSection.home-login:not(.hidden)::before {
+  content: none !important;
+}
+#loginSection.home-login:not(.hidden) > .w-full.max-w-md {
+  position: relative !important;
+  z-index: 1 !important;
+  flex: 0 0 auto !important;
+  width: min(100%, 29rem) !important;
+  max-width: 29rem !important;
+  margin: auto !important;
+  transform: none !important;
+}
+#loginSection.home-login .home-company-login-close {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 1.55rem !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+}
+@media (max-width: 620px) {
+  #loginSection.home-login:not(.hidden) {
+    padding: 1rem .85rem !important;
+  }
+}
