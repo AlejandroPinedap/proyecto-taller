@@ -1887,3 +1887,83 @@ body.theme-light #portalSection .home-auth-theme-btn:hover {
     border-radius: .85rem !important;
   }
 }
+
+/* Selector segmentado de tema, inspirado en el boceto original. */
+#portalSection .home-auth-theme-btn {
+  width: 5.1rem !important;
+  min-width: 5.1rem !important;
+  height: 2.55rem !important;
+  min-height: 2.55rem !important;
+  padding: .22rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: .12rem !important;
+  border-radius: 999px !important;
+  background: rgba(28,32,38,.48) !important;
+  border: 1px solid rgba(255,255,255,.30) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.14) !important;
+  backdrop-filter: blur(14px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
+}
+#portalSection .home-auth-theme-btn .theme-choice {
+  width: 2.12rem;
+  height: 2.05rem;
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.12rem;
+  border-radius: 50%;
+  color: currentColor;
+  opacity: .72;
+  transition: background .2s ease, color .2s ease, opacity .2s ease, box-shadow .2s ease;
+}
+#portalSection .home-auth-theme-btn .theme-choice svg {
+  width: 1.12rem;
+  height: 1.12rem;
+  display: block;
+}
+body.theme-light #portalSection .home-auth-theme-btn {
+  background: rgba(248,249,250,.58) !important;
+  border-color: rgba(50,60,70,.18) !important;
+  color: #353b42 !important;
+}
+body.theme-light #portalSection .home-auth-theme-btn .theme-choice-sun {
+  color: #272727;
+  background: #ffc400;
+  opacity: 1;
+  box-shadow: 0 2px 8px rgba(210,155,0,.24);
+}
+body.theme-light #portalSection .home-auth-theme-btn .theme-choice-moon {
+  opacity: .55;
+}
+body.theme-dark #portalSection .home-auth-theme-btn .theme-choice-moon {
+  color: #252525;
+  background: #ffc400;
+  opacity: 1;
+  box-shadow: 0 2px 8px rgba(210,155,0,.24);
+}
+body.theme-dark #portalSection .home-auth-theme-btn .theme-choice-sun {
+  opacity: .62;
+}
+#portalSection .home-auth-theme-btn:hover {
+  transform: translateY(-1px) !important;
+  border-color: rgba(255,196,0,.58) !important;
+}
+#portalSection .home-auth-theme-btn:focus-visible {
+  outline: 3px solid rgba(255,196,0,.72) !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 620px) {
+  #portalSection .home-auth-theme-btn {
+    width: 4.8rem !important;
+    min-width: 4.8rem !important;
+    height: 2.4rem !important;
+    min-height: 2.4rem !important;
+  }
+  #portalSection .home-auth-theme-btn .theme-choice {
+    width: 2rem;
+    height: 1.95rem;
+    flex-basis: 2rem;
+  }
+}
