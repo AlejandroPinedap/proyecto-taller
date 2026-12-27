@@ -2231,7 +2231,7 @@ body.theme-light #loginSection.home-login .home-login-input {
 /* Tema oscuro: se activa cuando theme-light no está presente, igual que app.js */
 body:not(.theme-light) #companySidebar{background:#202329;color:#f4f4f5;border-right-color:#343840}
 body:not(.theme-light) .company-sidebar-brand{border-bottom-color:#383d45}
-body:not(.theme-light) .company-sidebar-logo{content:url("assets/lightlogo.png")}
+body:not(.theme-light) .company-sidebar-logo{content:url("../../lightlogo.png")}
 body:not(.theme-light) .company-sidebar-collapse{background:#343941;color:#fff}
 body:not(.theme-light) .company-sidebar-label{color:#a7abb3}
 body:not(.theme-light) .company-sidebar-nav .sidebar-nav-tab{color:#e5e7eb}
