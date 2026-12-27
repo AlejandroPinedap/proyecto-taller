@@ -20,71 +20,66 @@
 </head>
 <body data-page="home">
   <!-- ========== PORTAL (selección de tipo de acceso) ========== -->
-  <section id="portalSection" class="home-portal hidden h-screen min-h-0 w-full flex items-center justify-center px-4 py-8 overflow-hidden relative">
+  <section id="portalSection" class="home-portal hidden w-full min-h-screen flex items-center justify-center relative overflow-hidden">
     <div class="home-auth-bg" aria-hidden="true"></div>
-    <!-- Botón de cambio de tema -->
-    <button type="button" id="themeTogglePortal" class="home-auth-theme-btn absolute top-4 right-4 p-3 rounded-xl z-20" title="Cambiar tema">🌗</button>
-    <div class="w-full max-w-5xl relative z-10">
-      <!-- Header -->
-      <div class="text-center mb-8">
-        <div class="flex justify-center mb-3">
-          <div class="home-portal-icon-ring w-14 h-14 rounded-full flex items-center justify-center shadow-lg">
-            <svg class="home-portal-lock-svg w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-            </svg>
-        </div>
-        </div>
-        <h1 class="home-portal-title text-2xl sm:text-3xl font-bold mb-1">Portal de Acceso</h1>
-        <p class="home-portal-subtitle text-sm">Elige el tipo de sesión que deseas iniciar.</p>
-      </div>
 
-      <!-- Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-        <!-- Card Empresa -->
-        <div class="home-portal-card rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="home-portal-card-title text-xl font-bold">Empresa</h3>
-            <span class="home-portal-badge home-portal-badge--blue px-2 py-0.5 rounded-full text-xs font-semibold">Producción</span>
+    <button type="button" id="themeTogglePortal" class="home-auth-theme-btn" title="Cambiar tema" aria-label="Cambiar tema">🌗</button>
+
+    <div class="home-portal-content relative z-10 w-full">
+      <header class="home-portal-header">
+        <img class="home-portal-brand-logo" src="assets/lightlogo.png" alt="Logotipo del taller">
+        <div class="home-portal-heading">
+          <h1 class="home-portal-title">Portal de Acceso</h1>
+          <p class="home-portal-subtitle">Elige el tipo de sesión que deseas iniciar.</p>
+          <span class="home-portal-heading-rule" aria-hidden="true"></span>
+        </div>
+      </header>
+
+      <div class="home-portal-grid">
+        <article class="home-portal-card home-portal-card--company">
+          <div class="home-portal-card-corner" aria-hidden="true"></div>
+          <div class="home-portal-card-head">
+            <span class="home-portal-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M8 9h1m6 0h1M8 12h1m6 0h1"/></svg>
+            </span>
+            <h2 class="home-portal-card-title">Empresa</h2>
           </div>
-          <div class="home-portal-sep h-px mb-4"></div>
-          <p class="home-portal-card-text mb-6 text-sm leading-snug">Panel de la empresa para operar Notas, Ventas, Cotizaciones y todas las herramientas de gestión.</p>
-          <button type="button" id="openCompanyLogin" class="home-portal-btn home-portal-btn-company w-full px-4 py-3 font-semibold rounded-xl flex items-center justify-center gap-2 group text-sm">
-            <svg class="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-            </svg>
-            <span>Ingresar empresa</span>
+          <p class="home-portal-card-text">Panel de la empresa para operar Notas, Ventas, Cotizaciones y todas las herramientas de gestión.</p>
+          <button type="button" id="openCompanyLogin" class="home-portal-btn home-portal-btn-company">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M8 9h1m6 0h1M8 12h1m6 0h1"/></svg>
+            <span>Ingresar empresa</span><span class="home-portal-arrow" aria-hidden="true">→</span>
           </button>
-        </div>
+        </article>
 
-        <!-- Card Admin -->
-        <div class="home-portal-card rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="home-portal-card-title text-xl font-bold">Admin</h3>
-            <span class="home-portal-badge home-portal-badge--purple px-2 py-0.5 rounded-full text-xs font-semibold">Administración</span>
+        <article class="home-portal-card home-portal-card--admin">
+          <div class="home-portal-card-corner" aria-hidden="true"></div>
+          <div class="home-portal-card-head">
+            <span class="home-portal-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0M19 8v6m-3-3h6M17.5 17.5l3 3m0-3-3 3"/></svg>
+            </span>
+            <h2 class="home-portal-card-title">Admin</h2>
           </div>
-          <div class="home-portal-sep h-px mb-4"></div>
-          <p class="home-portal-card-text mb-6 text-sm leading-snug">Gestiona empresas, habilita módulos, configura el entorno y administra el sistema completo.</p>
-          <a href="admin.html" class="home-portal-btn home-portal-btn-admin block w-full px-4 py-3 font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-2 group text-sm no-underline">
-            <svg class="w-4 h-4 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            <span>Ir a Admin</span>
+          <p class="home-portal-card-text">Gestiona empresas, habilita módulos, configura el entorno y administra el sistema completo.</p>
+          <a href="admin.html" class="home-portal-btn home-portal-btn-admin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            <span>Ir a Admin</span><span class="home-portal-arrow" aria-hidden="true">→</span>
           </a>
-        </div>
+        </article>
 
-        <div class="home-portal-card rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="home-portal-card-title text-xl font-bold">Técnico</h3>
-            <span class="home-portal-badge home-portal-badge--blue px-2 py-0.5 rounded-full text-xs font-semibold">Usuario + PIN</span>
+        <article class="home-portal-card home-portal-card--technician">
+          <div class="home-portal-card-corner" aria-hidden="true"></div>
+          <div class="home-portal-card-head">
+            <span class="home-portal-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.7 6.3 3-3a5 5 0 0 1-6.6 6.6l-7.8 7.8a2.1 2.1 0 0 0 3 3l7.8-7.8a5 5 0 0 1 6.6-6.6l-3 3-3-3z"/></svg>
+            </span>
+            <h2 class="home-portal-card-title">Técnico</h2>
           </div>
-          <div class="home-portal-sep h-px mb-4"></div>
-          <p class="home-portal-card-text mb-6 text-sm leading-snug">Ventas abiertas, planilla de diagnóstico y mano de obra del período. La empresa crea el usuario y el PIN.</p>
-          <a href="tecnico-login.html" class="home-portal-btn home-portal-btn-company block w-full px-4 py-3 font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-2 group text-sm no-underline">
-            <span>Ingresar técnico</span>
+          <p class="home-portal-card-text">Ventas abiertas, planilla de diagnóstico y mano de obra del período. La empresa crea el usuario y el PIN.</p>
+          <a href="tecnico-login.html" class="home-portal-btn home-portal-btn-technician">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <span>Ingresar técnico</span><span class="home-portal-arrow" aria-hidden="true">→</span>
           </a>
-        </div>
-
+        </article>
       </div>
     </div>
   </section>
