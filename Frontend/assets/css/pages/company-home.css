@@ -1,0 +1,99 @@
+/* Dashboard Inicio Empresa — aislado del portal de acceso y del resto de módulos. */
+:root { --company-yellow:#ffd400; --company-yellow-soft:#fff4bd; --company-red:#d71920; --company-ink:#252a32; }
+
+body[data-page="home"] > main { width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; }
+body[data-page="home"] #appSection:not(.hidden) { display:flex !important; align-items:stretch; width:100%; min-height:calc(100dvh - 5rem); max-width:none !important; margin:0 !important; padding:0 !important; overflow:visible; background:#f3f5f8; }
+body.theme-dark[data-page="home"] #appSection:not(.hidden) { background:#171a20; }
+
+/* Cabecera existente: conserva catálogo, notificaciones, tema, logout y marca. */
+body[data-page="home"] #appHeader .home-header-shell { min-height:5rem; border-bottom:2px solid var(--company-yellow); background:rgba(255,255,255,.94); color:#252a32; box-shadow:0 3px 16px rgba(20,28,38,.08); }
+body.theme-dark[data-page="home"] #appHeader .home-header-shell { background:rgba(29,32,39,.97); color:#f7f8fa; border-bottom-color:#e9c400; }
+body[data-page="home"] #appHeader .home-header-shell > .max-w-7xl { width:100%; max-width:none !important; }
+body[data-page="home"] #appHeader .home-header-company { color:inherit !important; }
+body[data-page="home"] #appHeader .home-header-eyebrow { color:#68717c !important; }
+body.theme-dark[data-page="home"] #appHeader .home-header-eyebrow { color:#aeb5bf !important; }
+body[data-page="home"] #appHeader .home-header-btn { border:1px solid rgba(100,110,120,.18); background:rgba(245,247,249,.78); color:#303640; }
+body.theme-dark[data-page="home"] #appHeader .home-header-btn { background:#292e37; border-color:#414752; color:#f5f6f8; }
+body[data-page="home"] #appHeader .home-header-nav-row { display:none !important; }
+
+/* Menú lateral: contraído por defecto, expandible con el control superior. */
+#companySidebar { position:sticky; top:5rem; z-index:20; display:flex; flex:0 0 4.65rem; flex-direction:column; width:4.65rem; height:calc(100dvh - 5rem); min-height:26rem; overflow:hidden; background:#fff; border-right:1px solid #e4e7eb; box-shadow:3px 0 16px rgba(25,35,45,.035); transition:width .22s ease,flex-basis .22s ease,background-color .2s ease; }
+body.theme-dark #companySidebar { background:#20242c; border-right-color:#353b45; box-shadow:3px 0 18px rgba(0,0,0,.12); }
+#appSection.sidebar-expanded #companySidebar { flex-basis:15.25rem; width:15.25rem; }
+.company-sidebar__top { height:4.5rem; min-height:4.5rem; display:flex; align-items:center; justify-content:center; gap:.6rem; padding:.55rem .65rem; border-bottom:1px solid #edf0f3; }
+body.theme-dark .company-sidebar__top { border-bottom-color:#383e48; }
+.company-sidebar__brand { min-width:0; display:flex; align-items:center; gap:.55rem; overflow:hidden; color:#252a32; text-decoration:none; }
+body.theme-dark .company-sidebar__brand { color:#f6f7f9; }
+.company-sidebar__logo { display:block; width:2.25rem; height:2.25rem; object-fit:contain; flex:0 0 2.25rem; }
+.company-sidebar__brand-name { display:none; white-space:nowrap; font-size:.9rem; font-weight:750; }
+.company-sidebar__brand-name small { display:block; margin-top:.05rem; color:#8a929c; font-size:.68rem; font-weight:500; }
+#appSection.sidebar-expanded .company-sidebar__top { justify-content:space-between; }
+#appSection.sidebar-expanded .company-sidebar__brand-name { display:block; }
+.company-sidebar__toggle { display:grid; place-items:center; flex:0 0 2rem; width:2rem; height:2rem; border:1px solid #e4e7eb; border-radius:50%; background:#f6f7f9; color:#3a414b; cursor:pointer; transition:background .18s ease,color .18s ease,transform .18s ease; }
+.company-sidebar__toggle svg { width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+#appSection.sidebar-expanded .company-sidebar__toggle svg { transform:rotate(180deg); }
+body.theme-dark .company-sidebar__toggle { background:#303640; border-color:#454c57; color:#f4f5f7; }
+.company-sidebar__caption { padding:.95rem .6rem .55rem; color:#9aa1aa; font-size:.57rem; font-weight:800; letter-spacing:.13em; text-align:center; white-space:nowrap; }
+#appSection.sidebar-expanded .company-sidebar__caption { padding-left:1rem; text-align:left; }
+.company-sidebar__nav { display:flex; flex:1 1 auto; flex-direction:column; gap:.24rem; overflow-y:auto; overflow-x:hidden; padding:.25rem .55rem .8rem; scrollbar-width:thin; scrollbar-color:#b9bec6 transparent; }
+.company-sidebar__nav .nav-tab { position:relative; display:flex; align-items:center; justify-content:center; gap:.8rem; flex:0 0 2.65rem; width:100%; min-width:0; padding:.45rem; border:1px solid transparent; border-radius:.7rem; background:transparent; color:#48515c; cursor:pointer; text-align:left; transition:background .16s ease,color .16s ease,border-color .16s ease; }
+.company-sidebar__nav .nav-tab svg { display:block; flex:0 0 1.2rem; width:1.2rem; height:1.2rem; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+.company-sidebar__nav .nav-tab .sidebar-label { display:none; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:.83rem; font-weight:600; }
+#appSection.sidebar-expanded .company-sidebar__nav .nav-tab { justify-content:flex-start; padding:.45rem .7rem; }
+#appSection.sidebar-expanded .company-sidebar__nav .nav-tab .sidebar-label { display:block; }
+.company-sidebar__nav .nav-tab:hover:not(.active) { background:#f2f4f6; color:#20252b; }
+.company-sidebar__nav .nav-tab.active { background:var(--company-yellow) !important; border-color:#efc900 !important; color:#24272c !important; box-shadow:0 4px 12px rgba(215,170,0,.18); }
+body.theme-dark .company-sidebar__nav .nav-tab { color:#c8cdd4; }
+body.theme-dark .company-sidebar__nav .nav-tab:hover:not(.active) { background:#303640; color:#fff; }
+.company-sidebar__footer { display:flex; align-items:center; justify-content:center; gap:.7rem; min-height:3.4rem; margin:.45rem; padding:.45rem; border-radius:.7rem; background:var(--company-red); color:#fff; overflow:hidden; }
+.company-sidebar__footer-mark { font-size:1.25rem; }
+.company-sidebar__footer .sidebar-label { display:none; min-width:0; white-space:nowrap; font-size:.76rem; }
+.company-sidebar__footer small { display:block; font-size:.58rem; opacity:.85; }
+#appSection.sidebar-expanded .company-sidebar__footer { justify-content:flex-start; padding-left:.75rem; }
+#appSection.sidebar-expanded .company-sidebar__footer .sidebar-label { display:block; }
+
+/* Área central y tarjeta de bienvenida. */
+#tab-home.company-home { position:relative; display:flex; flex:1 1 auto; align-items:center; justify-content:center; min-width:0; min-height:calc(100dvh - 5rem); padding:clamp(1.25rem,3vw,3rem); overflow:hidden; isolation:isolate; }
+.company-home__backdrop { position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 18% 15%,rgba(255,212,0,.11),transparent 34%),radial-gradient(ellipse at 86% 80%,rgba(215,25,32,.055),transparent 32%),linear-gradient(135deg,#f8fafc 0%,#edf1f5 100%); }
+body.theme-dark .company-home__backdrop { background:radial-gradient(ellipse at 18% 15%,rgba(255,212,0,.09),transparent 34%),radial-gradient(ellipse at 86% 80%,rgba(215,25,32,.08),transparent 32%),linear-gradient(135deg,#171a20 0%,#20252d 100%); }
+.company-home__content { width:100%; max-width:44rem; margin:auto; }
+.company-welcome-card { position:relative; width:100%; overflow:hidden; padding:clamp(1.6rem,3.5vw,3rem); border:1px solid rgba(255,255,255,.9); border-radius:1.35rem; background:rgba(255,255,255,.91); color:#252a32; text-align:center; box-shadow:0 18px 48px rgba(31,42,55,.10),inset 0 1px 0 rgba(255,255,255,.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+body.theme-dark .company-welcome-card { background:rgba(34,38,46,.94); border-color:#3b414b; color:#f4f5f7; box-shadow:0 20px 55px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035); }
+.company-welcome-card__decoration { position:absolute; width:13rem; height:13rem; border-radius:50%; pointer-events:none; filter:blur(.2px); }
+.company-welcome-card__decoration--yellow { top:-7.5rem; left:-4rem; background:rgba(255,212,0,.13); }
+.company-welcome-card__decoration--red { right:-6rem; bottom:-8rem; background:rgba(215,25,32,.075); }
+body.theme-dark .company-welcome-card__decoration--yellow { background:rgba(255,212,0,.12); }
+body.theme-dark .company-welcome-card__decoration--red { background:rgba(215,25,32,.12); }
+.company-welcome-card__inner { position:relative; z-index:1; }
+.company-welcome-card__emblem { display:grid; place-items:center; width:4.15rem; height:4.15rem; margin:0 auto 1rem; border:2px solid var(--company-yellow); border-radius:50%; background:#fff; color:var(--company-red); box-shadow:0 5px 16px rgba(215,170,0,.12); }
+.company-welcome-card__emblem svg { width:2rem; height:2rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.company-welcome-card__eyebrow { margin:0 0 .35rem; color:#737c87; font-size:.9rem; font-weight:600; }
+body.theme-dark .company-welcome-card__eyebrow { color:#b6bdc7; }
+.company-welcome-card__title { margin:0 0 .7rem; color:#262b33; font-size:clamp(2rem,4vw,2.65rem); line-height:1.12; font-weight:800; letter-spacing:-.035em; }
+.company-welcome-card__title span { color:var(--company-red); }
+body.theme-dark .company-welcome-card__title { color:#f5f6f8; }
+body.theme-dark .company-welcome-card__title span { color:#ff5961; }
+.company-welcome-card__description { max-width:33rem; margin:0 auto; color:#5d6671; font-size:.95rem; line-height:1.6; }
+body.theme-dark .company-welcome-card__description { color:#c3c9d1; }
+.company-home-shortcuts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin-top:2rem; }
+.company-shortcut { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.65rem; min-height:7.1rem; padding:1rem .65rem; border:1px solid #e8ebef; border-radius:.95rem; background:#fff; color:#303640; text-decoration:none; font-size:.88rem; font-weight:650; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.company-shortcut:hover { transform:translateY(-3px); border-color:#efcf36; box-shadow:0 9px 22px rgba(31,42,55,.09); }
+body.theme-dark .company-shortcut { background:#2b3039; border-color:#414853; color:#f1f3f5; }
+body.theme-dark .company-shortcut:hover { border-color:#e7c400; box-shadow:0 9px 22px rgba(0,0,0,.2); }
+.company-shortcut__icon { display:grid; place-items:center; width:2.75rem; height:2.75rem; border-radius:.75rem; background:var(--company-yellow-soft); color:var(--company-red); }
+.company-shortcut__icon svg { width:1.45rem; height:1.45rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+body.theme-dark .company-shortcut__icon { background:rgba(255,212,0,.17); color:#ff646b; }
+
+@media (max-width:767px) {
+  body[data-page="home"] #appSection:not(.hidden) { display:block !important; min-height:calc(100dvh - 3.5rem); }
+  #companySidebar { display:none !important; }
+  #tab-home.company-home { min-height:calc(100dvh - 3.5rem); padding:1.1rem .85rem 2rem; }
+  .company-home__content { max-width:38rem; }
+  .company-welcome-card { padding:1.5rem 1rem; border-radius:1rem; }
+  .company-home-shortcuts { gap:.5rem; margin-top:1.4rem; }
+  .company-shortcut { min-height:6rem; padding:.7rem .35rem; font-size:.76rem; }
+  .company-shortcut__icon { width:2.45rem; height:2.45rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #companySidebar,.company-sidebar__nav .nav-tab,.company-sidebar__toggle,.company-shortcut { transition:none !important; }
+}
