@@ -14,7 +14,7 @@
   <meta http-equiv="Expires" content="0" />
   <script src="./assets/js/cache-buster.js?v=20261226a"></script>
   <link rel="stylesheet" href="assets/styles.css?v=20251010" />
-  <link rel="stylesheet" href="./assets/css/pages/home.css?v=20261227e" />
+  <link rel="stylesheet" href="./assets/css/pages/home.css?v=20261227f" />
   <link rel="icon" type="image/png" href="assets/favicon.png?v=20261209b">
   <script src="./assets/js/config.js?v=20261226a"></script>
 </head>
@@ -23,7 +23,14 @@
   <section id="portalSection" class="home-portal hidden w-full min-h-screen flex items-center justify-center relative overflow-hidden">
     <div class="home-auth-bg" aria-hidden="true"></div>
 
-    <button type="button" id="themeTogglePortal" class="home-auth-theme-btn" title="Cambiar tema" aria-label="Cambiar tema">🌗</button>
+    <button type="button" id="themeTogglePortal" class="home-auth-theme-btn" title="Cambiar a claro" aria-label="Cambiar a claro">
+      <span class="theme-choice theme-choice-sun" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </span>
+      <span class="theme-choice theme-choice-moon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/><path d="M16.5 3.5v3m-1.5-1.5h3"/></svg>
+      </span>
+    </button>
 
     <div class="home-portal-content relative z-10 w-full">
       <header class="home-portal-header">
