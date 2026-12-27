@@ -1633,3 +1633,124 @@ body.theme-dark #portalSection .home-portal-btn-technician {
   #portalSection .home-portal-card,
   #portalSection .home-portal-btn { transition: none; }
 }
+
+
+/* =========================================================
+   AJUSTES FINOS PORTAL — coherencia de color y fondo completo
+   ========================================================= */
+
+/* El portal ocupa el viewport completo y la foto llega hasta abajo. */
+#portalSection.home-portal {
+  position: relative;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #111318 !important;
+}
+#portalSection .home-auth-bg {
+  z-index: 0 !important;
+  inset: 0 !important;
+  transform: none;
+}
+#portalSection .home-portal-content {
+  position: relative;
+  z-index: 2 !important;
+}
+#portalSection .home-auth-theme-btn {
+  z-index: 5 !important;
+}
+
+/* El fondo de la página no deja asomar una franja distinta. */
+body:has(#portalSection:not(.hidden)) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #111318 !important;
+}
+body.theme-light:has(#portalSection:not(.hidden)) {
+  background: #e9eef3 !important;
+}
+
+/* Paleta corporativa fija en ambos temas. */
+#portalSection .home-portal-btn-company,
+body.theme-light #portalSection .home-portal-btn-company {
+  color: #171717 !important;
+  background: #ffc400 !important;
+  border: 1px solid #e4b000 !important;
+  box-shadow: 0 6px 16px rgba(210,155,0,.20) !important;
+}
+#portalSection .home-portal-btn-admin,
+body.theme-light #portalSection .home-portal-btn-admin {
+  color: #fff !important;
+  background: #df1d2d !important;
+  border: 1px solid #c91625 !important;
+  box-shadow: 0 6px 16px rgba(190,20,35,.20) !important;
+}
+#portalSection .home-portal-btn-technician,
+body.theme-light #portalSection .home-portal-btn-technician {
+  color: #17191d !important;
+  background: rgba(255,255,255,.78) !important;
+  border: 1.5px solid #df1d2d !important;
+  box-shadow: none !important;
+}
+body.theme-dark #portalSection .home-portal-btn-technician {
+  color: #fff !important;
+  background: rgba(20,22,27,.82) !important;
+  border-color: #df1d2d !important;
+}
+
+/* Hover: el halo coincide con el color real del botón. */
+#portalSection .home-portal-btn-company:hover,
+#portalSection .home-portal-btn-company:focus-visible,
+body.theme-light #portalSection .home-portal-btn-company:hover,
+body.theme-light #portalSection .home-portal-btn-company:focus-visible {
+  background: #ffd12e !important;
+  border-color: #e4b000 !important;
+  box-shadow: 0 0 0 2px rgba(255,196,0,.16), 0 0 22px rgba(255,196,0,.42) !important;
+  filter: none !important;
+}
+#portalSection .home-portal-btn-admin:hover,
+#portalSection .home-portal-btn-admin:focus-visible,
+body.theme-light #portalSection .home-portal-btn-admin:hover,
+body.theme-light #portalSection .home-portal-btn-admin:focus-visible {
+  background: #ed2939 !important;
+  border-color: #df1d2d !important;
+  box-shadow: 0 0 0 2px rgba(223,29,45,.16), 0 0 22px rgba(223,29,45,.42) !important;
+  filter: none !important;
+}
+#portalSection .home-portal-btn-technician:hover,
+#portalSection .home-portal-btn-technician:focus-visible,
+body.theme-light #portalSection .home-portal-btn-technician:hover,
+body.theme-light #portalSection .home-portal-btn-technician:focus-visible {
+  background: rgba(255,245,245,.96) !important;
+  border-color: #df1d2d !important;
+  box-shadow: 0 0 0 2px rgba(223,29,45,.10), 0 0 18px rgba(223,29,45,.24) !important;
+  filter: none !important;
+}
+body.theme-dark #portalSection .home-portal-btn-technician:hover,
+body.theme-dark #portalSection .home-portal-btn-technician:focus-visible {
+  background: rgba(48,25,29,.96) !important;
+  color: #fff !important;
+  border-color: #f04452 !important;
+  box-shadow: 0 0 0 2px rgba(223,29,45,.12), 0 0 18px rgba(223,29,45,.30) !important;
+}
+
+/* Sin transiciones de filtros heredados que tiñan el halo de azul. */
+#portalSection .home-portal-btn {
+  filter: none;
+  transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+@media (max-width: 767.98px) {
+  #portalSection.home-portal {
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  #portalSection .home-auth-bg {
+    position: absolute;
+    min-height: 100%;
+  }
+}
