@@ -2150,3 +2150,74 @@ body.theme-light #loginSection.home-login .home-login-input {
   .company-sidebar-status-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.12)}
 }
 @media (max-width:767px){#companySidebar{display:none!important}}
+
+
+/* ===== Dashboard Max Taller: identidad visual Empresa ===== */
+@media (min-width:768px){
+  #companySidebar{top:5rem;width:236px;padding:1rem .65rem .85rem;background:#fff;border-right:1px solid #e5e7eb;box-shadow:4px 0 22px rgba(15,23,42,.045);color:#20242b;gap:.2rem}
+  .company-sidebar-brand{display:flex;align-items:center;justify-content:space-between;min-height:3.15rem;padding:.1rem .45rem .8rem;border-bottom:1px solid #eef0f3}
+  .company-sidebar-logo{display:block;width:112px;height:42px;object-fit:contain;object-position:left center}
+  .company-sidebar-brand .company-sidebar-collapse{width:30px;height:30px;border:0;border-radius:50%;background:#f4f5f7;color:#343a40;font-size:1.2rem}
+  .company-sidebar-heading{border:0;padding:.85rem .65rem .4rem}
+  .company-sidebar-heading .company-sidebar-label{font-size:.62rem;color:#a0a4ab;letter-spacing:.14em}
+  .company-sidebar-nav{gap:.16rem;padding:.25rem 0;overflow-y:auto}
+  .company-sidebar-nav .sidebar-nav-tab{min-height:37px;padding:.48rem .72rem;gap:.78rem;border:0;border-radius:9px;color:#343941;background:transparent;font-size:.78rem;font-weight:500;white-space:nowrap}
+  .sidebar-nav-icon{width:17px;height:17px;flex:0 0 17px;stroke-width:1.9}
+  .sidebar-nav-text{overflow:hidden;text-overflow:ellipsis}
+  .company-sidebar-nav .sidebar-nav-tab:hover{background:#fff8d9;border:0;color:#262626}
+  .company-sidebar-nav .sidebar-nav-tab.active{background:#ffdc16;border:0;color:#242424;box-shadow:none;font-weight:700}
+  .company-sidebar-footer{margin:auto -.65rem -.85rem;padding:.85rem .8rem;min-height:64px;gap:.65rem;background:linear-gradient(110deg,#e11d20 0%,#c91419 100%);color:#fff;border:0;border-radius:0 16px 0 0}
+  .company-sidebar-footer-icon{font-size:1.65rem;line-height:1}
+  .company-sidebar-footer-copy{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+  .company-sidebar-footer-copy strong{font-size:.9rem;line-height:1.1}
+  .company-sidebar-footer-copy small{font-size:.55rem;opacity:.82;white-space:nowrap}
+  body.sidebar-collapsed #companySidebar{width:76px;padding:.85rem .55rem}
+  body.sidebar-collapsed .company-sidebar-brand{justify-content:center;padding-inline:0}
+  body.sidebar-collapsed .company-sidebar-logo{display:none}
+  body.sidebar-collapsed .company-sidebar-brand .company-sidebar-collapse{transform:rotate(180deg)}
+  body.sidebar-collapsed .company-sidebar-heading{display:none}
+  body.sidebar-collapsed .company-sidebar-nav .sidebar-nav-tab{justify-content:center;padding:.55rem 0}
+  body.sidebar-collapsed .sidebar-nav-text,body.sidebar-collapsed .company-sidebar-footer-copy{display:none}
+  body.sidebar-collapsed .company-sidebar-footer{justify-content:center;padding:.8rem .2rem}
+  body:not(.sidebar-collapsed) main:has(#appSection){margin-left:236px;width:calc(100% - 236px);max-width:none;padding:1.25rem 2.2rem}
+  body.sidebar-collapsed main:has(#appSection){margin-left:76px;width:calc(100% - 76px);max-width:none;padding:1.25rem 2rem}
+  body:not(.sidebar-collapsed) main:not(:has(#appSection)),body.sidebar-collapsed main:not(:has(#appSection)){margin-left:0;width:100%;padding:0}
+  #appSection{min-height:calc(100vh - 5rem);background:#f6f7fb}
+  body:not(.sidebar-collapsed) #appSection .home-welcome-card{max-width:565px}
+}
+#appSection #tab-home .flex.items-center.justify-center{min-height:calc(100vh - 7.5rem)}
+#appSection #tab-home .home-welcome-card{position:relative;border:1px solid rgba(226,232,240,.9)!important;border-radius:18px!important;padding:2.2rem 2.5rem 1.8rem!important;background:#fff!important;color:#20242b;box-shadow:0 12px 34px rgba(31,41,55,.07)!important;overflow:hidden}
+#appSection #tab-home .home-welcome-card>.absolute.inset-0{opacity:1!important;pointer-events:none}
+#appSection #tab-home .home-welcome-card>.absolute.inset-0>div:first-child{width:190px;height:190px;top:-58px;left:-28px;background:#ffe77a!important;opacity:.25;filter:blur(0);border-radius:50%}
+#appSection #tab-home .home-welcome-card>.absolute.inset-0>div:last-child{width:170px;height:170px;right:-8px;bottom:-42px;background:#f6b6bd!important;opacity:.23;filter:blur(0);border-radius:50%}
+#appSection #tab-home .home-welcome-card>.relative.z-10{position:relative;z-index:2}
+#appSection #tab-home .home-welcome-icon-ring{width:66px;height:66px;background:#fff!important;border:2px solid #f4d21b!important;box-shadow:none!important;color:#d51d22;border-radius:50%}
+#appSection #tab-home .home-welcome-check{width:31px;height:31px;color:#d51d22}
+#appSection #tab-home .home-welcome-card h2{color:#737780!important;font-size:.92rem!important}
+#appSection #tab-home .home-welcome-title{background:none!important;color:#252932!important;-webkit-text-fill-color:initial!important;font-size:clamp(2rem,4vw,2.7rem)!important;line-height:1.12;margin-bottom:.7rem!important}
+#appSection #tab-home .home-welcome-title span{color:#d51d22}
+#appSection #tab-home .home-welcome-card p{color:#666b75!important}
+#appSection #tab-home .home-welcome-divider{border-color:#edf0f3!important;gap:1rem}
+#appSection #tab-home .home-welcome-divider a{min-height:82px;justify-content:center;padding:.6rem .4rem .45rem;border-radius:14px;background:rgba(255,255,255,.78);box-shadow:0 4px 14px rgba(15,23,42,.035);text-decoration:none;border:1px solid #f2f3f5}
+#appSection #tab-home .home-welcome-divider a>div{width:42px;height:42px;border-radius:11px;background:#fff5c4!important;color:#d51d22!important}
+#appSection #tab-home .home-welcome-divider a>div svg{color:#d51d22!important}
+#appSection #tab-home .home-welcome-divider a>span{color:#40444b!important;font-weight:600}
+#appSection #tab-home .home-welcome-divider a:hover{transform:translateY(-3px);border-color:#f4d21b}
+#appSection #tab-home .home-welcome-divider a:hover>span{color:#c71920!important}
+body.theme-light #appSection{background:#f6f7fb}
+body:not(.theme-light) #appSection{background:#15171c}
+body:not(.theme-light) #companySidebar{background:#202329;border-right-color:#30343b;color:#f3f4f6}
+body:not(.theme-light) .company-sidebar-brand{border-bottom-color:#353941}
+body:not(.theme-light) .company-sidebar-brand .company-sidebar-collapse{background:#30343b;color:#f4f4f5}
+body:not(.theme-light) .company-sidebar-heading .company-sidebar-label{color:#9ca3af}
+body:not(.theme-light) .company-sidebar-nav .sidebar-nav-tab{color:#e5e7eb}
+body:not(.theme-light) .company-sidebar-nav .sidebar-nav-tab:hover{background:rgba(255,220,22,.12);color:#fff}
+body:not(.theme-light) .company-sidebar-nav .sidebar-nav-tab.active{background:#ffdc16;color:#242424}
+body:not(.theme-light) #appSection #tab-home .home-welcome-card{background:#22252b!important;border-color:#373b43!important;box-shadow:0 14px 34px rgba(0,0,0,.25)!important}
+body:not(.theme-light) #appSection #tab-home .home-welcome-card h2,body:not(.theme-light) #appSection #tab-home .home-welcome-card p{color:#c6c9d0!important}
+body:not(.theme-light) #appSection #tab-home .home-welcome-title{color:#f8fafc!important}
+body:not(.theme-light) #appSection #tab-home .home-welcome-title span{color:#ff4248}
+body:not(.theme-light) #appSection #tab-home .home-welcome-divider{border-color:#3b4049!important}
+body:not(.theme-light) #appSection #tab-home .home-welcome-divider a{background:#2b2f36!important;border-color:#3b4049!important}
+body:not(.theme-light) #appSection #tab-home .home-welcome-divider a>span{color:#f1f3f5!important}
+@media(max-width:767px){#appSection #tab-home .home-welcome-card{padding:1.6rem 1.1rem!important}#appSection #tab-home .flex.items-center.justify-center{min-height:0}}
