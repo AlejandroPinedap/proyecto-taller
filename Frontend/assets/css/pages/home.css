@@ -2221,3 +2221,14 @@ body:not(.theme-light) #appSection #tab-home .home-welcome-divider{border-color:
 body:not(.theme-light) #appSection #tab-home .home-welcome-divider a{background:#2b2f36!important;border-color:#3b4049!important}
 body:not(.theme-light) #appSection #tab-home .home-welcome-divider a>span{color:#f1f3f5!important}
 @media(max-width:767px){#appSection #tab-home .home-welcome-card{padding:1.6rem 1.1rem!important}#appSection #tab-home .flex.items-center.justify-center{min-height:0}}
+
+/* Cabecera corporativa del dashboard */
+#appHeader .home-header-shell{border-bottom:2px solid #f4d21b;background:rgba(255,255,255,.96);box-shadow:0 3px 14px rgba(15,23,42,.045)!important;backdrop-filter:blur(16px)}
+#appHeader .home-header-eyebrow{color:#777d86!important}
+#appHeader .home-header-company{color:#252932!important}
+#appHeader .home-header-btn{color:#343941;border:1px solid #eceef1;background:#fff;border-radius:10px;box-shadow:0 2px 7px rgba(15,23,42,.04)}
+#appHeader .home-header-btn:hover{border-color:#f4d21b;background:#fffbea}
+body:not(.theme-light) #appHeader .home-header-shell{background:rgba(31,34,40,.97);border-bottom-color:#f4d21b}
+body:not(.theme-light) #appHeader .home-header-eyebrow,body:not(.theme-light) #appHeader .home-header-company{color:#f3f4f6!important}
+body:not(.theme-light) #appHeader .home-header-btn{color:#f3f4f6;background:#292d34;border-color:#3b4048}
+body:not(.theme-light) #appHeader .home-header-btn:hover{background:#383b40;border-color:#f4d21b}
