@@ -2072,3 +2072,55 @@ body.theme-light #loginSection.home-login .home-login-input {
   #loginSection.home-login { padding: 1rem; }
   #loginSection.home-login .home-login-card { padding: 1.35rem !important; }
 }
+
+
+/* LOGIN EMPRESA — corrección de centrado y capa de fondo */
+#loginSection.home-login:not(.hidden) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: calc(100vw / .85) !important;
+  height: calc(100dvh / .85) !important;
+  min-height: calc(100dvh / .85) !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 2rem 1rem !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: rgba(8, 11, 16, .62) !important;
+  -webkit-backdrop-filter: blur(7px) !important;
+  backdrop-filter: blur(7px) !important;
+  z-index: 12000 !important;
+}
+#loginSection.home-login:not(.hidden)::before {
+  content: none !important;
+}
+#loginSection.home-login:not(.hidden) > .w-full.max-w-md {
+  position: relative !important;
+  z-index: 1 !important;
+  flex: 0 0 auto !important;
+  width: min(100%, 29rem) !important;
+  max-width: 29rem !important;
+  margin: auto !important;
+  transform: none !important;
+}
+#loginSection.home-login .home-company-login-close {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 1.55rem !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+}
+@media (max-width: 620px) {
+  #loginSection.home-login:not(.hidden) {
+    padding: 1rem .85rem !important;
+  }
+}
