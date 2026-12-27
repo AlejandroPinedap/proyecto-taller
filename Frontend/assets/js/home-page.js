@@ -153,6 +153,14 @@
     if (!sidebar || !toggle || !appSection || toggle.dataset.bound === "1") return;
 
     toggle.dataset.bound = "1";
+    const brandLogo = document.getElementById("brandLogo");
+    const sidebarLogo = document.getElementById("companySidebarLogo");
+    if (brandLogo && sidebarLogo) {
+      const syncLogo = () => sidebarLogo.setAttribute("src", brandLogo.getAttribute("src") || "assets/lightlogo.png");
+      syncLogo();
+      new MutationObserver(syncLogo).observe(brandLogo, { attributes: true, attributeFilter: ["src"] });
+    }
+
     appSection.classList.remove("sidebar-expanded");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Expandir menú");
