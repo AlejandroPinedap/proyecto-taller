@@ -145,8 +145,30 @@
     tryBind();
   }
 
+
+  function setupCompanySidebar() {
+    const sidebar = document.getElementById("companySidebar");
+    const toggle = document.getElementById("companySidebarToggle");
+    const appSection = document.getElementById("appSection");
+    if (!sidebar || !toggle || !appSection || toggle.dataset.bound === "1") return;
+
+    toggle.dataset.bound = "1";
+    appSection.classList.remove("sidebar-expanded");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Expandir menú");
+    toggle.title = "Expandir menú";
+
+    toggle.addEventListener("click", () => {
+      const expanded = appSection.classList.toggle("sidebar-expanded");
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.setAttribute("aria-label", expanded ? "Contraer menú" : "Expandir menú");
+      toggle.title = expanded ? "Contraer menú" : "Expandir menú";
+    });
+  }
+
   function init() {
     setupMobileMenu();
+    setupCompanySidebar();
     syncCompanyNameMobile();
     syncLogoutMobile();
     setupPublicCatalogButtons();
