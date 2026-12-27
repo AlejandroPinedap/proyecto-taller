@@ -37,7 +37,9 @@
     } catch (_) {}
 
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-      btn.textContent = isLight ? "🌙" : "🌞";
+      if (btn.id !== "themeTogglePortal") {
+        btn.textContent = isLight ? "🌙" : "🌞";
+      }
       btn.setAttribute(
         "title",
         isLight ? "Cambiar a oscuro" : "Cambiar a claro"
