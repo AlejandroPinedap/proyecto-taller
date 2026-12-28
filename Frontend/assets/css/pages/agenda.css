@@ -446,8 +446,12 @@ body[data-page="notas"] #modalBody #event-create-sale,
 body[data-page="notas"] #modalBody #event-send-whatsapp {
   border-radius: 11px !important;
 }
-body[data-page="notas"] #modalBody #modalClose {
-  border-radius: 12px !important;
+body[data-page="notas"] #modal > .ui-modal-panel > #modalClose {
+  top: 14px !important;
+  right: 14px !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 11px !important;
 }
 
 /* Tema claro: superficie limpia, campos suaves y contraste alto */
@@ -538,4 +542,26 @@ body.theme-light[data-page="notas"] #modalBody #day-events-close:hover {
   body[data-page="notas"] #modalBody .flex.gap-2 > button {
     min-height: 44px;
   }
+}
+
+/* Tarjetas de citas dentro de la ventana "Citas del día" */
+body[data-page="notas"] #modalBody [class*="max-h-[60vh]"] > div {
+  border-color: #41434a !important;
+  border-radius: 12px !important;
+  background: #292b30 !important;
+  padding: 14px !important;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+body[data-page="notas"] #modalBody [class*="max-h-[60vh]"] > div:hover {
+  border-color: rgba(255, 214, 10, .55) !important;
+  background: #303238 !important;
+  transform: translateY(-1px);
+}
+body.theme-light[data-page="notas"] #modalBody [class*="max-h-[60vh]"] > div {
+  border-color: #e2e5e9 !important;
+  background: #f8f9fb !important;
+}
+body.theme-light[data-page="notas"] #modalBody [class*="max-h-[60vh]"] > div:hover {
+  border-color: #e2bd00 !important;
+  background: #fffdf2 !important;
 }
