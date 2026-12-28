@@ -925,3 +925,41 @@ body[data-page="notas"] #calendar-settings .agenda-settings-icon {
 body[data-page="notas"] #calendar-settings:hover .agenda-settings-icon {
   color: #ffdf55;
 }
+
+
+/* Refuerzo de marca: selector directo para vencer las clases de gradiente heredadas */
+#modal #event-save,
+#modalBody #event-save {
+  background-color: #f2cf32 !important;
+  background-image: none !important;
+  color: #252525 !important;
+  border: 1px solid #e2bd27 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+#modal #event-save:hover,
+#modalBody #event-save:hover {
+  background-color: #ffdf55 !important;
+  background-image: none !important;
+  color: #252525 !important;
+  border-color: #f2cf32 !important;
+  box-shadow: 0 3px 10px rgba(242,207,50,.16) !important;
+}
+
+/* Configuración: icono de controles minimalista, oscuro y monocromático */
+#calendar-settings .agenda-settings-icon {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  color: #34363b !important;
+  stroke: #34363b !important;
+  stroke-width: 1.7 !important;
+}
+#calendar-settings:hover .agenda-settings-icon {
+  color: #202124 !important;
+  stroke: #202124 !important;
+}
+body:not(.theme-light) #calendar-settings .agenda-settings-icon {
+  color: #e0e0e0 !important;
+  stroke: #e0e0e0 !important;
+}
