@@ -711,3 +711,52 @@ body[data-page="notas"] #modalBody {
     padding-top: 14px !important;
   }
 }
+
+
+/* X y barra comparten el lateral derecho con una separación visible */
+body[data-page="notas"] #modal > .ui-modal-panel > #modalClose {
+  position: absolute !important;
+  top: 14px !important;
+  right: 18px !important;
+  align-self: auto !important;
+  flex: none !important;
+  margin: 0 !important;
+  z-index: 10070 !important;
+}
+body[data-page="notas"] #modalBody {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: 92dvh !important;
+  padding-top: 58px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #686b73 transparent !important;
+}
+body[data-page="notas"] #modalBody::-webkit-scrollbar {
+  width: 5px;
+}
+body[data-page="notas"] #modalBody::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 8px;
+}
+body[data-page="notas"] #modalBody::-webkit-scrollbar-thumb {
+  background: #686b73;
+  border-radius: 99px;
+}
+body.theme-light[data-page="notas"] #modalBody {
+  scrollbar-color: #c1c5cc transparent !important;
+}
+body.theme-light[data-page="notas"] #modalBody::-webkit-scrollbar-thumb {
+  background: #c1c5cc;
+}
+@media (max-width: 640px) {
+  body[data-page="notas"] #modal > .ui-modal-panel > #modalClose {
+    top: 12px !important;
+    right: 16px !important;
+  }
+  body[data-page="notas"] #modalBody {
+    max-height: 94dvh !important;
+    padding-top: 58px !important;
+  }
+}
