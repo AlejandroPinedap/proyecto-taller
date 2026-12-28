@@ -283,6 +283,22 @@ function createDayElement(day, isOtherMonth, date, isToday = false, dayEvents = 
   return dayEl;
 }
 
+function restoreCalendarModalLayout() {
+  const modal = document.getElementById("modal");
+  const body = document.getElementById("modalBody");
+  const panel = modal?.querySelector(".ui-modal-panel") || modal?.firstElementChild;
+  const close = document.getElementById("modalClose");
+  if (!panel || !body) return;
+
+  const header = panel.querySelector(":scope > .agenda-new-event-header");
+  if (header) {
+    if (close && close.parentElement === header) panel.insertBefore(close, body);
+    header.remove();
+  }
+  panel.querySelector(":scope > .agenda-new-event-footer")?.remove();
+  body.classList.remove("agenda-new-event-body");
+}
+
 function openNewEventModal(date = null) {
   const defaultDate = date || currentDate;
   const defaultDateTime = formatDateTime(defaultDate);
@@ -291,9 +307,10 @@ function openNewEventModal(date = null) {
   const body = document.getElementById("modalBody");
   const close = document.getElementById("modalClose");
   if (!modal || !body || !close) return;
-  
+  restoreCalendarModalLayout();
+
   body.innerHTML = `
-    <div class="space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar pr-2">
+    <div class="space-y-4">
       <h3 class="text-lg font-semibold text-white dark:text-white theme-light:text-slate-900 mb-4">Nueva cita</h3>
 
       <div class="mb-3">
@@ -389,6 +406,36 @@ function openNewEventModal(date = null) {
       </div>
     </div>
   `;
+
+  const panel = modal.querySelector(".ui-modal-panel") || modal.firstElementChild;
+  const formContent = body.firstElementChild;
+  const title = formContent?.querySelector("h3");
+  const actions = formContent?.querySelector("#event-save")?.parentElement;
+  const cancelButton = formContent?.querySelector("#event-cancel");
+  const saveButton = formContent?.querySelector("#event-save");
+
+  if (panel && formContent && title && actions && cancelButton && saveButton) {
+    const header = document.createElement("div");
+    header.className = "agenda-new-event-header";
+    header.appendChild(title);
+    header.appendChild(close);
+    panel.insertBefore(header, body);
+
+    const footer = document.createElement("div");
+    footer.className = "agenda-new-event-footer";
+    cancelButton.textContent = "Cancelar";
+    saveButton.textContent = "Guardar cita";
+    actions.className = "agenda-new-event-actions";
+    actions.insertBefore(cancelButton, saveButton);
+    actions.appendChild(saveButton);
+    footer.appendChild(actions);
+    panel.appendChild(footer);
+
+    body.classList.add("agenda-new-event-body");
+    formContent.classList.add("agenda-new-event-content");
+    close.setAttribute("aria-label", "Cerrar");
+    close.removeAttribute("title");
+  }
   
   modal.classList.remove("hidden");
   
@@ -787,6 +834,7 @@ function openEventModal(event) {
   const body = document.getElementById("modalBody");
   const close = document.getElementById("modalClose");
   if (!modal || !body || !close) return;
+  restoreCalendarModalLayout();
   
   const startDate = new Date(event.startDate);
   const notificationAt = event.notificationAt ? new Date(event.notificationAt) : null;
@@ -1022,6 +1070,7 @@ function openEditEventModal(event) {
   const modal = document.getElementById("modal");
   const body = document.getElementById("modalBody");
   if (!modal || !body) return;
+  restoreCalendarModalLayout();
   
   const startDate = new Date(event.startDate);
   const notificationAt = event.notificationAt ? new Date(event.notificationAt) : null;
@@ -1390,6 +1439,7 @@ function openDayEventsModal(date, dayEvents) {
   const modal = document.getElementById("modal");
   const body = document.getElementById("modalBody");
   if (!modal || !body) return;
+  restoreCalendarModalLayout();
   
   const dateStr = date.toLocaleDateString('es-CO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
   
@@ -1765,6 +1815,7 @@ function openCalendarSettings() {
   const body = document.getElementById("modalBody");
   const close = document.getElementById("modalClose");
   if (!modal || !body || !close) return;
+  restoreCalendarModalLayout();
   
   body.innerHTML = `
     <div class="space-y-4">
