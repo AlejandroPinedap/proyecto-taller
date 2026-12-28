@@ -256,10 +256,6 @@ body.theme-dark .company-sidebar__toggle {
   color: #20252b;
 }
 
-.company-sidebar__nav .nav-tab.active {
-  color: #24272c !important;
-}
-
 body.theme-dark .company-sidebar__nav .nav-tab {
   color: #c8cdd4;
 }
@@ -595,16 +591,6 @@ body.theme-dark .company-sidebar__top {
   outline-offset: 2px;
 }
 
-.company-sidebar__nav .nav-tab.active {
-  background: linear-gradient(105deg, #ffd400 0%, #ffdf45 100%) !important;
-  border-color: rgba(221, 174, 0, .72) !important;
-  box-shadow: 0 5px 16px rgba(215, 170, 0, .20), inset 0 1px 0 rgba(255, 255, 255, .36);
-}
-
-body.theme-dark .company-sidebar__nav .nav-tab.active {
-  color: #202329 !important;
-}
-
 .company-sidebar__footer {
   background: linear-gradient(110deg, #c91625, #df1d2d 70%, #a90f1b);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
@@ -838,17 +824,6 @@ body.theme-dark[data-page="home"] .company-shortcut:nth-child(2) .company-shortc
 body.theme-dark[data-page="home"] main,
 body.theme-dark[data-page="home"] main #appSection:not(.hidden) {
   background: #222224 !important;
-}
-
-body.theme-dark[data-page="home"] #companySidebar .company-sidebar__nav .nav-tab.active {
-  background: #ffd60a !important;
-  border-color: #ffd60a !important;
-  color: #1c1c1e !important;
-  box-shadow: none !important;
-}
-
-body.theme-dark[data-page="home"] #companySidebar .nav-tab.active * {
-  color: #1c1c1e !important;
 }
 
 body.theme-dark[data-page="home"] #companySidebar .nav-tab:not(.active) {
@@ -1184,4 +1159,260 @@ body[data-page="home"] #appHeader :is(#notifBell, #notifBellMobile, #logoutBtn#l
 
 body[data-page="home"] #appHeader .home-header-actions .js-open-public-catalog {
   height: 36px;
+}
+
+body[data-page="home"] #tab-home.company-home .company-home__backdrop {
+  display: none;
+}
+
+body[data-page="home"] #tab-home.company-home::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  background: url("../../img/portal-taller.jpg") center / cover no-repeat;
+  filter: blur(4px);
+  opacity: .22;
+}
+
+body.theme-light[data-page="home"] #tab-home.company-home::before {
+  opacity: .12;
+}
+
+body.theme-dark[data-page="home"] #tab-home .company-welcome-card {
+  background: rgba(37, 37, 39, .86);
+}
+
+body[data-page="home"] #appSection:not(.sidebar-expanded) .company-sidebar__caption {
+  display: none;
+}
+
+body.theme-light[data-page="home"] #tab-home .company-welcome-card {
+  background: rgba(255, 255, 255, .72);
+  border: 0;
+  box-shadow: none;
+}
+
+body.theme-light[data-page="home"] #tab-home .company-shortcut {
+  position: relative;
+  background: rgba(240, 242, 245, .85);
+  border: 0;
+  box-shadow: none;
+}
+
+body.theme-light[data-page="home"] #tab-home .company-shortcut:hover {
+  background: #fff4bd;
+}
+
+body.theme-light[data-page="home"] #tab-home .company-shortcut::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  width: 40%;
+  height: 3px;
+  background: #e3141b;
+}
+
+body.theme-light[data-page="home"] #companySidebar {
+  background: #fff !important;
+  box-shadow: none !important;
+  border-right: 1px solid #eef0f2 !important;
+}
+
+body.theme-light[data-page="home"] #companySidebar .company-sidebar__top {
+  background: #fff;
+  border-bottom: 0;
+}
+
+body.theme-light[data-page="home"] #companySidebar .nav-tab {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.theme-light[data-page="home"] #companySidebar .nav-tab:not(.active):not(:hover) {
+  background: transparent !important;
+}
+
+body.theme-light[data-page="home"] #appHeader .home-header-shell {
+  background: #fff;
+  box-shadow: none;
+  border-bottom: 1px solid #eef0f2;
+}
+
+body.theme-light[data-page="home"] #appHeader .home-header-btn {
+  background: #f3f4f6;
+  border-color: transparent !important;
+}
+
+body[data-page="home"] #companySidebar :is(.nav-tab, .company-sidebar__toggle, .company-sidebar__brand) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body[data-page="home"] #companySidebar :is(.nav-tab, .company-sidebar__toggle, .company-sidebar__brand):is(:focus, :focus-visible, :active) {
+  outline: none !important;
+  box-shadow: 0 0 0 2px #ffd60a !important;
+  border-color: #ffd60a !important;
+}
+
+body[data-page="home"] #companySidebar .nav-tab:not(.active):active {
+  background: rgba(255, 214, 10, .22) !important;
+}
+
+body[data-page="home"] #appSection#appSection #companySidebar#companySidebar .nav-tab.active,
+body[data-page="home"] #appSection#appSection #companySidebar#companySidebar .nav-tab.active:is(:hover, :focus, :active) {
+  background: #ffd60a !important;
+  background-image: none !important;
+  border-color: #ffd60a !important;
+  color: #1c1c1e !important;
+  box-shadow: none !important;
+}
+
+body[data-page="home"] #appSection#appSection #companySidebar#companySidebar .nav-tab.active * {
+  color: #1c1c1e !important;
+}
+
+body[data-page="home"] #appSection:not(.sidebar-expanded) #companySidebar .company-sidebar__nav {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  align-items: center;
+  scrollbar-width: none;
+}
+
+body[data-page="home"] #appSection:not(.sidebar-expanded) #companySidebar .company-sidebar__nav .nav-tab {
+  width: 42px !important;
+  padding: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  justify-content: center !important;
+  gap: 0;
+}
+
+body[data-page="home"] #appSection:not(.sidebar-expanded) #companySidebar .company-sidebar__nav .nav-tab svg {
+  margin: 0;
+}
+
+/* Fuentes un poco más grandes (sin tocar el título de bienvenida) */
+body[data-page="home"] #companySidebar .company-sidebar__nav .nav-tab .sidebar-label {
+  font-size: .95rem;
+}
+body[data-page="home"] #companySidebar .company-sidebar__caption {
+  font-size: .68rem;
+}
+body[data-page="home"] #companySidebar .company-sidebar__footer .sidebar-label {
+  font-size: .9rem;
+}
+body[data-page="home"] #companySidebar .company-sidebar__footer small {
+  font-size: .72rem;
+}
+body[data-page="home"] #tab-home .company-welcome-card__description {
+  font-size: 1.08rem;
+}
+body[data-page="home"] #tab-home .company-shortcut {
+  font-size: 1rem;
+}
+body[data-page="home"] #appHeader .home-header-eyebrow {
+  font-size: .85rem;
+}
+body[data-page="home"] #appHeader .home-header-company {
+  font-size: 1.1rem;
+}
+body[data-page="home"] #appHeader .home-header-actions .js-open-public-catalog::after {
+  font-size: .98rem;
+}
+body[data-page="home"] #mobileMenu .mobile-nav-tab {
+  font-size: .95rem;
+}
+
+/* "Tu Empresa" con corte diagonal en ambos modos */
+body[data-page="home"] #companySidebar .company-sidebar__footer {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 1.4rem 1rem .8rem;
+  background: #d9040c;
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 34%, 100% 100%, 0 100%);
+}
+
+/* Que "Diagnóstico Renault IA" no salga cortado */
+body[data-page="home"] #companySidebar .company-sidebar__nav .nav-tab .sidebar-label {
+  font-size: .88rem;
+}
+
+/* Celular: menú por encima de la pantalla */
+@media (max-width: 767px) {
+  body[data-page="home"] #appHeader {
+    position: sticky !important;
+    top: 0;
+    z-index: 2000 !important;
+    overflow: visible !important;
+  }
+  body[data-page="home"] #appHeader .home-header-shell {
+    overflow: visible !important;
+  }
+  body[data-page="home"] #mobileMenu#mobileMenu {
+    position: fixed;
+    top: 4.5rem;
+    left: 0;
+    right: 0;
+    z-index: 2001;
+    max-height: calc(100dvh / .85 - 4.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 2rem;
+  }
+}
+
+/* Celular: el menú reemplaza la pantalla mientras está abierto */
+@media (max-width: 767px) {
+  body[data-page="home"]:has(#mobileMenu:not(.hidden)) #appSection {
+    display: none !important;
+  }
+  body[data-page="home"]:has(#mobileMenu:not(.hidden)) #appHeader {
+    position: relative !important;
+  }
+}
+
+/* Celular: sin azul en el menú ni en Salir */
+body[data-page="home"] #appHeader #mobileMenu#mobileMenu .mobile-nav-tab {
+  -webkit-tap-highlight-color: transparent;
+}
+body.theme-light[data-page="home"] #appHeader #mobileMenu#mobileMenu {
+  background: #fff !important;
+}
+body.theme-light[data-page="home"] #appHeader #mobileMenu#mobileMenu .mobile-nav-tab:not(.active) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #252a32 !important;
+}
+body[data-page="home"] #appHeader #mobileMenu#mobileMenu .mobile-nav-tab.active,
+body[data-page="home"] #appHeader #mobileMenu#mobileMenu .mobile-nav-tab:active {
+  background: #ffd60a !important;
+  border-color: #ffd60a !important;
+  box-shadow: none !important;
+  color: #1c1c1e !important;
+}
+body[data-page="home"] #appHeader #mobileMenu#mobileMenu #logoutBtnMobile#logoutBtnMobile {
+  background: rgba(227,20,27,.12) !important;
+  border: 1px solid rgba(227,20,27,.4) !important;
+  box-shadow: none !important;
+  color: #ef3b41 !important;
+  font-weight: 700;
+}
+
+/* Celular: el inicio llena la pantalla (compensa el zoom .85) */
+@media (max-width: 767px) {
+  body[data-page="home"] #appSection#appSection:not(.hidden),
+  body[data-page="home"] #tab-home.company-home.active {
+    min-height: calc(100dvh / .85 - 4.9rem) !important;
+  }
+  body[data-page="home"] #tab-home.company-home.active {
+    box-sizing: border-box;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
 }
