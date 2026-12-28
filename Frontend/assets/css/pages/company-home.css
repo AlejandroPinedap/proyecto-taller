@@ -258,3 +258,72 @@ body.theme-dark .company-shortcut:hover {
     text-align: center;
   }
 }
+
+/* === Modo oscuro renovado (según boceto) === */
+body.theme-dark[data-page="home"] { --d-bg:#222224; --d-side:#29292b; --d-top:#1c1c1e; --d-card:#2e2e30; --d-line:#38383b; --d-text:#f5f5f5; --d-muted:#c4c4c6; }
+body.theme-dark[data-page="home"],
+body.theme-dark[data-page="home"] #appSection:not(.hidden),
+body.theme-dark[data-page="home"] .company-home { background:var(--d-bg) !important; }
+body.theme-dark[data-page="home"] .company-home__backdrop { display:none; }
+body.theme-dark[data-page="home"] #appHeader .home-header-shell { background:var(--d-top); }
+body.theme-dark[data-page="home"] #companySidebar { background:var(--d-side); border-right-color:var(--d-line); box-shadow:none; }
+
+/* Opción activa amarilla */
+body.theme-dark[data-page="home"] .company-sidebar__nav .nav-tab.active { background:#ffd60a !important; border-color:#ffd60a !important; color:#1c1c1e !important; box-shadow:none; }
+
+/* Bloque rojo con corte diagonal, pegado abajo */
+body.theme-dark[data-page="home"] .company-sidebar__footer { margin:0; border:0; border-radius:0; padding:1.4rem 1rem .8rem; background:#d9040c; color:#fff; box-shadow:none; clip-path:polygon(0 0,100% 34%,100% 100%,0 100%); }
+
+/* Panel central sin borde */
+body.theme-dark[data-page="home"] .company-welcome-card { background:#252527; border:0; box-shadow:none; color:var(--d-text); }
+body.theme-dark[data-page="home"] .company-welcome-card__title { color:var(--d-text); }
+body.theme-dark[data-page="home"] .company-welcome-card__title span { color:#f01c22; }
+body.theme-dark[data-page="home"] :is(.company-welcome-card__eyebrow,.company-welcome-card__description) { color:var(--d-muted); }
+body.theme-dark[data-page="home"] .company-welcome-card__emblem { background:#fff4bd; border:2px solid #ffd60a; color:#d9040c; }
+
+/* Tarjetas verticales con línea roja */
+body.theme-dark[data-page="home"] .company-home-shortcuts { gap:2rem; }
+body.theme-dark[data-page="home"] .company-shortcut { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.65rem; padding:1rem .5rem 1.1rem; background:var(--d-card); border:0; border-radius:1rem; color:var(--d-text); text-align:center; }
+body.theme-dark[data-page="home"] .company-shortcut::after { content:""; position:absolute; bottom:0; left:30%; width:40%; height:3px; background:#e3141b; }
+body.theme-dark[data-page="home"] .company-shortcut__icon { background:#f4d35e; color:#8a0006; }
+body.theme-dark[data-page="home"] .company-shortcut:nth-child(2) .company-shortcut__icon { background:#a98d8f; }
+@media (max-width:640px) { body.theme-dark[data-page="home"] .company-home-shortcuts { gap:.6rem; } }
+
+/* Quitar marco azul */
+body.theme-dark[data-page="home"] main,
+body.theme-dark[data-page="home"] main #appSection:not(.hidden) {
+  background: #222224 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Opción activa amarilla */
+body.theme-dark[data-page="home"] #companySidebar .company-sidebar__nav .nav-tab.active {
+  background: #ffd60a !important;
+  border-color: #ffd60a !important;
+  color: #1c1c1e !important;
+  box-shadow: none !important;
+}
+body.theme-dark[data-page="home"] #companySidebar .nav-tab.active * {
+  color: #1c1c1e !important;
+}
+
+/* Borde azul al pasar o enfocar */
+body.theme-dark[data-page="home"] #companySidebar .nav-tab:not(.active) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-dark[data-page="home"] #companySidebar .nav-tab:focus-visible {
+  outline: 2px solid #ffd60a;
+}
+
+/* Logo sin degradado */
+body.theme-dark[data-page="home"] #companySidebar .company-sidebar__top,
+body.theme-dark[data-page="home"] #companySidebar [class*="company-sidebar__header"] {
+  background: #29292b !important;
+}
