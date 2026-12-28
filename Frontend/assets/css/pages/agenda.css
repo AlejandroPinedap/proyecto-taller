@@ -963,3 +963,44 @@ body:not(.theme-light) #calendar-settings .agenda-settings-icon {
   color: #e0e0e0 !important;
   stroke: #e0e0e0 !important;
 }
+
+/* Nueva cita: Cancelar sin tonos azules en ambos temas */
+body[data-page="notas"] #modal > .ui-modal-panel .agenda-new-event-footer #event-cancel,
+body[data-page="notas"] #modalBody #event-cancel {
+  background: #34363b !important;
+  background-color: #34363b !important;
+  background-image: none !important;
+  border: 1px solid #4a4c52 !important;
+  color: #e7e8eb !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+body[data-page="notas"] #modal > .ui-modal-panel .agenda-new-event-footer #event-cancel:hover,
+body[data-page="notas"] #modalBody #event-cancel:hover {
+  background: #41434a !important;
+  background-color: #41434a !important;
+  background-image: none !important;
+  border-color: #666970 !important;
+  color: #fff !important;
+}
+body[data-page="notas"] #modal > .ui-modal-panel .agenda-new-event-footer #event-cancel:focus-visible,
+body[data-page="notas"] #modalBody #event-cancel:focus-visible {
+  outline: 2px solid #f2cf32 !important;
+  outline-offset: 3px !important;
+}
+body.theme-light[data-page="notas"] #modal > .ui-modal-panel .agenda-new-event-footer #event-cancel,
+body.theme-light[data-page="notas"] #modalBody #event-cancel {
+  background: #f1f2f4 !important;
+  background-color: #f1f2f4 !important;
+  background-image: none !important;
+  border-color: #e0e3e8 !important;
+  color: #343a43 !important;
+  box-shadow: none !important;
+}
+body.theme-light[data-page="notas"] #modal > .ui-modal-panel .agenda-new-event-footer #event-cancel:hover,
+body.theme-light[data-page="notas"] #modalBody #event-cancel:hover {
+  background: #e7e9ed !important;
+  background-color: #e7e9ed !important;
+  border-color: #d4d8df !important;
+  color: #252a32 !important;
+}
