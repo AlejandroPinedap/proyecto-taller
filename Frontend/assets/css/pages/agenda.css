@@ -565,3 +565,91 @@ body.theme-light[data-page="notas"] #modalBody [class*="max-h-[60vh]"] > div:hov
   border-color: #e2bd00 !important;
   background: #fffdf2 !important;
 }
+
+
+/* Ajustes de interacción: cierre integrado y un único scroll en los modales */
+body[data-page="notas"] #modal {
+  overflow: hidden !important;
+}
+body[data-page="notas"] #modal > .ui-modal-panel {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 92dvh !important;
+  overflow: hidden !important;
+}
+body[data-page="notas"] #modalBody {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 92dvh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  padding-top: 58px !important;
+  overscroll-behavior: contain;
+}
+/* Algunos formularios traen un segundo contenedor desplazable dentro del cuerpo */
+body[data-page="notas"] #modalBody > div:first-child {
+  max-height: none !important;
+  overflow: visible !important;
+  padding-right: 0 !important;
+}
+/* Botón cerrar: discreto, sin rojo ni halo blanco */
+body[data-page="notas"] #modal > .ui-modal-panel > #modalClose {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  z-index: 10070 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  padding: 0 !important;
+  border: 1px solid #4a4c52 !important;
+  border-radius: 11px !important;
+  background: #303238 !important;
+  background-image: none !important;
+  color: #f3d84b !important;
+  font-size: 25px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+body[data-page="notas"] #modal > .ui-modal-panel > #modalClose:hover {
+  border-color: rgba(255, 214, 10, .65) !important;
+  background: rgba(255, 214, 10, .12) !important;
+  color: #ffe34d !important;
+  transform: rotate(90deg);
+}
+body[data-page="notas"] #modal > .ui-modal-panel > #modalClose:focus-visible {
+  outline: 2px solid #ffd60a !important;
+  outline-offset: 3px !important;
+}
+body.theme-light[data-page="notas"] #modal > .ui-modal-panel > #modalClose {
+  border-color: #e1e4e9 !important;
+  background: #f1f2f4 !important;
+  color: #6b7079 !important;
+}
+body.theme-light[data-page="notas"] #modal > .ui-modal-panel > #modalClose:hover {
+  border-color: #d2aa00 !important;
+  background: #fff7cc !important;
+  color: #725c00 !important;
+}
+@media (max-width: 640px) {
+  body[data-page="notas"] #modal > .ui-modal-panel {
+    max-height: 94dvh !important;
+  }
+  body[data-page="notas"] #modalBody {
+    max-height: 94dvh !important;
+    padding-top: 58px !important;
+  }
+  body[data-page="notas"] #modal > .ui-modal-panel > #modalClose {
+    top: 12px !important;
+    right: 12px !important;
+  }
+}
