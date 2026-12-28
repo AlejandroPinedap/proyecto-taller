@@ -686,3 +686,28 @@ body.theme-light[data-page="notas"] #modalBody #event-cancel:hover {
   background: #e7e9ed !important;
   border-color: #d4d8df !important;
 }
+
+
+/* La X ocupa su propia franja; nunca se superpone al contenido desplazable */
+body[data-page="notas"] #modal > .ui-modal-panel > #modalClose {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  align-self: flex-end !important;
+  flex: 0 0 38px !important;
+  margin: 10px 20px 0 0 !important;
+}
+body[data-page="notas"] #modalBody {
+  flex: 1 1 auto !important;
+  max-height: calc(92dvh - 62px) !important;
+  padding-top: 16px !important;
+}
+@media (max-width: 640px) {
+  body[data-page="notas"] #modal > .ui-modal-panel > #modalClose {
+    margin: 10px 16px 0 0 !important;
+  }
+  body[data-page="notas"] #modalBody {
+    max-height: calc(94dvh - 62px) !important;
+    padding-top: 14px !important;
+  }
+}
