@@ -11,6 +11,7 @@
   }
 
   function setupMobileMenu() {
+    if (document.body.dataset.page !== "home") return; // otras páginas ya controlan su menú
     const mobileMenuToggle = document.getElementById("mobileMenuToggle");
     const mobileMenu = document.getElementById("mobileMenu");
     if (!mobileMenuToggle || !mobileMenu) return;

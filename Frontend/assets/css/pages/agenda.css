@@ -1,0 +1,299 @@
+/* Agenda: ubicación junto al menú */
+body[data-page="notas"] #appSection #tab-notas {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1rem;
+}
+
+/* Las ventanas quedan por encima del menú y la barra superior */
+body[data-page="notas"] #appSection #modal {
+  z-index: 3000;
+}
+
+@media (min-width: 768px) {
+
+  /* El menú queda sobre la barra superior para que el logo se vea completo */
+  body[data-page="notas"] #appSection #companySidebar {
+    z-index: 1001;
+  }
+
+  body[data-page="notas"] #appSection #tab-notas {
+    width: 0;
+    box-sizing: border-box;
+  }
+
+  body[data-page="notas"] #appHeader,
+  body[data-page="notas"] #appHeader .home-header-shell {
+    margin: 0 !important;
+  }
+
+  body[data-page="notas"] #appHeader {
+    padding: 0 !important;
+  }
+}
+
+body[data-page="notas"] #appSection #tab-notas>* {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+body[data-page="notas"] #appSection#appSection:not(.hidden) {
+  box-sizing: border-box;
+}
+
+/* ===== Calendario: colores de la marca ===== */
+body[data-page="notas"] {
+  --ag-card: #252527;
+  --ag-cell: #2e2e30;
+  --ag-other: #272729;
+  --ag-line: #38383b;
+  --ag-text: #f5f5f5;
+  --ag-muted: #a9a9ad;
+}
+
+body.theme-light[data-page="notas"] {
+  --ag-card: #fff;
+  --ag-cell: #fff;
+  --ag-other: #f4f5f7;
+  --ag-line: #e6e8eb;
+  --ag-text: #252a32;
+  --ag-muted: #68717c;
+}
+
+body.theme-light[data-page="notas"] #appSection#appSection:not(.hidden) {
+  background: #eef0f3 !important;
+}
+
+body[data-page="notas"] #tab-notas .notes-calendar-panel,
+body[data-page="notas"] #tab-notas .notes-calendar-panel {
+  background: var(--ag-card) !important;
+  border: 0 !important;
+  border-radius: 1.2rem !important;
+  box-shadow: none !important;
+  color: var(--ag-text);
+  padding: 1.25rem !important;
+}
+
+body[data-page="notas"] #tab-notas h2 {
+  color: var(--ag-text) !important;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+/* Botones */
+body[data-page="notas"] #tab-notas .notes-calendar-panel button[id^="calendar-"] {
+  background: var(--ag-cell) !important;
+  background-image: none !important;
+  color: var(--ag-text) !important;
+  border: 1px solid var(--ag-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  min-height: 38px;
+  padding: .4rem .9rem;
+  font-size: .9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transform: none !important;
+}
+
+body[data-page="notas"] #tab-notas .notes-calendar-panel button[id^="calendar-"]:hover {
+  border-color: #ffd60a !important;
+}
+
+body[data-page="notas"] #tab-notas .notes-calendar-panel button[id^="calendar-"]:focus-visible {
+  outline: 2px solid #ffd60a;
+  outline-offset: 2px;
+}
+
+body[data-page="notas"] #tab-notas .notes-calendar-panel button#calendar-new-event,
+body[data-page="notas"] #tab-notas .notes-calendar-panel button[id^="calendar-"][class*="bg-blue-600"] {
+  background: #ffd60a !important;
+  border-color: #ffd60a !important;
+  color: #1c1c1e !important;
+}
+
+body[data-page="notas"] #calendar-month-year {
+  color: var(--ag-text) !important;
+  font-size: 1.15rem;
+  text-transform: capitalize;
+  min-width: 11rem;
+  text-align: center;
+}
+
+/* Encabezado de días y celdas */
+body[data-page="notas"] #calendar-grid>div {
+  color: var(--ag-muted) !important;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: .5rem 0;
+}
+
+body[data-page="notas"] #calendar-days {
+  gap: 6px;
+}
+
+body[data-page="notas"] #calendar-days .notes-cal-day-cell {
+  background: var(--ag-cell) !important;
+  border: 1px solid var(--ag-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  padding: .4rem !important;
+  min-width: 0;
+}
+
+body[data-page="notas"] #calendar-days .notes-cal-day-cell:hover {
+  border-color: #ffd60a !important;
+}
+
+body[data-page="notas"] #calendar-days .notes-cal-day-cell.notes-cal-day--other {
+  background: var(--ag-other) !important;
+  opacity: .6;
+}
+
+body[data-page="notas"] #calendar-days .notes-cal-day-cell>div:first-child {
+  color: var(--ag-text) !important;
+  font-size: .85rem;
+}
+
+/* Hoy: círculo amarillo */
+body[data-page="notas"] #calendar-days .notes-cal-day-cell[class*="ring-blue-500"] {
+  border-color: #ffd60a !important;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
+
+body[data-page="notas"] #calendar-days .notes-cal-day-cell[class*="ring-blue-500"]>div:first-child {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: #ffd60a;
+  color: #1c1c1e !important;
+}
+
+/* Citas: conservan su color */
+body[data-page="notas"] #calendar-days .notes-cal-day-cell [style*="background-color"] {
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+@media (min-width:768px) {
+  body[data-page="notas"] #calendar-days .notes-cal-day-cell:not(.notes-cal-week) {
+    min-height: 5.5rem !important;
+  }
+}
+
+@media (max-width:767px) {
+  body[data-page="notas"] #tab-notas .notes-calendar-panel {
+    padding: .6rem !important;
+  }
+
+  body[data-page="notas"] #calendar-days {
+    gap: 3px;
+  }
+
+  body[data-page="notas"] #calendar-days .notes-cal-day-cell {
+    padding: .15rem !important;
+  }
+
+  body[data-page="notas"] #calendar-month-year {
+    min-width: 0;
+    font-size: 1rem;
+  }
+}
+
+/* La agenda cabe en la pantalla sin desplazar (computador) */
+@media (min-width: 768px) and (min-height: 540px) {
+  body[data-page="notas"] main #appSection#appSection:not(.hidden) {
+    height: calc(100dvh / .85 - 6.4rem);
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body[data-page="notas"] #appSection #tab-notas {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: .6rem;
+  }
+
+  body[data-page="notas"] #tab-notas>div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-page="notas"] #tab-notas .notes-calendar-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin: 0 !important;
+    padding: .8rem !important;
+  }
+
+  body[data-page="notas"] #tab-notas .notes-calendar-panel>div:not(#calendar-days) {
+    flex: none;
+    margin-bottom: .4rem !important;
+  }
+
+  body[data-page="notas"] #calendar-grid>div {
+    padding: .15rem 0;
+  }
+
+  body[data-page="notas"] #calendar-days {
+    flex: 1;
+    min-height: 0;
+    grid-auto-rows: minmax(0, 1fr);
+    align-content: stretch !important;
+    gap: 4px;
+    overflow-y: auto;
+  }
+
+  body[data-page="notas"] #calendar-days .notes-cal-day-cell,
+  body[data-page="notas"] #calendar-days .notes-cal-day-cell:not(.notes-cal-week) {
+    min-height: 0 !important;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* Barra superior: solo los iconos nuevos, en cualquier ancho */
+body[data-page="notas"] #appHeader#appHeader :is(#notifBell, #notifBellMobile, .js-open-public-catalog, #logoutBtn, #themeToggle, #themeToggleMobile) {
+  font-size: 0 !important;
+}
+
+body[data-page="notas"] #appHeader#appHeader .home-header-actions .js-open-public-catalog::after {
+  font-size: .95rem !important;
+}
+
+body[data-page="notas"] #appHeader#appHeader #themeToggleMobile::before {
+  content: "";
+  display: block;
+  width: 19px;
+  height: 19px;
+  margin: auto;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Sin azul en la campana ni en el fondo claro */
+body.theme-light[data-page="notas"] {
+  background: #eef0f3 !important;
+}
+
+body.theme-light[data-page="notas"] #appHeader#appHeader :is(#notifBell, #notifBellMobile) {
+  background: #f3f4f6 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
