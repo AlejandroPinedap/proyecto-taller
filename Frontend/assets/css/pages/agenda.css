@@ -297,3 +297,245 @@ body.theme-light[data-page="notas"] #appHeader#appHeader :is(#notifBell, #notifB
   border-color: transparent !important;
   box-shadow: none !important;
 }
+
+/* ===== Sistema visual de ventanas emergentes de Agenda ===== */
+body[data-page="notas"] #modal {
+  background: rgba(8, 9, 11, .72) !important;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  padding: clamp(12px, 2.5vw, 28px) !important;
+}
+body[data-page="notas"] #modal > .ui-modal-panel {
+  width: min(100%, 900px) !important;
+  max-width: 900px !important;
+  max-height: min(92dvh, 900px) !important;
+  margin: auto !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 214, 10, .22) !important;
+  border-radius: 22px !important;
+  background: #202124 !important;
+  color: #f5f5f5 !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .48) !important;
+}
+body[data-page="notas"] #modalBody {
+  box-sizing: border-box;
+  max-height: min(92dvh, 900px) !important;
+  padding: clamp(22px, 3vw, 34px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  color: #f5f5f5;
+  scrollbar-gutter: stable;
+}
+body[data-page="notas"] #modalBody > div {
+  min-width: 0;
+}
+body[data-page="notas"] #modalBody h3 {
+  padding-right: 42px;
+  color: #fff !important;
+  font-size: clamp(1.2rem, 2vw, 1.55rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+body[data-page="notas"] #modalBody h4 {
+  color: #f3d84b !important;
+  font-size: .9rem !important;
+  font-weight: 750 !important;
+  letter-spacing: .01em;
+}
+body[data-page="notas"] #modalBody label {
+  display: inline-block;
+  margin-bottom: 2px;
+  color: #c9cbd0 !important;
+  font-weight: 650 !important;
+}
+body[data-page="notas"] #modalBody p,
+body[data-page="notas"] #modalBody .text-slate-300,
+body[data-page="notas"] #modalBody .text-slate-400,
+body[data-page="notas"] #modalBody .text-slate-500 {
+  color: #aeb2ba !important;
+}
+body[data-page="notas"] #modalBody input:not([type="checkbox"]):not([type="radio"]),
+body[data-page="notas"] #modalBody textarea,
+body[data-page="notas"] #modalBody select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 11px 13px !important;
+  border: 1px solid #45474d !important;
+  border-radius: 11px !important;
+  background: #2b2d31 !important;
+  color: #f7f7f8 !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.12);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+body[data-page="notas"] #modalBody textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+body[data-page="notas"] #modalBody input::placeholder,
+body[data-page="notas"] #modalBody textarea::placeholder {
+  color: #858a94 !important;
+}
+body[data-page="notas"] #modalBody input:focus,
+body[data-page="notas"] #modalBody textarea:focus,
+body[data-page="notas"] #modalBody select:focus {
+  outline: none !important;
+  border-color: #ffd60a !important;
+  box-shadow: 0 0 0 3px rgba(255, 214, 10, .14) !important;
+}
+body[data-page="notas"] #modalBody input[type="checkbox"],
+body[data-page="notas"] #modalBody input[type="radio"] {
+  accent-color: #ffd60a;
+}
+body[data-page="notas"] #modalBody [class*="border-t"] {
+  border-color: #3b3d42 !important;
+}
+body[data-page="notas"] #modalBody [id$="-dropdown"] {
+  z-index: 80;
+  border: 1px solid #4a4c52 !important;
+  border-radius: 12px !important;
+  background: #292b30 !important;
+  box-shadow: 0 16px 36px rgba(0,0,0,.35) !important;
+  overflow: auto;
+}
+body[data-page="notas"] #modalBody [id$="-dropdown"] * {
+  color: #f2f2f3;
+}
+body[data-page="notas"] #modalBody .mm-btn-primary,
+body[data-page="notas"] #modalBody #day-events-new {
+  border: 1px solid #f0c900 !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, #ffe34d, #ffd000) !important;
+  color: #202124 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 7px 18px rgba(255, 214, 10, .16) !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+body[data-page="notas"] #modalBody .mm-btn-primary:hover,
+body[data-page="notas"] #modalBody #day-events-new:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(255, 214, 10, .22) !important;
+}
+body[data-page="notas"] #modalBody #event-edit,
+body[data-page="notas"] #modalBody #event-close,
+body[data-page="notas"] #modalBody #event-edit-cancel,
+body[data-page="notas"] #modalBody #calendar-settings-cancel,
+body[data-page="notas"] #modalBody #day-events-close {
+  border: 1px solid #4a4c52 !important;
+  border-radius: 11px !important;
+  background: #34363b !important;
+  color: #f1f1f2 !important;
+  font-weight: 700 !important;
+}
+body[data-page="notas"] #modalBody #event-edit:hover,
+body[data-page="notas"] #modalBody #event-close:hover,
+body[data-page="notas"] #modalBody #event-edit-cancel:hover,
+body[data-page="notas"] #modalBody #calendar-settings-cancel:hover,
+body[data-page="notas"] #modalBody #day-events-close:hover {
+  background: #41434a !important;
+  border-color: #666970 !important;
+}
+body[data-page="notas"] #modalBody #event-delete {
+  border-radius: 11px !important;
+}
+body[data-page="notas"] #modalBody #event-create-sale,
+body[data-page="notas"] #modalBody #event-send-whatsapp {
+  border-radius: 11px !important;
+}
+body[data-page="notas"] #modalBody #modalClose {
+  border-radius: 12px !important;
+}
+
+/* Tema claro: superficie limpia, campos suaves y contraste alto */
+body.theme-light[data-page="notas"] #modal > .ui-modal-panel {
+  border-color: #e5e7eb !important;
+  background: #ffffff !important;
+  color: #252a32 !important;
+  box-shadow: 0 24px 70px rgba(25, 31, 42, .22) !important;
+}
+body.theme-light[data-page="notas"] #modalBody {
+  color: #252a32 !important;
+}
+body.theme-light[data-page="notas"] #modalBody h3 {
+  color: #20242b !important;
+}
+body.theme-light[data-page="notas"] #modalBody h4 {
+  color: #8a6d00 !important;
+}
+body.theme-light[data-page="notas"] #modalBody label {
+  color: #454b55 !important;
+}
+body.theme-light[data-page="notas"] #modalBody p,
+body.theme-light[data-page="notas"] #modalBody .text-slate-300,
+body.theme-light[data-page="notas"] #modalBody .text-slate-400,
+body.theme-light[data-page="notas"] #modalBody .text-slate-500 {
+  color: #68717c !important;
+}
+body.theme-light[data-page="notas"] #modalBody input:not([type="checkbox"]):not([type="radio"]),
+body.theme-light[data-page="notas"] #modalBody textarea,
+body.theme-light[data-page="notas"] #modalBody select {
+  border-color: #dfe2e7 !important;
+  background: #f7f8fa !important;
+  color: #252a32 !important;
+  box-shadow: inset 0 1px 2px rgba(20, 25, 35, .035);
+}
+body.theme-light[data-page="notas"] #modalBody input::placeholder,
+body.theme-light[data-page="notas"] #modalBody textarea::placeholder {
+  color: #9299a3 !important;
+}
+body.theme-light[data-page="notas"] #modalBody input:focus,
+body.theme-light[data-page="notas"] #modalBody textarea:focus,
+body.theme-light[data-page="notas"] #modalBody select:focus {
+  border-color: #d2aa00 !important;
+  box-shadow: 0 0 0 3px rgba(255, 214, 10, .2) !important;
+}
+body.theme-light[data-page="notas"] #modalBody [class*="border-t"] {
+  border-color: #e7e9ed !important;
+}
+body.theme-light[data-page="notas"] #modalBody [id$="-dropdown"] {
+  border-color: #dfe2e7 !important;
+  background: #fff !important;
+  box-shadow: 0 14px 32px rgba(25, 31, 42, .14) !important;
+}
+body.theme-light[data-page="notas"] #modalBody [id$="-dropdown"] * {
+  color: #252a32 !important;
+}
+body.theme-light[data-page="notas"] #modalBody #event-edit,
+body.theme-light[data-page="notas"] #modalBody #event-close,
+body.theme-light[data-page="notas"] #modalBody #event-edit-cancel,
+body.theme-light[data-page="notas"] #modalBody #calendar-settings-cancel,
+body.theme-light[data-page="notas"] #modalBody #day-events-close {
+  border-color: #e0e3e8 !important;
+  background: #f1f2f4 !important;
+  color: #343a43 !important;
+}
+body.theme-light[data-page="notas"] #modalBody #event-edit:hover,
+body.theme-light[data-page="notas"] #modalBody #event-close:hover,
+body.theme-light[data-page="notas"] #modalBody #event-edit-cancel:hover,
+body.theme-light[data-page="notas"] #modalBody #calendar-settings-cancel:hover,
+body.theme-light[data-page="notas"] #modalBody #day-events-close:hover {
+  background: #e7e9ed !important;
+}
+@media (max-width: 640px) {
+  body[data-page="notas"] #modal {
+    padding: 10px !important;
+  }
+  body[data-page="notas"] #modal > .ui-modal-panel {
+    max-height: 94dvh !important;
+    border-radius: 18px !important;
+  }
+  body[data-page="notas"] #modalBody {
+    max-height: 94dvh !important;
+    padding: 20px 16px !important;
+  }
+  body[data-page="notas"] #modalBody .flex.gap-2 {
+    flex-wrap: wrap;
+  }
+  body[data-page="notas"] #modalBody .flex.gap-2 > button {
+    min-height: 44px;
+  }
+}
