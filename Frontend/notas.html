@@ -371,7 +371,7 @@
   <script src="./assets/js/cache-buster.js?v=20261226a"></script>
   <script src="./assets/js/config.js?v=20261226a"></script>
   <link rel="stylesheet" href="./assets/css/pages/company-home.css?v=agenda1" />
-  <link rel="stylesheet" href="./assets/css/pages/agenda.css?v=7" />
+  <link rel="stylesheet" href="./assets/css/pages/agenda.css?v=8" />
 </head>
 <body data-page="notas">
   <div class="topbar sticky top-0 z-[1000] hidden" id="appHeader">
@@ -472,7 +472,10 @@
               <h3 class="font-sans text-lg sm:text-xl font-bold text-white dark:text-white theme-light:text-slate-900">Agenda</h3>
               <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
                 <button type="button" id="calendar-settings" class="notes-cal-btn w-full sm:w-auto px-3 sm:px-4 py-1.5 sm:py-2 font-semibold rounded-lg transition-all duration-200 text-xs sm:text-sm flex items-center justify-center gap-1">
-                  <span>⚙️</span>
+                  <svg class="agenda-settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.8.52l-.06.07h-3.4l-.04-.08a1.7 1.7 0 0 0-1.55-1.02h-.1l-2.94-1.7.02-.08a1.7 1.7 0 0 0-.52-1.8l-.07-.06v-3.4l.08-.04a1.7 1.7 0 0 0 1.02-1.55v-.1l1.7-2.94.08.02a1.7 1.7 0 0 0 1.8-.52l.06-.07h3.4l.04.08a1.7 1.7 0 0 0 1.55 1.02h.1l2.94 1.7-.02.08a1.7 1.7 0 0 0 .52 1.8l.07.06v3.4z"></path>
+                  </svg>
                   <span>Configuración</span>
                 </button>
                 <button type="button" id="calendar-new-event" class="mm-btn-primary w-full sm:w-auto px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-600 dark:to-blue-700 theme-light:from-blue-500 theme-light:to-blue-600 hover:from-blue-700 hover:to-blue-800 dark:hover:from-blue-700 dark:hover:to-blue-800 theme-light:hover:from-blue-600 theme-light:hover:to-blue-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200 text-xs sm:text-sm">+ Nueva cita</button>
