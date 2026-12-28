@@ -653,3 +653,36 @@ body.theme-light[data-page="notas"] #modal > .ui-modal-panel > #modalClose:hover
     right: 12px !important;
   }
 }
+
+
+/* Ajuste final: separar el cierre de la barra de desplazamiento */
+body[data-page="notas"] #modal > .ui-modal-panel > #modalClose {
+  right: 30px !important;
+}
+
+/* Cancelar: mismo lenguaje visual de los botones secundarios */
+body[data-page="notas"] #modalBody #event-cancel {
+  min-height: 42px;
+  padding: .6rem 1.1rem !important;
+  border: 1px solid #4a4c52 !important;
+  border-radius: 11px !important;
+  background: #34363b !important;
+  background-image: none !important;
+  color: #f1f1f2 !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  transition: background .18s ease, border-color .18s ease;
+}
+body[data-page="notas"] #modalBody #event-cancel:hover {
+  background: #41434a !important;
+  border-color: #666970 !important;
+}
+body.theme-light[data-page="notas"] #modalBody #event-cancel {
+  border-color: #e0e3e8 !important;
+  background: #f1f2f4 !important;
+  color: #343a43 !important;
+}
+body.theme-light[data-page="notas"] #modalBody #event-cancel:hover {
+  background: #e7e9ed !important;
+  border-color: #d4d8df !important;
+}
