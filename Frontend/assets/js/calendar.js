@@ -18,19 +18,32 @@ const formatDate = formatDateUtil;
 const formatDateTime = formatDateTimeForInput;
 
 async function fetchAppointmentTechnicians() {
-  const r = await API.get('/api/v1/company/technicians');
-  const techs = Array.isArray(r?.technicians) ? r.technicians : [];
-  const withName = techs.filter(
-    t => t && typeof t === 'object' && String(t.name || '').trim()
-  );
-  const flagged = withName.filter(t => t.isAppointmentTechnician === true);
-  const source = flagged.length ? flagged : withName;
-  return source.map(t => ({
-    name: String(t.name || '').trim().toUpperCase(),
-    appointmentColor: /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(String(t.appointmentColor || '').trim())
-      ? String(t.appointmentColor).trim().toUpperCase()
-      : '#2563EB'
-  }));
+  const testTechnician = {
+    name: 'TECNICO DE PRUEBA',
+    appointmentColor: '#D4A900'
+  };
+
+  try {
+    const r = await API.get('/api/v1/company/technicians');
+    const techs = Array.isArray(r?.technicians) ? r.technicians : [];
+    const withName = techs.filter(
+      t => t && typeof t === 'object' && String(t.name || '').trim()
+    );
+    const flagged = withName.filter(t => t.isAppointmentTechnician === true);
+    const source = flagged.length ? flagged : withName;
+    const normalized = source.map(t => ({
+      name: String(t.name || '').trim().toUpperCase(),
+      appointmentColor: /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(String(t.appointmentColor || '').trim())
+        ? String(t.appointmentColor).trim().toUpperCase()
+        : '#D4A900'
+    }));
+
+    // Técnico temporal para poder probar la Agenda si la empresa aún no tiene técnicos válidos.
+    return normalized.length ? normalized : [testTechnician];
+  } catch (err) {
+    console.warn('No fue posible cargar técnicos; se usará el técnico temporal de prueba.', err);
+    return [testTechnician];
+  }
 }
 
 function getEventsForDate(date) {
