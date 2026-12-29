@@ -3053,3 +3053,65 @@ body.theme-light[data-page="ventas"] #modalBody:has(#maintenance-services-contai
 body.theme-light[data-page="ventas"] #modalBody:has(#maintenance-services-container) .maintenance-modal-footer{background:#fff!important;border-top-color:#e2e4e8!important}
 body.theme-light[data-page="ventas"] #modalBody:has(#maintenance-services-container) #maintenance-modal-close,body.theme-light[data-page="ventas"] #modalBody:has(#maintenance-services-container) #maintenance-skip{color:#414750!important;background:#f2f3f5!important;border-color:#d6d9df!important}
 @media(max-width:640px){body[data-page="ventas"] #modalBody:has(#maintenance-services-container) .maintenance-modal-shell{padding:18px 15px 14px!important}body[data-page="ventas"] #modalBody:has(#maintenance-services-container) .maintenance-modal-heading{align-items:flex-start}body[data-page="ventas"] #modalBody:has(#maintenance-services-container) .maintenance-modal-footer{gap:9px}body[data-page="ventas"] #modalBody:has(#maintenance-services-container) .maintenance-modal-footer button{padding-left:10px;padding-right:10px}}
+
+
+/* Corrección de fondo exterior: evitar el tono azul slate en estos dos modales. */
+body[data-page="ventas"] #modal:has(.quote-picker-modal) > div,
+body[data-page="ventas"] #modal:has(.maintenance-modal-shell) > div {
+  background: #252527 !important;
+  background-color: #252527 !important;
+  background-image: none !important;
+  border-color: #3d3e42 !important;
+  color: #ededee !important;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal),
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) {
+  background: #252527 !important;
+  background-color: #252527 !important;
+  background-image: none !important;
+  color: #ededee !important;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal) > .quote-picker-modal,
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) > .maintenance-modal-shell {
+  background: #252527 !important;
+  background-color: #252527 !important;
+  background-image: none !important;
+  color: #ededee !important;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal) .quote-picker-list-wrap {
+  background: #202023 !important;
+  border-color: #3c3d42 !important;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal) .quote-picker-card {
+  background: #2d2e32 !important;
+  border-color: #45464c !important;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal) .quote-picker-card:hover {
+  background: #343438 !important;
+  border-color: #c7a900 !important;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal) .quote-picker-input-wrap input {
+  background: #191a1d !important;
+  border-color: #45464c !important;
+  color: #f1f1f2 !important;
+}
+body.theme-light[data-page="ventas"] #modal:has(.quote-picker-modal) > div,
+body.theme-light[data-page="ventas"] #modal:has(.maintenance-modal-shell) > div,
+body.theme-light[data-page="ventas"] #modalBody:has(.quote-picker-modal),
+body.theme-light[data-page="ventas"] #modalBody:has(.maintenance-modal-shell),
+body.theme-light[data-page="ventas"] #modalBody:has(.quote-picker-modal) > .quote-picker-modal,
+body.theme-light[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) > .maintenance-modal-shell {
+  background: #f7f7f8 !important;
+  background-color: #f7f7f8 !important;
+  background-image: none !important;
+  border-color: #dedfe3 !important;
+  color: #292b30 !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(.quote-picker-modal) .quote-picker-list-wrap {
+  background: #ffffff !important;
+  border-color: #e1e2e5 !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(.quote-picker-modal) .quote-picker-card {
+  background: #ffffff !important;
+  border-color: #e1e2e5 !important;
+}
