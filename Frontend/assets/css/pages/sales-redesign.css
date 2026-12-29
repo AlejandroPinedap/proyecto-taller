@@ -610,3 +610,31 @@ body[data-page="ventas"] #sales-view-historial > div:first-child > div:first-chi
     border-radius: 10px !important;
   }
 }
+
+
+/* Ubicación explícita del bloque de acciones financieras (hermano del resumen). */
+@media (min-width: 901px) {
+  body[data-page="ventas"] #sv-customer-mini + div > div:first-child > div:first-child > div > div:last-child {
+    grid-column: 9 / -1 !important;
+    order: 6 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+    align-self: start;
+  }
+  body[data-page="ventas"] #sv-customer-mini + div > div:first-child > div:first-child > div > div:last-child button {
+    width: 100% !important;
+  }
+}
+@media (max-width: 900px) {
+  body[data-page="ventas"] #sv-customer-mini + div > div:first-child > div:first-child > div > div:last-child {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    order: initial !important;
+  }
+  body[data-page="ventas"] #sv-customer-mini + div > div:first-child > div:first-child > div > div:last-child button {
+    flex: 1 1 180px;
+  }
+}
