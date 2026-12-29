@@ -3115,3 +3115,107 @@ body.theme-light[data-page="ventas"] #modalBody:has(.quote-picker-modal) .quote-
   background: #ffffff !important;
   border-color: #e1e2e5 !important;
 }
+
+
+/* Refinamiento final de scroll y cierre: selector de cotizaciones y mantenimiento. */
+body[data-page="ventas"] #modal:has(.quote-picker-modal) > div,
+body[data-page="ventas"] #modal:has(.maintenance-modal-shell) > div {
+  display:flex !important;
+  flex-direction:column !important;
+  width:min(920px,calc(100vw - 32px)) !important;
+  max-width:920px !important;
+  height:auto !important;
+  max-height:calc(100dvh - 32px) !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+  border-radius:18px !important;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal),
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-height:none !important;
+  height:auto !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:66px 26px 24px !important;
+  scrollbar-width:thin;
+  scrollbar-color:#77777d transparent;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal)::-webkit-scrollbar,
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell)::-webkit-scrollbar {
+  width:8px;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal)::-webkit-scrollbar-track,
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell)::-webkit-scrollbar-track {
+  background:transparent;
+  margin:12px 0;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal)::-webkit-scrollbar-thumb,
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell)::-webkit-scrollbar-thumb {
+  background:#62636a;
+  border:2px solid transparent;
+  background-clip:padding-box;
+  border-radius:20px;
+}
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal)::-webkit-scrollbar-thumb:hover,
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell)::-webkit-scrollbar-thumb:hover {
+  background:#a18a20;
+  border:2px solid transparent;
+  background-clip:padding-box;
+}
+/* La lista de cotizaciones deja de tener un segundo scroll interno. */
+body[data-page="ventas"] #modalBody:has(.quote-picker-modal) .quote-picker-list {
+  max-height:none !important;
+  height:auto !important;
+  overflow:visible !important;
+  padding-right:1px;
+}
+/* Una sola X para ambos modales, con el amarillo de la marca. */
+body[data-page="ventas"] #modal:has(.quote-picker-modal) #modalClose,
+body[data-page="ventas"] #modal:has(.maintenance-modal-shell) #modalClose {
+  width:36px !important;
+  height:36px !important;
+  top:13px !important;
+  right:14px !important;
+  border:1px solid #d8b900 !important;
+  border-radius:10px !important;
+  background:#ffd60a !important;
+  color:#242424 !important;
+  box-shadow:0 3px 10px rgba(0,0,0,.18) !important;
+  font-size:25px !important;
+  line-height:1 !important;
+}
+body[data-page="ventas"] #modal:has(.quote-picker-modal) #modalClose:hover,
+body[data-page="ventas"] #modal:has(.maintenance-modal-shell) #modalClose:hover {
+  background:#ffe45c !important;
+  border-color:#f0cf00 !important;
+  color:#171717 !important;
+  transform:translateY(-1px);
+}
+body.theme-light[data-page="ventas"] #modalBody:has(.quote-picker-modal)::-webkit-scrollbar-thumb,
+body.theme-light[data-page="ventas"] #modalBody:has(.maintenance-modal-shell)::-webkit-scrollbar-thumb {
+  background:#b7b9bf;
+  border:2px solid transparent;
+  background-clip:padding-box;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(.quote-picker-modal)::-webkit-scrollbar-thumb:hover,
+body.theme-light[data-page="ventas"] #modalBody:has(.maintenance-modal-shell)::-webkit-scrollbar-thumb:hover {
+  background:#b49a00;
+  border:2px solid transparent;
+  background-clip:padding-box;
+}
+@media(max-width:640px) {
+  body[data-page="ventas"] #modal:has(.quote-picker-modal) > div,
+  body[data-page="ventas"] #modal:has(.maintenance-modal-shell) > div {
+    width:calc(100vw - 20px) !important;
+    max-height:calc(100dvh - 20px) !important;
+  }
+  body[data-page="ventas"] #modalBody:has(.quote-picker-modal),
+  body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) {
+    padding:62px 15px 18px !important;
+  }
+}
