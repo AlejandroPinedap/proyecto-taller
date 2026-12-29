@@ -17,7 +17,7 @@
   move($("vx-finanzas"), "sales-finance-summary");
   move($("vx-cobro"), "sales-btn-set-discount", "sales-btn-add-advance", "sales-iva-toggle", "sales-card-toggle");
   move($("vx-fin"), "sales-print", "sales-close");
-  move($("vx-mas"), "sales-maintenance-services", "sales-special-notes", "sales-configure-post-service");
+  move($("vx-mas"), "sales-oil-reminder", "sales-maintenance-services", "sales-special-notes", "sales-configure-post-service");
 
   const table = body.closest("table");
   const head = el("div", "vx-items-head", "<h3>Productos y servicios</h3>");
