@@ -2536,14 +2536,20 @@ const OIL_BRANDS = [
 function showOilReminderNotice(title, message) {
   return new Promise((resolve) => {
     const overlay = document.createElement('div');
-    overlay.className = 'fixed inset-0 bg-black/70 dark:bg-black/70 theme-light:bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4';
-    overlay.style.zIndex = '10000';
+    overlay.className = 'oil-reminder-overlay';
     overlay.innerHTML = `
-      <div class="bg-slate-800/95 dark:bg-slate-800/95 theme-light:bg-white rounded-2xl shadow-2xl border border-slate-700/50 theme-light:border-slate-300 w-full max-w-md p-6">
-        <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0">${title}</h3>
-        <p class="text-sm text-slate-300 dark:text-slate-300 theme-light:text-slate-700 mt-3 mb-6">${message}</p>
-        <button type="button" id="oil-reminder-notice-ok" class="w-full px-4 py-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 font-semibold rounded-lg">Entendido</button>
-      </div>`;
+      <section class="oil-reminder-dialog" role="dialog" aria-modal="true" aria-labelledby="oil-reminder-notice-title">
+        <div class="oil-reminder-hero">
+          <span class="oil-reminder-hero-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <div><h3 id="oil-reminder-notice-title">${title}</h3><p>Recordatorio de cambio de aceite</p></div>
+        </div>
+        <p class="oil-reminder-message">${message}</p>
+        <div class="oil-reminder-actions">
+          <button type="button" id="oil-reminder-notice-ok" class="oil-reminder-primary">Entendido</button>
+        </div>
+      </section>`;
     document.body.appendChild(overlay);
     const close = () => { overlay.remove(); resolve(); };
     overlay.querySelector('#oil-reminder-notice-ok').addEventListener('click', close);
@@ -2554,18 +2560,24 @@ function showOilReminderNotice(title, message) {
 function showOilIntervalModal() {
   return new Promise((resolve) => {
     const overlay = document.createElement('div');
-    overlay.className = 'fixed inset-0 bg-black/70 dark:bg-black/70 theme-light:bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4';
-    overlay.style.zIndex = '10000';
+    overlay.className = 'oil-reminder-overlay';
     overlay.innerHTML = `
-      <div class="bg-slate-800/95 dark:bg-slate-800/95 theme-light:bg-white rounded-2xl shadow-2xl border border-slate-700/50 theme-light:border-slate-300 w-full max-w-md p-6">
-        <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0">Próximo cambio</h3>
-        <p class="text-sm text-slate-300 dark:text-slate-300 theme-light:text-slate-700 mt-3 mb-5">Elige el intervalo para el sticker.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button type="button" data-interval="5000" class="px-4 py-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 font-semibold rounded-lg">5.000 km</button>
-          <button type="button" data-interval="10000" class="px-4 py-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 font-semibold rounded-lg">10.000 km</button>
+      <section class="oil-reminder-dialog" role="dialog" aria-modal="true" aria-labelledby="oil-reminder-interval-title">
+        <div class="oil-reminder-hero">
+          <span class="oil-reminder-hero-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div><h3 id="oil-reminder-interval-title">Próximo cambio</h3><p>Define el intervalo del recordatorio</p></div>
         </div>
-        <button type="button" id="oil-interval-cancel" class="w-full mt-3 px-4 py-3 bg-slate-700/60 theme-light:bg-slate-200 text-white theme-light:text-slate-900 font-semibold rounded-lg">Cancelar</button>
-      </div>`;
+        <p class="oil-reminder-message">Selecciona cuándo debe realizarse el siguiente cambio de aceite.</p>
+        <div class="oil-reminder-intervals">
+          <button type="button" data-interval="5000"><strong>5.000</strong><span>kilómetros</span></button>
+          <button type="button" data-interval="10000"><strong>10.000</strong><span>kilómetros</span></button>
+        </div>
+        <div class="oil-reminder-actions">
+          <button type="button" id="oil-interval-cancel" class="oil-reminder-secondary">Cancelar</button>
+        </div>
+      </section>`;
     document.body.appendChild(overlay);
     const close = (value) => { overlay.remove(); resolve(value); };
     overlay.querySelectorAll('[data-interval]').forEach((btn) => {
@@ -4374,99 +4386,54 @@ function setupInvestmentSection() {
 function showOilTypeModal(defaultValue = '') {
   return new Promise((resolve) => {
     const overlay = document.createElement('div');
-    overlay.className = 'fixed inset-0 bg-black/70 dark:bg-black/70 theme-light:bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4';
-    overlay.style.zIndex = '10000';
-    
-    const modal = document.createElement('div');
-    modal.className = 'bg-slate-800/95 dark:bg-slate-800/95 theme-light:bg-white rounded-2xl shadow-2xl border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 w-full max-w-md transform transition-all';
-    
+    overlay.className = 'oil-reminder-overlay';
+    const modal = document.createElement('section');
+    modal.className = 'oil-reminder-dialog';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'oil-type-title');
     modal.innerHTML = `
-      <div class="p-6">
-        <div class="rounded-xl p-4 mb-4 border border-yellow-600/30 dark:border-yellow-600/30 theme-light:border-amber-200 bg-gradient-to-br from-yellow-950/35 via-slate-900/40 to-slate-900/20 theme-light:from-amber-50 theme-light:via-white theme-light:to-sky-50">
-          <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0 flex items-center gap-2">
-            <span class="text-2xl" aria-hidden="true">🛢️</span>
-            <span>Tipo de aceite</span>
-          </h3>
-          <p class="text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mt-2 mb-0">Registra el aceite utilizado para guardar el mantenimiento correctamente.</p>
-        </div>
-        
-        <p class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700 mb-4">
-          Ingresa el tipo de aceite utilizado en el cambio:
-        </p>
-        
-        <div class="mb-6">
-          <label class="block text-sm font-medium text-slate-400 dark:text-slate-400 theme-light:text-slate-700 mb-2">
-            Aceite utilizado
-          </label>
-          <input
-            type="text"
-            id="oilTypeInput"
-            placeholder="Ej: 5W-30, 10W-40, etc."
-            class="w-full px-4 py-3 bg-slate-900/70 dark:bg-slate-900/70 theme-light:bg-white border-2 border-slate-600 dark:border-slate-600 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all"
-            autofocus
-          />
-        </div>
-        
-        <div class="flex gap-3">
-          <button
-            id="cancelOilBtn"
-            class="flex-1 px-4 py-3 bg-slate-700/60 dark:bg-slate-700/60 theme-light:bg-slate-200 hover:bg-slate-600 dark:hover:bg-slate-600 theme-light:hover:bg-slate-300 text-white dark:text-white theme-light:text-slate-900 font-semibold rounded-lg transition-colors border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300"
-          >
-            Cancelar
-          </button>
-          <button
-            id="confirmOilBtn"
-            class="flex-1 px-4 py-3 bg-gradient-to-r from-yellow-600 to-amber-600 dark:from-yellow-600 dark:to-amber-600 theme-light:from-amber-500 theme-light:to-yellow-500 hover:from-yellow-700 hover:to-amber-700 dark:hover:from-yellow-700 dark:hover:to-amber-700 theme-light:hover:from-amber-600 theme-light:hover:to-yellow-600 text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 shadow-md"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-            </svg>
-            Confirmar
-          </button>
-        </div>
+      <div class="oil-reminder-hero">
+        <span class="oil-reminder-hero-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.5h8l3 3V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.5 3.8v3.8h3.8M9 12h6M9 15.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <div><h3 id="oil-type-title">Tipo de aceite</h3><p>Datos para el próximo mantenimiento</p></div>
       </div>
-    `;
-    
+      <p class="oil-reminder-message">Confirma el aceite utilizado en el cambio para incluirlo en el recordatorio.</p>
+      <div class="oil-reminder-field">
+        <label for="oilTypeInput">Aceite utilizado</label>
+        <input type="text" id="oilTypeInput" placeholder="Ej. 5W-30, 10W-40..." autocomplete="off" />
+        <small>Revisa la viscosidad y la marca antes de continuar.</small>
+      </div>
+      <div class="oil-reminder-actions">
+        <button type="button" id="cancelOilBtn" class="oil-reminder-secondary">Cancelar</button>
+        <button type="button" id="confirmOilBtn" class="oil-reminder-primary">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Continuar
+        </button>
+      </div>`;
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
-    
     const input = modal.querySelector('#oilTypeInput');
     input.value = String(defaultValue || '');
     const confirmBtn = modal.querySelector('#confirmOilBtn');
     const cancelBtn = modal.querySelector('#cancelOilBtn');
-    
-    const close = (value) => {
-      overlay.remove();
-      resolve(value);
-    };
-    
+    const close = (value) => { overlay.remove(); resolve(value); };
     confirmBtn.addEventListener('click', () => {
       const value = input.value.trim();
-      if (value) {
-        close(value);
-      } else {
+      if (value) close(value);
+      else {
         input.focus();
-        input.classList.add('border-red-500');
-        setTimeout(() => input.classList.remove('border-red-500'), 2000);
+        input.classList.add('is-invalid');
+        setTimeout(() => input.classList.remove('is-invalid'), 2000);
       }
     });
-    
     cancelBtn.addEventListener('click', () => close(null));
-    
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) {
-        close(null);
-      }
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(null); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') confirmBtn.click();
+      else if (e.key === 'Escape') cancelBtn.click();
     });
-    
-    input.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') {
-        confirmBtn.click();
-      } else if (e.key === 'Escape') {
-        cancelBtn.click();
-      }
-    });
-    
     setTimeout(() => input.focus(), 100);
   });
 }
