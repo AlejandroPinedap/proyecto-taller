@@ -1935,3 +1935,45 @@ body.theme-light[data-page="ventas"] #modal:has(.sales-cv-modal) #modalClose:hov
   border-color: #e4c000 !important;
   color: #242424 !important;
 }
+
+/* Editar datos: un solo scroll, gestionado por modalBody. */
+body[data-page="ventas"] #modal:has(.sales-cv-modal) > div {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+body[data-page="ventas"] #modalBody:has(.sales-cv-modal) {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: calc(100vh - 36px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+body[data-page="ventas"] .sales-cv-modal { flex: 0 0 auto; }
+/* Desvincular: negro neutro y aviso rojo breve al pasar el cursor. */
+body[data-page="ventas"] .sales-cv-company-info button#cv-remove-company {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid #45464b !important;
+  border-radius: 8px;
+  background: #17181a !important;
+  color: #e5e7eb !important;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+body[data-page="ventas"] .sales-cv-company-info button#cv-remove-company:hover {
+  border-color: #ef4444 !important;
+  background: #dc2626 !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 3px rgba(239,68,68,.13);
+}
+body.theme-light[data-page="ventas"] .sales-cv-company-info button#cv-remove-company {
+  border-color: #c9cbd0 !important;
+  background: #202124 !important;
+  color: #f4f4f5 !important;
+}
+body.theme-light[data-page="ventas"] .sales-cv-company-info button#cv-remove-company:hover {
+  border-color: #ef4444 !important;
+  background: #dc2626 !important;
+  color: #fff !important;
+}
