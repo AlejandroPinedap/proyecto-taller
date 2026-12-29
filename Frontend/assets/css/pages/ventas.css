@@ -1265,3 +1265,50 @@ body.theme-light[data-page="ventas"] #modal:has(.sales-add-items-modal) {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+
+/* Eliminar el panel contenedor azul del modal global.
+   La tarjeta .sales-add-items-modal debe ser el único panel visible. */
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div {
+  position: relative !important;
+  width: min(720px, calc(100vw - 32px)) !important;
+  max-width: 720px !important;
+  max-height: none !important;
+  height: auto !important;
+  margin: auto !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalBody {
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: calc(100dvh - 48px) !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: auto !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalBody > .sales-add-items-modal {
+  width: 100% !important;
+  max-width: 720px !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 640px) {
+  body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div {
+    width: calc(100vw - 24px) !important;
+  }
+  body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalBody {
+    max-height: calc(100dvh - 32px) !important;
+  }
+}
