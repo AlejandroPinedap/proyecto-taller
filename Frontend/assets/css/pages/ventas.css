@@ -2993,3 +2993,26 @@ body.theme-light[data-page="ventas"] .quote-clear-button:hover {
 @media(max-width:520px) {
   .quote-selection-bar { align-items:flex-start; flex-direction:column; gap:7px; }
 }
+
+
+/* Alineación uniforme de acciones del panel Cotizaciones. */
+#sv-quote-mini .quote-panel-heading {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; margin-bottom:8px; min-width:0;
+}
+#sv-quote-mini .quote-panel-actions {
+  display:flex; align-items:center; justify-content:flex-end;
+  flex-wrap:wrap; gap:6px; min-width:0;
+}
+#sv-quote-mini .quote-panel-actions > button {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:6px; min-height:34px; line-height:1.15; white-space:nowrap;
+}
+#sv-quote-mini .quote-panel-actions .sales-inline-icon {
+  width:15px; height:15px; flex:0 0 15px;
+}
+@media(max-width:640px) {
+  #sv-quote-mini .quote-panel-heading { align-items:flex-start; flex-direction:column; }
+  #sv-quote-mini .quote-panel-actions { width:100%; justify-content:flex-start; }
+  #sv-quote-mini .quote-panel-actions > button { flex:1 1 auto; }
+}
