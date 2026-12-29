@@ -1203,3 +1203,51 @@ body.theme-light[data-page="ventas"] #modalBody .sales-add-items-modal {
     padding: 16px !important;
   }
 }
+
+
+/* Modal Agregar productos y servicios: fondo neutro y cierre consistente con Agenda. */
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) {
+  background: rgba(18, 18, 19, .78) !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+}
+
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalClose {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  inset: 16px 16px auto auto !important;
+  z-index: 60 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: #c4c7ce !important;
+  box-shadow: none !important;
+  font-size: 25px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: background-color .18s ease, color .18s ease !important;
+}
+
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalClose:hover {
+  background: rgba(255,255,255,.09) !important;
+  color: #ffd60a !important;
+  transform: none !important;
+}
+
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalClose:focus-visible {
+  outline: 2px solid #ffd60a !important;
+  outline-offset: 2px !important;
+}
+
+body.theme-light[data-page="ventas"] #modal:has(.sales-add-items-modal) {
+  background: rgba(24, 24, 25, .62) !important;
+}
