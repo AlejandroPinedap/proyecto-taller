@@ -2592,7 +2592,7 @@ function collectOilBrands(texts) {
   for (const text of texts) {
     const raw = String(text || '').toUpperCase();
     for (const brand of OIL_BRANDS) {
-      const pattern = new RegExp(`\\b${brand.replace(/\\s+/g, '\\\\s+')}\\b`);
+      const pattern = new RegExp(`\\b${brand.replace(/\s+/g, '\\s+')}\\b`);
       if (pattern.test(raw)) found.add(brand);
     }
   }
