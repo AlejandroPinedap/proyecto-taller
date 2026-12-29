@@ -6680,29 +6680,26 @@ async function openAddUnified(){
   console.log('Creando modal de agregar...');
   // Modal inicial: elegir entre QR y Manual
   const node = document.createElement('div');
-  node.className = 'rounded-2xl shadow-2xl border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/60 bg-slate-900/60 dark:bg-slate-900/60 theme-light:bg-white overflow-hidden';
+  node.className = 'sales-add-items-modal rounded-2xl shadow-2xl border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/60 bg-slate-900/60 dark:bg-slate-900/60 theme-light:bg-white overflow-hidden';
   node.style.cssText = 'max-width:720px;margin:0 auto;';
   node.innerHTML = `
     <div class="px-6 py-5 bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 theme-light:from-sky-50 theme-light:via-white theme-light:to-sky-50 border-b border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-200">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h3 class="text-xl font-extrabold text-white dark:text-white theme-light:text-slate-900 m-0">➕ Agregar ítems</h3>
+          <h3 class="text-xl font-extrabold text-white dark:text-white theme-light:text-slate-900 m-0">Agregar productos y servicios</h3>
           <p class="mt-1 text-sm text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mb-0">Elige cómo vas a agregar productos/servicios a la venta.</p>
         </div>
-        <span class="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-white/10 dark:bg-white/10 theme-light:bg-sky-100 text-white dark:text-white theme-light:text-sky-700 border border-white/10 theme-light:border-sky-200">🧾</span>
       </div>
     </div>
 
     <div class="p-6">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <button id="add-qr-btn" class="sales-main-btn w-full px-6 py-8 bg-gradient-to-r from-violet-600 to-indigo-700 dark:from-violet-600 dark:to-indigo-700 theme-light:from-violet-600 theme-light:to-indigo-700 hover:from-violet-700 hover:to-indigo-800 text-white font-semibold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 flex flex-col items-center justify-center gap-3 border border-white/10 focus:outline-none focus:ring-2 focus:ring-violet-300/50 hover:-translate-y-0.5">
-          <span class="text-5xl">📷</span>
           <span class="text-base">Agregar con QR</span>
           <span class="text-xs text-white/85">Escanea y agrega rápido</span>
         </button>
 
         <button id="add-manual-btn" class="sales-main-btn w-full px-6 py-8 bg-gradient-to-r from-emerald-600 to-teal-700 dark:from-emerald-600 dark:to-teal-700 theme-light:from-emerald-600 theme-light:to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-semibold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 flex flex-col items-center justify-center gap-3 border border-white/10 focus:outline-none focus:ring-2 focus:ring-emerald-300/50 hover:-translate-y-0.5">
-          <span class="text-5xl">✍️</span>
           <span class="text-base">Agregar manual</span>
           <span class="text-xs text-white/85">Lista de precios o inventario</span>
         </button>
