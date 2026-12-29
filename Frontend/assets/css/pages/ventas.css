@@ -3346,3 +3346,10 @@ body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-m
     flex-wrap:wrap !important;
   }
 }
+
+
+/* La barra vertical de mantenimiento empieza debajo de la zona reservada para la X. */
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-shell > .modal-body-scroll::-webkit-scrollbar-track {
+  margin-top:68px !important;
+  margin-bottom:8px !important;
+}
