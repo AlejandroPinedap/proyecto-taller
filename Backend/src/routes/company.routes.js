@@ -6,6 +6,8 @@ import { CUSTOMER_PORTAL_KEYS, sanitizeCustomerPortalConfig } from '../lib/custo
 
 const router = Router();
 const DEFAULT_APPOINTMENT_COLOR = '#2563EB';
+const CALENDAR_TEST_TECHNICIAN = 'TÉCNICO DE PRUEBA';
+const isDevelopmentWatch = process.argv.includes('--watch');
 const isValidHexColor = (value) => /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(String(value || '').trim());
 
 /**
@@ -152,6 +154,25 @@ router.get('/technicians', async (req, res) => {
     };
   });
   
+  if (isDevelopmentWatch && !technicians.some((tech) =>
+    String(tech?.name || '').trim().toUpperCase() === CALENDAR_TEST_TECHNICIAN
+  )) {
+    technicians.push({
+      name: CALENDAR_TEST_TECHNICIAN,
+      identification: '',
+      basicSalary: null,
+      workHoursPerMonth: null,
+      basicSalaryPerDay: null,
+      contractType: 'TEMPORAL - SOLO AGENDA',
+      receivesLaborCommission: false,
+      isAppointmentTechnician: true,
+      appointmentColor: DEFAULT_APPOINTMENT_COLOR,
+      portalUsername: '',
+      pinConfigured: false,
+      isTemporary: true,
+    });
+  }
+
   res.json({ technicians });
 });
 
