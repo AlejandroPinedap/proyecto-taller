@@ -15247,8 +15247,8 @@ async function showTechnicianReport(sales, fechaDesde, fechaHasta, tecnico) {
   `;
   
   // Reemplazar contenido del historial con el reporte
-  viewHistorial.innerHTML = '';
-  viewHistorial.appendChild(reportContainer);
+  viewHistorial._technicianReportOriginalNodes = Array.from(viewHistorial.childNodes);
+  viewHistorial.replaceChildren(reportContainer);
   
   // Renderizar ventas y guardar referencia a las tarjetas para poder restaurar posiciones
   const salesListContainer = document.getElementById('technician-sales-list');
@@ -15263,7 +15263,12 @@ async function showTechnicianReport(sales, fechaDesde, fechaHasta, tecnico) {
   
   // Configurar eventos
   document.getElementById('tech-report-volver')?.addEventListener('click', () => {
-    const originalNodes = viewHistorial._technicianReportOriginalNodes;\n    if (originalNodes) {\n      viewHistorial.replaceChildren(...originalNodes);\n      delete viewHistorial._technicianReportOriginalNodes;\n    }\n    loadHistorial(true);
+    const originalNodes = viewHistorial._technicianReportOriginalNodes;
+    if (originalNodes) {
+      viewHistorial.replaceChildren(...originalNodes);
+      delete viewHistorial._technicianReportOriginalNodes;
+    }
+    loadHistorial(true);
   });
   
   document.getElementById('tech-report-print')?.addEventListener('click', () => {
