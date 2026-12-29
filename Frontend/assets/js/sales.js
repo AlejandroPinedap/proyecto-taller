@@ -8538,15 +8538,15 @@ async function openPostServiceConfigModal() {
     const currentConfig = prefs.postServiceMessage || { ratingLink: '', ratingQrImageUrl: '' };
     
     body.innerHTML = `
-      <div class="space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar pr-2">
-        <div class="rounded-xl p-4 border border-sky-600/30 dark:border-sky-600/30 theme-light:border-sky-200 bg-gradient-to-br from-sky-950/40 via-slate-900/45 to-indigo-950/35 theme-light:from-sky-50 theme-light:via-white theme-light:to-indigo-50 mb-2">
-          <h3 class="text-lg font-bold text-white dark:text-white theme-light:text-slate-900 m-0 flex items-center gap-2"><span class="text-2xl shrink-0 leading-none" aria-hidden="true">💬</span> Mensaje post-servicio</h3>
+      <div class="sales-post-service-modal space-y-4">
+        <div class="sales-modal-hero sales-post-service-hero rounded-xl p-4 mb-2">
+          <h3 class="text-lg font-bold m-0 flex items-center gap-3"><span class="sales-modal-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-6.5A2.5 2.5 0 0 1 4 11z"/><path d="M8 8h8M8 12h5"/></svg></span> Mensaje post-servicio</h3>
           <p class="text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mt-2 mb-0">Personaliza el texto que recibe el cliente tras el servicio.</p>
         </div>
         
-        <div class="bg-slate-800/30 dark:bg-slate-800/30 theme-light:bg-sky-100/50 p-4 rounded-lg border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 border-l-4 border-l-teal-500 dark:border-l-teal-500 theme-light:border-l-teal-600 mb-4">
+        <div class="sales-modal-info-panel p-4 rounded-xl mb-4">
           <p class="text-sm text-slate-300 dark:text-slate-300 theme-light:text-slate-800 mb-2 flex items-center gap-2">
-            <span aria-hidden="true">📄</span><strong>Plantilla del mensaje</strong>
+            <span class="sales-modal-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg></span><strong>Plantilla del mensaje</strong>
           </p>
           <pre class="text-xs text-slate-400 dark:text-slate-400 theme-light:text-slate-600 whitespace-pre-wrap bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-white p-3 rounded border border-slate-700/30 dark:border-slate-700/30 theme-light:border-slate-300">Hola {nombre del cliente}, ha sido un placer atenderte en nuestras instalaciones.
 
@@ -8555,9 +8555,9 @@ Espero todo haya sido de tu agrado, seria genial que nos dieras tu opinion por e
 Muchas gracias!</pre>
         </div>
         
-        <div class="mb-4 rounded-lg p-3 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-200 bg-slate-800/20 dark:bg-slate-800/20 theme-light:bg-white/60">
+        <div class="sales-modal-field-panel mb-4 rounded-xl p-4">
           <label class="block text-sm font-medium text-slate-300 dark:text-slate-300 theme-light:text-slate-800 mb-2 flex items-center gap-2">
-            <span aria-hidden="true">🔗</span> Link de calificación <span class="text-red-400 dark:text-red-400 theme-light:text-red-600">*</span>
+            <span class="sales-modal-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></span> Link de calificación <span class="text-red-400 dark:text-red-400 theme-light:text-red-600">*</span>
           </label>
           <input 
             id="ps-rating-link" 
@@ -8572,9 +8572,9 @@ Muchas gracias!</pre>
         </div>
         
         
-        <div class="flex flex-wrap gap-3 mt-6 pt-4 border-t border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300">
-          <button id="ps-save" class="flex-1 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-600 dark:to-blue-700 theme-light:from-blue-500 theme-light:to-blue-600 hover:from-blue-700 hover:to-blue-800 dark:hover:from-blue-700 dark:hover:to-blue-800 theme-light:hover:from-blue-600 theme-light:hover:to-blue-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200">Guardar</button>
-          <button id="ps-cancel" class="px-4 py-2 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-700 dark:hover:bg-slate-700 text-white dark:text-white font-semibold rounded-lg transition-all duration-200 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 theme-light:bg-sky-200 theme-light:text-slate-800 theme-light:hover:bg-slate-300 theme-light:hover:text-slate-900">Cancelar</button>
+        <div class="sales-modal-actions flex flex-wrap gap-3 mt-6 pt-4">
+          <button id="ps-save" class="sales-modal-primary flex-1 px-4 py-2 font-semibold rounded-lg transition-all duration-200">Guardar</button>
+          <button id="ps-cancel" class="sales-modal-secondary px-4 py-2 font-semibold rounded-lg transition-all duration-200">Cancelar</button>
         </div>
       </div>
     `;
@@ -8660,15 +8660,15 @@ async function openSpecialNotesModal() {
     const currentNotes = freshSale.specialNotes || [];
     
     body.innerHTML = `
-      <div class="space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar pr-2">
-        <div class="rounded-xl p-4 border border-amber-600/35 dark:border-amber-600/35 theme-light:border-amber-200 bg-gradient-to-br from-amber-950/35 via-slate-900/45 to-slate-900/30 theme-light:from-amber-50 theme-light:via-white theme-light:to-sky-50 mb-2">
-          <h3 class="text-lg font-bold text-white dark:text-white theme-light:text-slate-900 m-0 flex items-center gap-2"><span class="text-2xl shrink-0 leading-none" aria-hidden="true">📝</span> Notas especiales</h3>
+      <div class="sales-special-notes-modal space-y-4">
+        <div class="sales-modal-hero sales-special-notes-hero rounded-xl p-4 mb-2">
+          <h3 class="text-lg font-bold m-0 flex items-center gap-3"><span class="sales-modal-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg></span> Notas especiales</h3>
           <p class="text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mt-2 mb-0">Aparecen en la remisión debajo del total. Puedes agregar varias.</p>
         </div>
         
         <div class="bg-slate-800/30 dark:bg-slate-800/30 theme-light:bg-sky-100/50 p-4 rounded-lg border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 border-l-4 border-l-amber-500 dark:border-l-amber-500 theme-light:border-l-amber-600 mb-4">
           <p class="text-sm text-slate-300 dark:text-slate-300 theme-light:text-slate-800 mb-0 flex items-start gap-2">
-            <span class="shrink-0" aria-hidden="true">💡</span><span>Úsalas para condiciones, garantías o mensajes que el cliente deba ver al facturar.</span>
+            <span class="sales-modal-mini-icon shrink-0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5a7 7 0 1 1 7 0c-.8.6-1.2 1.5-1.3 2.5h-4.4c-.1-1-.5-1.9-1.3-2.5Z"/></svg></span><span>Úsalas para condiciones, garantías o mensajes que el cliente deba ver al facturar.</span>
           </p>
         </div>
         
@@ -8677,23 +8677,23 @@ async function openSpecialNotesModal() {
             <input 
               id="sn-note-input" 
               type="text" 
-              class="flex-1 p-3 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 rounded-lg bg-slate-700/50 dark:bg-slate-700/50 theme-light:bg-white text-white dark:text-white theme-light:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400" 
+              class="sales-modal-input flex-1 p-3 rounded-lg" 
               placeholder="Escribe una nota especial..."
             />
             <button 
               id="sn-add-note" 
               type="button"
-              class="sales-main-btn px-4 py-2 bg-gradient-to-r from-green-600 to-green-700 dark:from-green-600 dark:to-green-700 theme-light:from-green-500 theme-light:to-green-600 hover:from-green-700 hover:to-green-800 dark:hover:from-green-700 dark:hover:to-green-800 theme-light:hover:from-green-600 theme-light:hover:to-green-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200 whitespace-nowrap"
+              class="sales-modal-add px-4 py-2 font-semibold rounded-lg transition-all duration-200 whitespace-nowrap"
             >
-              ➕ Agregar
+              <svg class="sales-modal-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Agregar
             </button>
           </div>
           <div id="sn-notes-list" class="space-y-2"></div>
         </div>
         
         <div class="flex flex-wrap gap-3 mt-6 pt-4 border-t border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300">
-          <button type="button" id="sn-save" class="sales-main-btn flex-1 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-600 dark:to-blue-700 theme-light:from-blue-500 theme-light:to-blue-600 hover:from-blue-700 hover:to-blue-800 dark:hover:from-blue-700 dark:hover:to-blue-800 theme-light:hover:from-blue-600 theme-light:hover:to-blue-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200">Guardar</button>
-          <button id="sn-cancel" class="px-4 py-2 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-700 dark:hover:bg-slate-700 text-white dark:text-white font-semibold rounded-lg transition-all duration-200 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 theme-light:bg-sky-200 theme-light:text-slate-800 theme-light:hover:bg-slate-300 theme-light:hover:text-slate-900">Cancelar</button>
+          <button type="button" id="sn-save" class="sales-modal-primary flex-1 px-4 py-2 font-semibold rounded-lg transition-all duration-200">Guardar</button>
+          <button id="sn-cancel" class="sales-modal-secondary px-4 py-2 font-semibold rounded-lg transition-all duration-200">Cancelar</button>
         </div>
       </div>
     `;
@@ -8723,13 +8723,13 @@ async function openSpecialNotesModal() {
       
       specialNotes.forEach((note, index) => {
         const noteDiv = document.createElement('div');
-        noteDiv.className = 'flex items-center gap-3 p-3 bg-gradient-to-r from-slate-800/50 to-slate-700/50 dark:from-slate-800/50 dark:to-slate-700/50 theme-light:from-slate-100 theme-light:to-slate-50 rounded-lg border-l-4 border-blue-500 shadow-sm transition-all duration-200';
+        noteDiv.className = 'sales-special-note-item flex items-center gap-3 p-3 rounded-lg shadow-sm transition-all duration-200';
         noteDiv.innerHTML = `
           <div class="flex-1 flex items-center gap-2">
             <span class="text-base">•</span>
             <span class="flex-1 leading-relaxed text-white dark:text-white theme-light:text-slate-900">${htmlEscape(note)}</span>
           </div>
-          <button type="button" data-index="${index}" class="sn-remove-note text-xs px-3 py-1.5 rounded bg-red-600 hover:bg-red-700 text-white border-0 cursor-pointer transition-colors duration-200 whitespace-nowrap">Eliminar</button>
+          <button type="button" data-index="${index}" class="sn-remove-note sales-note-remove text-xs px-3 py-1.5 rounded cursor-pointer transition-colors duration-200 whitespace-nowrap">Eliminar</button>
         `;
         notesList.appendChild(noteDiv);
       });
