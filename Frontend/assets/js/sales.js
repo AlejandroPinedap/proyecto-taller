@@ -15198,20 +15198,20 @@ async function showTechnicianReport(sales, fechaDesde, fechaHasta, tecnico) {
   // Crear contenedor del reporte
   const reportContainer = document.createElement('div');
   reportContainer.id = 'technician-report-container';
-  reportContainer.className = 'space-y-6';
+  reportContainer.className = 'technician-report-view space-y-6';
   
   reportContainer.innerHTML = `
     <!-- Header del reporte -->
     <div class="bg-gradient-to-r from-purple-600 to-purple-700 dark:from-purple-600 dark:to-purple-700 theme-light:from-purple-500 theme-light:to-purple-600 rounded-xl shadow-lg border border-purple-500/50 p-6 mb-6">
       <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
         <div>
-          <h2 class="text-2xl font-bold text-white mb-3">👷 Reporte de Técnico</h2>
+          <h2 class="text-2xl font-bold text-white mb-3"><svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 8a3 3 0 0 1 0 6M18 16a5 5 0 0 1 3 4"/></svg><span>Reporte de Técnico</span></h2>
           <p class="text-purple-100 text-xl font-semibold mb-2">Técnico: <strong class="text-white">${escapeHtmlReport(tecnico)}</strong></p>
           <p class="text-purple-100 text-xl font-semibold">Período: <strong class="text-white">${formatDateForDisplay(fechaDesde)} - ${formatDateForDisplay(fechaHasta)}</strong></p>
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
           <button id="tech-report-print" class="px-4 py-2 bg-white/20 hover:bg-white/30 text-white font-semibold rounded-lg transition-all duration-200 whitespace-nowrap">
-            🖨️ Imprimir Reporte
+            <svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg> Imprimir Reporte
           </button>
         </div>
       </div>
@@ -15241,7 +15241,7 @@ async function showTechnicianReport(sales, fechaDesde, fechaHasta, tecnico) {
     <!-- Botón para volver -->
     <div class="flex justify-center">
       <button id="tech-report-volver" class="px-6 py-3 bg-slate-700/50 hover:bg-slate-700 text-white font-semibold rounded-lg transition-all duration-200">
-        ← Volver al Historial
+        <svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg> Volver al Historial
       </button>
     </div>
   `;
@@ -15263,7 +15263,7 @@ async function showTechnicianReport(sales, fechaDesde, fechaHasta, tecnico) {
   
   // Configurar eventos
   document.getElementById('tech-report-volver')?.addEventListener('click', () => {
-    loadHistorial(true);
+    const originalNodes = viewHistorial._technicianReportOriginalNodes;\n    if (originalNodes) {\n      viewHistorial.replaceChildren(...originalNodes);\n      delete viewHistorial._technicianReportOriginalNodes;\n    }\n    loadHistorial(true);
   });
   
   document.getElementById('tech-report-print')?.addEventListener('click', () => {
@@ -15319,10 +15319,10 @@ async function createTechnicianReportSaleCard(sale, originalIndex, container) {
       </div>
       <div class="flex-shrink-0 flex gap-2">
         <button class="btn-tech-toggle-visibility sales-main-btn px-3 py-2 text-xs bg-gradient-to-r from-slate-600/80 to-slate-700/80 dark:from-slate-600/80 dark:to-slate-700/80 hover:from-slate-700 hover:to-slate-800 text-white dark:text-white font-medium rounded-lg transition-all duration-200 border border-slate-500/50 dark:border-slate-500/50" data-sale-id="${sale._id}" title="Ocultar/Mostrar">
-          👁️
+          <svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
         <button class="btn-tech-view-detail sales-main-btn px-3 py-2 text-xs bg-gradient-to-r from-blue-600/85 to-cyan-700/85 dark:from-blue-600/85 dark:to-cyan-700/85 hover:from-blue-700 hover:to-cyan-800 text-white dark:text-white font-medium rounded-lg transition-all duration-200 border border-blue-500/50 dark:border-blue-500/50" data-sale-id="${sale._id}" title="Ver detalle">
-          👁️ Ver Detalle
+          <svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Ver Detalle
         </button>
       </div>
     </div>
@@ -15352,11 +15352,11 @@ async function createTechnicianReportSaleCard(sale, originalIndex, container) {
         }
       }
       detailDiv.classList.remove('hidden');
-      viewBtn.textContent = '👁️ Ocultar Detalle';
+      viewBtn.innerHTML = '<svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.8 10.8 0 0 0 3.1-.5"/></svg> Ocultar Detalle';
     } else {
       // Colapsar
       detailDiv.classList.add('hidden');
-      viewBtn.textContent = '👁️ Ver Detalle';
+      viewBtn.innerHTML = '<svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Ver Detalle';
     }
   });
   
@@ -15373,7 +15373,7 @@ async function createTechnicianReportSaleCard(sale, originalIndex, container) {
       // Mostrar: restaurar a posición original
       card.dataset.isHidden = 'false';
       card.style.display = '';
-      toggleBtn.textContent = '👁️';
+      toggleBtn.innerHTML = '<svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
       toggleBtn.title = 'Ocultar';
       
       const cardOriginalIndex = parseInt(card.dataset.originalIndex || '0');
@@ -15412,7 +15412,7 @@ async function createTechnicianReportSaleCard(sale, originalIndex, container) {
     } else {
       // Ocultar: mover al final y ocultar
       card.dataset.isHidden = 'true';
-      toggleBtn.textContent = '👁️‍🗨️';
+      toggleBtn.textContent = '<svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.8 10.8 0 0 0 3.1-.5"/></svg>';
       toggleBtn.title = 'Mostrar';
       
       // Mover al final de la lista primero
@@ -15573,7 +15573,7 @@ async function printTechnicianReport(sales, fechaDesde, fechaHasta, tecnico) {
     </head>
     <body>
       <div class="header">
-        <h1>👷 Reporte de Técnico</h1>
+        <h1>Reporte de Técnico</h1>
         <p><strong>Técnico:</strong> ${escapeHtmlReport(tecnico)}</p>
         <p><strong>Período:</strong> ${formatDateForDisplay(fechaDesde)} - ${formatDateForDisplay(fechaHasta)}</p>
       </div>
