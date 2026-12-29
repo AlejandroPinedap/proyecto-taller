@@ -2295,3 +2295,18 @@ body.theme-light[data-page="ventas"] #modal:has(#adv-amount) #modalClose:hover {
   body[data-page="ventas"] #modalBody:has(#adv-amount) #adv-save,
   body[data-page="ventas"] #modalBody:has(#adv-amount) #adv-cancel { width: 100%; }
 }
+
+/* Agregar abono: separar la X del encabezado y mostrar cursor de selección. */
+body[data-page="ventas"] #modal:has(#adv-amount) #modalClose {
+  top: 7px !important;
+  right: 14px !important;
+}
+body[data-page="ventas"] #modalBody:has(#adv-amount) #adv-method,
+body[data-page="ventas"] #modalBody:has(#adv-amount) #adv-account,
+body[data-page="ventas"] #modalBody:has(#adv-amount) select {
+  cursor: pointer !important;
+}
+body[data-page="ventas"] #modalBody:has(#adv-amount) input,
+body[data-page="ventas"] #modalBody:has(#adv-amount) textarea {
+  cursor: text !important;
+}
