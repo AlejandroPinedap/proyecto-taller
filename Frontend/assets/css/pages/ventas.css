@@ -3219,3 +3219,88 @@ body.theme-light[data-page="ventas"] #modalBody:has(.maintenance-modal-shell)::-
     padding:62px 15px 18px !important;
   }
 }
+
+
+/* Servicios de mantenimiento: un único scroll interno, sin barra azul ni cruce con la X. */
+body[data-page="ventas"] #modal:has(.maintenance-modal-shell) > div {
+  display:flex !important;
+  flex-direction:column !important;
+  height:min(90dvh,900px) !important;
+  max-height:calc(100dvh - 32px) !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) {
+  display:flex !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  height:100% !important;
+  max-height:none !important;
+  overflow:hidden !important;
+  padding:0 !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) > .maintenance-modal-shell {
+  display:flex !important;
+  flex:1 1 auto !important;
+  flex-direction:column !important;
+  width:100% !important;
+  height:100% !important;
+  max-height:none !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+  padding:66px 24px 18px !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-shell > .modal-body-scroll {
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  height:auto !important;
+  max-height:none !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin !important;
+  scrollbar-color:#77777d transparent !important;
+  padding:0 5px 14px 0 !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-shell > .modal-body-scroll::-webkit-scrollbar {
+  width:8px !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-shell > .modal-body-scroll::-webkit-scrollbar-track {
+  background:transparent !important;
+  margin:8px 0 !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-shell > .modal-body-scroll::-webkit-scrollbar-thumb {
+  background:#77777d !important;
+  border:2px solid transparent !important;
+  background-clip:padding-box !important;
+  border-radius:20px !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-shell > .modal-body-scroll::-webkit-scrollbar-thumb:hover {
+  background:#b49a00 !important;
+  border:2px solid transparent !important;
+  background-clip:padding-box !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-footer {
+  position:static !important;
+  flex:0 0 auto !important;
+  margin-top:12px !important;
+  padding-bottom:0 !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-shell > .modal-body-scroll {
+  scrollbar-color:#b7b9bf transparent !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-shell > .modal-body-scroll::-webkit-scrollbar-thumb {
+  background:#b7b9bf !important;
+  border:2px solid transparent !important;
+  background-clip:padding-box !important;
+}
+@media(max-width:640px) {
+  body[data-page="ventas"] #modal:has(.maintenance-modal-shell) > div {
+    height:calc(100dvh - 20px) !important;
+    max-height:calc(100dvh - 20px) !important;
+  }
+  body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) > .maintenance-modal-shell {
+    padding:62px 15px 14px !important;
+  }
+}
