@@ -6803,20 +6803,23 @@ function showManualView(parentNode) {
     const tabActive =
       'active bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-600 dark:to-blue-700 theme-light:from-blue-500 theme-light:to-blue-600 text-white shadow-md';
     parentNode.innerHTML = `
-      <div style="margin-bottom:16px;">
-        <h3 style="margin-top:0;margin-bottom:16px;">Agregar manual</h3>
-        <div class="flex gap-2 border-b-2 border-slate-600/40 dark:border-slate-600/40 theme-light:border-slate-200 pb-2">
+      <div class="sales-manual-view">
+        <div class="sales-manual-header">
+          <h3>Agregar manual</h3>
+          <p>Busca y selecciona productos o servicios para la venta.</p>
+        </div>
+        <div class="sales-manual-tabs flex gap-2 pb-2">
           <button type="button" id="nav-prices" class="${tabBase} ${currentView === 'prices' ? tabActive : tabInactive}">
-            💰 Lista de precios
+            Lista de precios
           </button>
           <button type="button" id="nav-inventory" class="${tabBase} ${currentView === 'inventory' ? tabActive : tabInactive}">
-            📦 Inventario
+            Inventario
           </button>
         </div>
       </div>
       <div id="manual-content" class="custom-scrollbar min-h-[400px] max-h-[70vh] overflow-y-auto overflow-x-hidden"></div>
       <div style="margin-top:16px;text-align:center;">
-        <button type="button" id="manual-back-btn" class="px-6 py-2 rounded-xl font-semibold border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 bg-slate-700/40 hover:bg-slate-700/55 dark:bg-slate-700/40 dark:hover:bg-slate-700/60 theme-light:bg-white theme-light:hover:bg-slate-100 text-white dark:text-white theme-light:text-slate-900 transition-all">← Volver</button>
+        <button type="button" id="manual-back-btn" class="px-6 py-2 rounded-xl font-semibold border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 bg-slate-700/40 hover:bg-slate-700/55 dark:bg-slate-700/40 dark:hover:bg-slate-700/60 theme-light:bg-white theme-light:hover:bg-slate-100 text-white dark:text-white theme-light:text-slate-900 transition-all">Volver</button>
       </div>
     `;
     
@@ -7163,16 +7166,16 @@ async function renderPricesView(container, vehicleId) {
       </div>
       ` : `
       <div class="mb-4 p-3 rounded-2xl border border-slate-700/40 dark:border-slate-700/40 theme-light:border-slate-200 bg-slate-900/20 dark:bg-slate-900/20 theme-light:bg-sky-50 border-l-4 border-l-cyan-500 theme-light:border-l-cyan-600">
-        <div class="font-extrabold text-slate-100 dark:text-slate-100 theme-light:text-slate-900">🌐 Precios Generales</div>
+        <div class="font-extrabold text-slate-100 dark:text-slate-100 theme-light:text-slate-900">Precios generales</div>
         <div class="text-xs text-slate-400 dark:text-slate-400 theme-light:text-slate-600 mt-1">Precios disponibles para todos los vehículos</div>
       </div>
       `}
 
       <div class="mb-3 flex flex-wrap gap-2">
         ${vehicleId ? `
-        <button id="create-service-btn" class="secondary sales-main-btn flex-1 min-w-[10rem] px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-extrabold border border-white/10 transition-all">➕ Crear servicio</button>
-        <button id="create-product-btn" class="secondary sales-main-btn flex-1 min-w-[10rem] px-3 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-extrabold border border-white/10 transition-all">➕ Crear producto</button>
-        <button id="create-combo-btn" class="secondary sales-main-btn flex-1 min-w-[10rem] px-3 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-700 hover:from-violet-700 hover:to-fuchsia-800 text-white font-extrabold border border-white/10 transition-all">🎁 Crear combo</button>
+        <button id="create-service-btn" class="secondary sales-main-btn flex-1 min-w-[10rem] px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-extrabold border border-white/10 transition-all">Crear servicio</button>
+        <button id="create-product-btn" class="secondary sales-main-btn flex-1 min-w-[10rem] px-3 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-extrabold border border-white/10 transition-all">Crear producto</button>
+        <button id="create-combo-btn" class="secondary sales-main-btn flex-1 min-w-[10rem] px-3 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-700 hover:from-violet-700 hover:to-fuchsia-800 text-white font-extrabold border border-white/10 transition-all">Crear combo</button>
         ` : `
         <div class="w-full text-center text-xs text-slate-400 dark:text-slate-400 theme-light:text-slate-600 py-2">Los precios generales se crean desde la sección de Lista de precios</div>
         `}
@@ -7391,7 +7394,7 @@ async function renderInventoryView(container) {
         <input id="inventory-filter-sku" type="text" placeholder="Buscar por SKU..." style="padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);" />
         <input id="inventory-filter-name" type="text" placeholder="Buscar por nombre..." style="padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);" />
       </div>
-      <button type="button" id="inventory-search-btn" class="sales-main-btn w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-extrabold border border-white/10 transition-all duration-200">🔍 Buscar</button>
+      <button type="button" id="inventory-search-btn" class="sales-main-btn w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-extrabold border border-white/10 transition-all duration-200">Buscar</button>
     </div>
     <div id="inventory-list" class="custom-scrollbar max-h-[50vh] overflow-y-auto overflow-x-hidden"></div>
     <div style="text-align:center;margin-top:12px;">
@@ -7500,7 +7503,7 @@ async function createPriceFromSale(type, vehicleId, vehicle) {
       </div>
     `}
       <div class="rounded-2xl border border-slate-700/40 dark:border-slate-700/40 theme-light:border-slate-200 bg-slate-900/20 dark:bg-slate-900/20 theme-light:bg-sky-50 p-4">
-        <label class="block text-xs font-semibold text-slate-400 dark:text-slate-400 theme-light:text-slate-600 mb-2">📅 Rango de años (opcional)</label>
+        <label class="block text-xs font-semibold text-slate-400 dark:text-slate-400 theme-light:text-slate-600 mb-2">Rango de años (opcional)</label>
         <p class="text-xs text-slate-400 dark:text-slate-400 theme-light:text-slate-600 mb-3">Aplica este precio solo si el año del vehículo está dentro del rango.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -7515,7 +7518,7 @@ async function createPriceFromSale(type, vehicleId, vehicle) {
       </div>
     ${isCombo || isProduct || isService ? `
       <div class="rounded-2xl border border-blue-600/30 dark:border-blue-600/30 theme-light:border-blue-200 bg-blue-950/25 dark:bg-blue-950/25 theme-light:bg-indigo-50 p-4">
-        <label class="block text-xs font-semibold text-slate-200 dark:text-slate-200 theme-light:text-slate-900 mb-2">🧑‍🔧 Mano de obra (opcional)</label>
+        <label class="block text-xs font-semibold text-slate-200 dark:text-slate-200 theme-light:text-slate-900 mb-2">Mano de obra (opcional)</label>
         <p class="text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mb-3">Se usa al cerrar la venta para participación técnica.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
