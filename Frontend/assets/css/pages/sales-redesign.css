@@ -890,3 +890,19 @@ body[data-page="ventas"] #tab-ventas > div > div:first-child > div {
     font-size: 22px;
   }
 }
+
+
+/* Dos controles de cobro comparten fila, como en la referencia. */
+@media (min-width: 901px) {
+  body[data-page="ventas"] #sales-view-ventas {
+    grid-template-columns: repeat(13, minmax(0, 1fr)) !important;
+  }
+  body[data-page="ventas"] #sales-iva-toggle {
+    grid-column: 9 / span 2 !important;
+    grid-row: 4 !important;
+  }
+  body[data-page="ventas"] #sales-card-toggle {
+    grid-column: 11 / -1 !important;
+    grid-row: 4 !important;
+  }
+}
