@@ -2155,13 +2155,7 @@ async function openMaintenanceServicesModal() {
                   <p class="text-sm text-slate-400 dark:text-slate-400 theme-light:text-slate-600 mt-1">Actualiza la planilla de mantenimiento del vehículo</p>
                 </div>
               </div>
-              <button 
-                id="maintenance-modal-close" 
-                class="px-3 py-2 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-600 dark:hover:bg-slate-600 theme-light:bg-sky-200 theme-light:hover:bg-slate-300 text-white dark:text-white theme-light:text-slate-800 font-medium rounded-lg transition-all duration-200 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 text-sm shrink-0"
-                title="Cerrar modal de servicios"
-              >
-                Cerrar
-              </button>
+
             </div>
             
             ${mileageInput}
@@ -2219,14 +2213,7 @@ async function openMaintenanceServicesModal() {
         });
       }
       
-      // Configurar el botón "Cerrar" para hacer lo mismo que el botón X
-      const maintenanceModalCloseBtn = document.getElementById('maintenance-modal-close');
-      if (maintenanceModalCloseBtn) {
-        addTouchAndClick(maintenanceModalCloseBtn, () => {
-          closeModal();
-        });
-      }
-      
+
       // Agregar estilos CSS para los checkboxes personalizados y scrollbars si no existen
       if (!document.getElementById('maintenance-checkbox-styles-v2')) {
         document.getElementById('maintenance-checkbox-styles')?.remove();
