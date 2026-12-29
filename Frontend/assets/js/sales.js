@@ -12595,13 +12595,13 @@ async function createHistorialSaleCard(sale) {
       <!-- Botones hamburguesa a la derecha -->
       <div class="flex-shrink-0 flex flex-col gap-2">
         <button class="btn-historial-print sales-main-btn px-3 py-2 text-xs bg-gradient-to-r from-indigo-600/85 to-indigo-700/85 dark:from-indigo-600/85 dark:to-indigo-700/85 hover:from-indigo-700 hover:to-indigo-800 text-white dark:text-white font-medium rounded-lg transition-all duration-200 border border-indigo-500/50 dark:border-indigo-500/50 theme-light:border-indigo-300" data-sale-id="${sale._id}" title="Imprimir remisión">
-          🖨️
+          <svg class="historial-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM17 11h.01"/></svg>
         </button>
         <button class="btn-historial-view sales-main-btn px-3 py-2 text-xs bg-gradient-to-r from-blue-600/85 to-cyan-700/85 dark:from-blue-600/85 dark:to-cyan-700/85 hover:from-blue-700 hover:to-cyan-800 text-white dark:text-white font-medium rounded-lg transition-all duration-200 border border-blue-500/50 dark:border-blue-500/50" data-sale-id="${sale._id}" title="Ver resumen">
-          👁️
+          <svg class="historial-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
         <button class="btn-historial-edit sales-main-btn px-3 py-2 text-xs bg-gradient-to-r from-purple-600/85 to-fuchsia-700/85 dark:from-purple-600/85 dark:to-fuchsia-700/85 hover:from-purple-700 hover:to-fuchsia-800 text-white dark:text-white font-medium rounded-lg transition-all duration-200 border border-purple-500/50 dark:border-purple-500/50" data-sale-id="${sale._id}" title="Editar cierre">
-          ✏️
+          <svg class="historial-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg>
         </button>
       </div>
     </div>
@@ -14251,7 +14251,7 @@ function openReportModal() {
   const div = document.createElement('div');
   div.innerHTML = `<div class="space-y-4">
     <div class="rounded-xl p-4 border border-emerald-600/35 dark:border-emerald-600/35 theme-light:border-emerald-200 bg-gradient-to-br from-emerald-950/40 via-slate-900/50 to-slate-900/25 theme-light:from-emerald-50 theme-light:via-white theme-light:to-sky-50">
-      <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0 flex items-center gap-2 flex-wrap"><span class="text-2xl shrink-0 leading-none" aria-hidden="true">📊</span> Reporte especial</h3>
+      <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0 flex items-center gap-2 flex-wrap"><svg class="report-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 15v-4M13 15V7M18 15V3"/></svg> Reporte de ventas</h3>
       <p class="text-sm text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mt-2 mb-0">
         Elige el rango para ver solo cifras importantes de ventas y caja.
       </p>
@@ -14267,7 +14267,7 @@ function openReportModal() {
       </div>
     </div>
     <div class="flex gap-2 mt-6">
-      <button id='report-generar' class="flex-1 px-4 py-2.5 bg-gradient-to-r from-green-600 to-green-700 dark:from-green-600 dark:to-green-700 theme-light:from-green-500 theme-light:to-green-600 hover:from-green-700 hover:to-green-800 dark:hover:from-green-700 dark:hover:to-green-800 theme-light:hover:from-green-600 theme-light:hover:to-green-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200">📊 Generar Reporte Especial</button>
+      <button id='report-generar' class="flex-1 px-4 py-2.5 bg-gradient-to-r from-green-600 to-green-700 dark:from-green-600 dark:to-green-700 theme-light:from-green-500 theme-light:to-green-600 hover:from-green-700 hover:to-green-800 dark:hover:from-green-700 dark:hover:to-green-800 theme-light:hover:from-green-600 theme-light:hover:to-green-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200"><svg class="report-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 15v-4M13 15V7M18 15V3"/></svg> Generar reporte</button>
       <button id='report-cancel' class="px-4 py-2.5 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-700 dark:hover:bg-slate-700 text-white dark:text-white font-semibold rounded-lg transition-all duration-200 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 theme-light:bg-slate-200 theme-light:text-slate-700 theme-light:hover:bg-slate-300 theme-light:hover:text-slate-900">Cancelar</button>
     </div>
     <div id='report-msg' class="mt-2 text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600"></div>
@@ -15025,7 +15025,7 @@ function openTechnicianReportModal() {
   
   div.innerHTML = `<div class="space-y-4">
     <div class="rounded-xl p-4 border border-purple-600/35 dark:border-purple-600/35 theme-light:border-purple-200 bg-gradient-to-br from-purple-950/45 via-slate-900/50 to-slate-900/25 theme-light:from-purple-50 theme-light:via-white theme-light:to-sky-50">
-      <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0 flex items-center gap-2 flex-wrap"><span class="text-2xl shrink-0 leading-none" aria-hidden="true">👷</span> Reporte de técnicos</h3>
+      <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0 flex items-center gap-2 flex-wrap"><svg class="report-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 8a3 3 0 0 1 0 6M18 16a5 5 0 0 1 3 4"/></svg> Reporte de técnicos</h3>
       <p class="text-sm text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mt-2 mb-0">
         Rango de fechas y técnico: resume ventas en las que participó.
       </p>
@@ -15047,7 +15047,7 @@ function openTechnicianReportModal() {
       </select>
     </div>
     <div class="flex gap-2 mt-6">
-      <button id='tech-report-generar' class="flex-1 px-4 py-2.5 bg-gradient-to-r from-purple-600 to-purple-700 dark:from-purple-600 dark:to-purple-700 theme-light:from-purple-500 theme-light:to-purple-600 hover:from-purple-700 hover:to-purple-800 dark:hover:from-purple-700 dark:hover:to-purple-800 theme-light:hover:from-purple-600 theme-light:hover:to-purple-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200">👷 Generar Reporte</button>
+      <button id='tech-report-generar' class="flex-1 px-4 py-2.5 bg-gradient-to-r from-purple-600 to-purple-700 dark:from-purple-600 dark:to-purple-700 theme-light:from-purple-500 theme-light:to-purple-600 hover:from-purple-700 hover:to-purple-800 dark:hover:from-purple-700 dark:hover:to-purple-800 theme-light:hover:from-purple-600 theme-light:hover:to-purple-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200"><svg class="report-button-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 8a3 3 0 0 1 0 6M18 16a5 5 0 0 1 3 4"/></svg> Generar reporte</button>
       <button id='tech-report-cancel' class="px-4 py-2.5 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-700 dark:hover:bg-slate-700 text-white dark:text-white font-semibold rounded-lg transition-all duration-200 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 theme-light:bg-slate-200 theme-light:text-slate-700 theme-light:hover:bg-slate-300 theme-light:hover:text-slate-900">Cancelar</button>
     </div>
     <div id='tech-report-msg' class="mt-2 text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600"></div>
