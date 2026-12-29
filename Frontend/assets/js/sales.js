@@ -6055,7 +6055,7 @@ async function renderWO(){
     headerRow.innerHTML = `
       <td colspan="3" class="py-2 px-1" style="background: #22c55e; color: white; border-bottom: 2px solid #16a34a;">
         <div class="flex items-center gap-2">
-          <span class="text-lg">📦</span>
+          <svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>
           <span class="font-semibold">Productos</span>
           <span class="text-xs opacity-90">(${products.length})</span>
         </div>
@@ -13439,7 +13439,7 @@ function buildSaleSummaryHTML(sale) {
       <!-- Items -->
       <div class="mb-6">
         <h4 class="text-lg font-bold text-white dark:text-white theme-light:text-slate-900 mb-4 flex items-center gap-2">
-          <span class="text-2xl">📦</span>
+          <svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>
           <span>Items de la Venta</span>
         </h4>
         <div class="overflow-x-auto rounded-lg border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 shadow-lg">
