@@ -3561,3 +3561,21 @@ body.theme-light[data-page="ventas"] .sales-edit-cancel{color:#414750;background
   .oil-reminder-actions { flex-direction: column-reverse; }
   .oil-reminder-actions button { width: 100%; }
 }
+
+
+/* Iconos SVG lineales de Ventas: contraste consistente en ambos temas. */
+body[data-page="ventas"] .sales-inline-icon {
+  display: inline-block !important;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+body[data-page="ventas"] button .sales-inline-icon {
+  color: inherit !important;
+}
