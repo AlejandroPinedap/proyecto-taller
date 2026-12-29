@@ -12743,10 +12743,10 @@ async function openEditPriceModal(item) {
     
     // Construir HTML del modal
     modalBody.innerHTML = `
-      <div class="space-y-6">
-        <div class="rounded-xl p-4 border border-blue-600/30 dark:border-blue-600/30 theme-light:border-blue-200 bg-gradient-to-br from-blue-950/45 via-slate-900/50 to-slate-900/25 theme-light:from-sky-50 theme-light:via-white theme-light:to-indigo-50">
-          <h2 class="text-2xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-2 flex items-center gap-2">
-            <span aria-hidden="true">💲</span>
+      <div class="sales-edit-modal sales-edit-price-modal">
+        <div class="sales-edit-hero">
+          <h2 class="sales-edit-title">
+            <span class="sales-edit-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
             <span>Editar precio unitario</span>
           </h2>
           <p class="text-sm text-slate-400 dark:text-slate-400 theme-light:text-slate-600">
@@ -12754,18 +12754,18 @@ async function openEditPriceModal(item) {
           </p>
         </div>
         
-        <div class="space-y-4">
-          <div>
-            <label class="block text-sm font-medium text-slate-300 dark:text-slate-300 theme-light:text-slate-700 mb-2">
+        <div class="sales-edit-fields">
+          <div class="sales-edit-field">
+            <label>
               Precio actual
             </label>
-            <div class="px-4 py-2 bg-slate-700/30 dark:bg-slate-700/30 theme-light:bg-slate-100 rounded-lg text-sm text-white dark:text-white theme-light:text-slate-900">
+            <div class="sales-edit-current-value">
               ${money(currentPrice)}
             </div>
           </div>
           
-          <div>
-            <label for="edit-price-input" class="block text-sm font-medium text-slate-300 dark:text-slate-300 theme-light:text-slate-700 mb-2">
+          <div class="sales-edit-field">
+            <label for="edit-price-input">
               Nuevo precio unitario
             </label>
             <input 
@@ -12774,23 +12774,23 @@ async function openEditPriceModal(item) {
               step="1"
               min="0"
               value="${currentPrice}"
-              class="w-full px-4 py-2.5 bg-slate-700/50 dark:bg-slate-700/50 theme-light:bg-white border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-lg"
+              class="sales-edit-input"
               placeholder="Ingrese el nuevo precio"
               autofocus
             />
           </div>
         </div>
         
-        <div class="flex gap-3 justify-end pt-4 border-t border-slate-700/30 dark:border-slate-700/30 theme-light:border-slate-300">
+        <div class="sales-edit-actions">
           <button 
             id="edit-price-cancel" 
-            class="px-6 py-2.5 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-700 dark:hover:bg-slate-700 theme-light:bg-slate-200 theme-light:hover:bg-slate-300 text-white dark:text-white theme-light:text-slate-900 font-semibold rounded-lg transition-all duration-200"
+            class="sales-edit-cancel"
           >
             Cancelar
           </button>
           <button 
             id="edit-price-save" 
-            class="px-6 py-2.5 bg-blue-600 dark:bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-700 theme-light:bg-blue-500 theme-light:hover:bg-blue-600 text-white font-semibold rounded-lg transition-all duration-200"
+            class="sales-edit-save"
           >
             Guardar
           </button>
@@ -12904,41 +12904,41 @@ async function openEditNameModal(item, tr) {
     
     // Construir HTML del modal
     modalBody.innerHTML = `
-      <div class="space-y-6">
-        <div class="rounded-xl p-4 border border-emerald-600/30 dark:border-emerald-600/30 theme-light:border-emerald-200 bg-gradient-to-br from-emerald-950/40 via-slate-900/45 to-slate-900/25 theme-light:from-emerald-50 theme-light:via-white theme-light:to-sky-50">
-          <h2 class="text-2xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-2">
-            <svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg> Editar descripción
+      <div class="sales-edit-modal sales-edit-name-modal">
+        <div class="sales-edit-hero">
+          <h2 class="sales-edit-title">
+            <span class="sales-edit-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg> Editar descripción
           </h2>
           <p class="text-sm text-slate-400 dark:text-slate-400 theme-light:text-slate-600">
             SKU: ${htmlEscape(item.sku || '—')}
           </p>
         </div>
         
-        <div class="space-y-4">
-          <div>
-            <label class="block text-sm font-medium text-slate-300 dark:text-slate-300 theme-light:text-slate-700 mb-2">
+        <div class="sales-edit-fields">
+          <div class="sales-edit-field">
+            <label>
               Descripción actual
             </label>
-            <div class="px-4 py-2 bg-slate-700/30 dark:bg-slate-700/30 theme-light:bg-slate-100 rounded-lg text-sm text-white dark:text-white theme-light:text-slate-900">
+            <div class="sales-edit-current-value">
               ${htmlEscape(currentName)}
             </div>
           </div>
           
-          <div>
-            <label for="edit-name-input" class="block text-sm font-medium text-slate-300 dark:text-slate-300 theme-light:text-slate-700 mb-2">
+          <div class="sales-edit-field">
+            <label for="edit-name-input">
               Nueva descripción
             </label>
             <input 
               type="text" 
               id="edit-name-input" 
               value="${htmlEscape(currentName)}"
-              class="w-full px-4 py-2.5 bg-slate-700/50 dark:bg-slate-700/50 theme-light:bg-white border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 text-lg"
+              class="sales-edit-input"
               placeholder="Ingrese la nueva descripción"
               autofocus
             />
           </div>
-          <p class="text-xs text-slate-400 dark:text-slate-400 theme-light:text-slate-600">
-            ℹ️ Este cambio se guarda solo para esta venta. Al agregar este item a otra venta, se usará el nombre original.
+          <p class="sales-edit-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v-5m0-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg> Este cambio se guarda solo para esta venta. Al agregar este item a otra venta, se usará el nombre original.
           </p>
         </div>
         
