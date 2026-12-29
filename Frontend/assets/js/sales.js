@@ -14436,10 +14436,10 @@ function showSpecialReport(reportData, fechaDesde, fechaHasta) {
       <div class="bg-slate-800/50 dark:bg-slate-800/50 theme-light:bg-sky-50/90 rounded-xl shadow-lg border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/50 p-6">
         <h3 class="sales-report-section-title text-xl font-bold mb-4"><svg class="sales-report-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m7-14H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H5"></path></svg><span>Salidas</span></h3>
         <div class="space-y-2 text-sm">
-          <div class="flex justify-between"><span class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Total salidas</span><span class="font-semibold text-red-400 dark:text-red-400 theme-light:text-red-700">${money(salidas.total)}</span></div>
-          <div class="flex justify-between"><span class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Operativas</span><span class="font-semibold text-orange-400 dark:text-orange-400 theme-light:text-orange-700">${money(salidas.operativas)}</span></div>
-          <div class="flex justify-between"><span class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Inversión</span><span class="font-semibold text-yellow-300 dark:text-yellow-300 theme-light:text-yellow-700">${money(salidas.inversion)}</span></div>
-          <div class="flex justify-between"><span class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Transferencias</span><span class="font-semibold text-cyan-300 dark:text-cyan-300 theme-light:text-cyan-700">${money(salidas.transferencias)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Total salidas</span><span class="sales-report-outflow-value font-semibold">${money(salidas.total)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Operativas</span><span class="sales-report-outflow-value font-semibold">${money(salidas.operativas)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Inversión</span><span class="sales-report-outflow-value font-semibold">${money(salidas.inversion)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Transferencias</span><span class="sales-report-outflow-value font-semibold">${money(salidas.transferencias)}</span></div>
         </div>
       </div>
       <div class="bg-slate-800/50 dark:bg-slate-800/50 theme-light:bg-sky-50/90 rounded-xl shadow-lg border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/50 p-6">
