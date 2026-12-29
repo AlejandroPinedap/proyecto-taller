@@ -7052,7 +7052,7 @@ async function renderPricesView(container, vehicleId) {
           typeBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-600 text-white mr-2">SERVICIO</span>';
         }
         
-        const generalBadge = isGeneral ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-cyan-600 text-white mr-2">🌐 GENERAL</span>' : '';
+        const generalBadge = isGeneral ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-cyan-600 text-white mr-2">GENERAL</span>' : '';
         
         card.innerHTML = `
           <div class="min-w-0 flex-1">
@@ -7266,7 +7266,7 @@ async function renderPricesView(container, vehicleId) {
     console.error('Error al cargar precios:', err);
     container.innerHTML = `
       <div style="text-align:center;padding:24px;color:var(--danger);">
-        <div style="font-size:48px;margin-bottom:16px;">❌</div>
+        
         <p>Error al cargar precios: ${err?.message || 'Error desconocido'}</p>
       </div>
     `;
