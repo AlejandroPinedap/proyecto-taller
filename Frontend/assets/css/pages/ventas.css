@@ -1251,3 +1251,17 @@ body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalClose:
 body.theme-light[data-page="ventas"] #modal:has(.sales-add-items-modal) {
   background: rgba(24, 24, 25, .62) !important;
 }
+
+
+/* Eliminar el tinte azul del fondo exterior del modal Agregar ítems.
+   Se usa una capa carbón opaca, sin desenfoque del contenido azul de la página. */
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) {
+  background: rgba(20, 20, 21, .94) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.theme-light[data-page="ventas"] #modal:has(.sales-add-items-modal) {
+  background: rgba(28, 28, 29, .76) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
