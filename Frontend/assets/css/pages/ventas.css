@@ -2799,3 +2799,8 @@ body.theme-light[data-page="ventas"] .sales-special-report .sales-report-kpi-car
 body.theme-light[data-page="ventas"] .sales-special-report .sales-report-kpi-card > div:first-child { color:#626873 !important; }
 body.theme-light[data-page="ventas"] .sales-special-report .sales-report-kpi-card .sales-report-primary-value { color:#25272a !important; }
 body.theme-light[data-page="ventas"] .sales-special-report .sales-report-kpi-card > div:last-child { color:#7b818b !important; }
+
+
+/* Importes del desglose de salidas: misma paleta neutra del reporte. */
+.sales-special-report .sales-report-outflow-value { color:#e6e7e9 !important; }
+body.theme-light[data-page="ventas"] .sales-special-report .sales-report-outflow-value { color:#303238 !important; }
