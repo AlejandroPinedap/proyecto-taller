@@ -1874,3 +1874,64 @@ body.theme-light[data-page="ventas"] .sales-cv-company-badge{color:#805f00;backg
 body.theme-light[data-page="ventas"] .sales-cv-cancel{background:#fff;border-color:#d4d8de;color:#424950}
 @media(max-width:820px){body[data-page="ventas"] #modal:has(.sales-cv-modal)>div{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;max-height:calc(100vh - 24px)!important}body[data-page="ventas"] .sales-cv-modal{padding:20px 18px 17px!important}body[data-page="ventas"] .sales-cv-grid{grid-template-columns:1fr}body[data-page="ventas"] .sales-cv-company{align-items:stretch;flex-direction:column}body[data-page="ventas"] .sales-cv-company-actions{align-items:flex-start;min-width:0}body[data-page="ventas"] .sales-cv-company-help{margin-left:45px}}
 @media(max-width:520px){body[data-page="ventas"] .sales-cv-fields{grid-template-columns:1fr}body[data-page="ventas"] .sales-cv-field-wide{grid-column:auto}body[data-page="ventas"] .sales-cv-footer{flex-direction:column-reverse}body[data-page="ventas"] .sales-cv-footer button{width:100%}}
+
+/* Unificar el contenedor global con el nuevo diseño de Editar datos. */
+body[data-page="ventas"] #modal:has(.sales-cv-modal) {
+  padding: 18px !important;
+  background: rgba(8,10,14,.76) !important;
+  backdrop-filter: blur(5px);
+}
+body[data-page="ventas"] #modal:has(.sales-cv-modal) > div {
+  position: relative !important;
+  background: #202124 !important;
+  border: 1px solid #3a3b40 !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.48) !important;
+}
+body[data-page="ventas"] #modalBody:has(.sales-cv-modal) {
+  box-sizing: border-box;
+  max-height: calc(100vh - 36px) !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: #202124 !important;
+}
+body[data-page="ventas"] #modal:has(.sales-cv-modal) #modalClose {
+  top: 14px !important;
+  right: 14px !important;
+  width: 36px !important;
+  height: 36px !important;
+  border: 1px solid #5b5050 !important;
+  border-radius: 10px !important;
+  background: #303136 !important;
+  color: #f4f4f5 !important;
+  box-shadow: none !important;
+  font-size: 19px !important;
+}
+body[data-page="ventas"] #modal:has(.sales-cv-modal) #modalClose:hover {
+  background: #ffd60a !important;
+  border-color: #ffd60a !important;
+  color: #242424 !important;
+}
+body[data-page="ventas"] .sales-cv-header {
+  justify-content: flex-start !important;
+  text-align: left !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-right: 48px !important;
+}
+body[data-page="ventas"] .sales-cv-header > div:last-child { text-align: left !important; }
+body.theme-light[data-page="ventas"] #modal:has(.sales-cv-modal) { background: rgba(20,24,30,.48) !important; }
+body.theme-light[data-page="ventas"] #modal:has(.sales-cv-modal) > div,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-cv-modal) { background: #fff !important; }
+body.theme-light[data-page="ventas"] #modal:has(.sales-cv-modal) > div { border-color: #e1e4e8 !important; }
+body.theme-light[data-page="ventas"] #modal:has(.sales-cv-modal) #modalClose {
+  background: #f1f2f4 !important;
+  border-color: #d6d9df !important;
+  color: #414750 !important;
+}
+body.theme-light[data-page="ventas"] #modal:has(.sales-cv-modal) #modalClose:hover {
+  background: #ffd60a !important;
+  border-color: #e4c000 !important;
+  color: #242424 !important;
+}
