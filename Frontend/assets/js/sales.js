@@ -8666,7 +8666,7 @@ async function openSpecialNotesModal() {
           <p class="text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mt-2 mb-0">Aparecen en la remisión debajo del total. Puedes agregar varias.</p>
         </div>
         
-        <div class="bg-slate-800/30 dark:bg-slate-800/30 theme-light:bg-sky-100/50 p-4 rounded-lg border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 border-l-4 border-l-amber-500 dark:border-l-amber-500 theme-light:border-l-amber-600 mb-4">
+        <div class="sales-modal-info-panel p-4 rounded-xl mb-4">
           <p class="text-sm text-slate-300 dark:text-slate-300 theme-light:text-slate-800 mb-0 flex items-start gap-2">
             <span class="sales-modal-mini-icon shrink-0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5a7 7 0 1 1 7 0c-.8.6-1.2 1.5-1.3 2.5h-4.4c-.1-1-.5-1.9-1.3-2.5Z"/></svg></span><span>Úsalas para condiciones, garantías o mensajes que el cliente deba ver al facturar.</span>
           </p>
@@ -8691,7 +8691,7 @@ async function openSpecialNotesModal() {
           <div id="sn-notes-list" class="space-y-2"></div>
         </div>
         
-        <div class="flex flex-wrap gap-3 mt-6 pt-4 border-t border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300">
+        <div class="sales-modal-actions flex flex-wrap gap-3 mt-6 pt-4">
           <button type="button" id="sn-save" class="sales-modal-primary flex-1 px-4 py-2 font-semibold rounded-lg transition-all duration-200">Guardar</button>
           <button id="sn-cancel" class="sales-modal-secondary px-4 py-2 font-semibold rounded-lg transition-all duration-200">Cancelar</button>
         </div>
