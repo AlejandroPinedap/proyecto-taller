@@ -8400,8 +8400,10 @@ async function loadQuote(){
 function renderQuoteMini(q){
   const head = document.getElementById('sv-q-header');
   const body = document.getElementById('sv-q-body');
+  const clearButton = document.getElementById('sv-q-clear');
   if (!head || !body) return;
   lastQuoteLoaded = q || null;
+  if (clearButton) clearButton.hidden = !lastQuoteLoaded;
 
   if (lastQuoteLoaded && current?._id) {
     ensureSaleQuoteLink(lastQuoteLoaded);
@@ -11881,6 +11883,7 @@ export function initSales(){
   });
   document.getElementById('sv-edit-cv')?.addEventListener('click', openEditCV);
   document.getElementById('sv-loadQuote')?.addEventListener('click', loadQuote);
+  document.getElementById('sv-q-clear')?.addEventListener('click', ()=>renderQuoteMini(null));
   document.getElementById('sv-applyQuoteCV')?.addEventListener('click', applyQuoteCustomerVehicle);
 
   document.getElementById('sales-close')?.addEventListener('click', async ()=>{
