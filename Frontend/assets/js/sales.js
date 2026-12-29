@@ -12907,7 +12907,7 @@ async function openEditNameModal(item, tr) {
       <div class="sales-edit-modal sales-edit-name-modal">
         <div class="sales-edit-hero">
           <h2 class="sales-edit-title">
-            <span class="sales-edit-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg> Editar descripción
+            <span class="sales-edit-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span>Editar descripción</span>
           </h2>
           <p class="text-sm text-slate-400 dark:text-slate-400 theme-light:text-slate-600">
             SKU: ${htmlEscape(item.sku || '—')}
@@ -12942,16 +12942,16 @@ async function openEditNameModal(item, tr) {
           </p>
         </div>
         
-        <div class="flex gap-3 justify-end pt-4 border-t border-slate-700/30 dark:border-slate-700/30 theme-light:border-slate-300">
+        <div class="sales-edit-actions">
           <button 
             id="edit-name-cancel" 
-            class="px-6 py-2.5 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-700 dark:hover:bg-slate-700 theme-light:bg-slate-200 theme-light:hover:bg-slate-300 text-white dark:text-white theme-light:text-slate-900 font-semibold rounded-lg transition-all duration-200"
+            class="sales-edit-cancel"
           >
             Cancelar
           </button>
           <button 
             id="edit-name-save" 
-            class="px-6 py-2.5 bg-green-600 dark:bg-green-600 hover:bg-green-700 dark:hover:bg-green-700 theme-light:bg-green-500 theme-light:hover:bg-green-600 text-white font-semibold rounded-lg transition-all duration-200"
+            class="sales-edit-save"
           >
             Guardar
           </button>
