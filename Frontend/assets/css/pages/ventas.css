@@ -2515,3 +2515,180 @@ body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) > div > div:fi
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+
+/* Reportes de historial: acabado premium sin tarjetas interiores ni cambios en la X. */
+body[data-page="ventas"] #modal:has(#report-fecha-desde) > div,
+body[data-page="ventas"] #modal:has(#tech-report-fecha-desde) > div {
+  position: relative;
+  border-top: 2px solid #d8b900 !important;
+  background: linear-gradient(155deg, #252629 0%, #202124 48%, #1d1e21 100%) !important;
+  box-shadow: 0 28px 82px rgba(0,0,0,.52), 0 0 0 1px rgba(255,214,10,.035) !important;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) > div,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) > div {
+  padding: 62px 28px 26px !important;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) > div > div:first-child,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) > div > div:first-child {
+  position: relative;
+  margin: 0 0 22px !important;
+  padding: 0 0 17px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.09) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) > div > div:first-child::after,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) > div > div:first-child::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 54px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffd60a;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) .report-heading-icon,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) .report-heading-icon {
+  width: 24px;
+  height: 24px;
+  color: #ffd60a !important;
+  filter: drop-shadow(0 0 5px rgba(255,214,10,.18));
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) h3,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) h3 {
+  font-size: 1.2rem !important;
+  font-weight: 760 !important;
+  letter-spacing: -.025em !important;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) p,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) p {
+  margin-top: 8px !important;
+  max-width: 440px;
+  line-height: 1.55 !important;
+  color: #a7a7b0 !important;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) label,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) label {
+  margin-bottom: 8px !important;
+  font-size: .78rem !important;
+  letter-spacing: .025em;
+  color: #c8c8cf !important;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) input,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) input,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) select {
+  min-height: 46px;
+  border: 1px solid #45464c !important;
+  border-radius: 10px !important;
+  background: #191a1d !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.18) !important;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  color-scheme: dark;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) input:hover,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) input:hover,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) select:hover {
+  border-color: #686970 !important;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) input:focus,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) input:focus,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) select:focus {
+  border-color: #d8b900 !important;
+  box-shadow: 0 0 0 3px rgba(255,214,10,.13), inset 0 1px 2px rgba(0,0,0,.14) !important;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) #report-generar,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) #tech-report-generar {
+  min-height: 46px;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #ffe044 0%, #ffd000 100%) !important;
+  box-shadow: 0 5px 14px rgba(255,214,10,.13), inset 0 1px 0 rgba(255,255,255,.35) !important;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) #report-generar:hover,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) #tech-report-generar:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 7px 18px rgba(255,214,10,.2) !important;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) #report-cancel,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) #tech-report-cancel {
+  min-height: 46px;
+  border-radius: 10px !important;
+  background: #303136 !important;
+  border-color: #4a4b51 !important;
+  transition: background .16s ease, border-color .16s ease;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) #report-cancel:hover,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) #tech-report-cancel:hover {
+  background: #393a40 !important;
+  border-color: #62636b !important;
+}
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) #report-msg,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) #tech-report-msg {
+  min-height: 16px;
+  margin-top: 10px !important;
+  line-height: 1.4;
+}
+body.theme-light[data-page="ventas"] #modal:has(#report-fecha-desde) > div,
+body.theme-light[data-page="ventas"] #modal:has(#tech-report-fecha-desde) > div {
+  border-top-color: #d6b600 !important;
+  background: linear-gradient(155deg, #ffffff 0%, #fbfbfc 60%, #f5f6f8 100%) !important;
+  box-shadow: 0 26px 70px rgba(15,23,42,.2), 0 0 0 1px rgba(15,23,42,.025) !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#report-fecha-desde) > div > div:first-child,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) > div > div:first-child {
+  border-bottom-color: #e6e8eb !important;
+  background: transparent !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#report-fecha-desde) > div > div:first-child::after,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) > div > div:first-child::after {
+  background: #d6b600;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#report-fecha-desde) .report-heading-icon,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) .report-heading-icon {
+  color: #b99800 !important;
+  filter: none;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#report-fecha-desde) p,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) p {
+  color: #68717c !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#report-fecha-desde) label,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) label {
+  color: #505861 !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#report-fecha-desde) input,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) input,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) select {
+  border-color: #d6d9df !important;
+  background: #fff !important;
+  color: #25272a !important;
+  color-scheme: light;
+  box-shadow: 0 1px 2px rgba(15,23,42,.035) !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#report-fecha-desde) input:hover,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) input:hover,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) select:hover {
+  border-color: #aeb4bd !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#report-fecha-desde) input:focus,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) input:focus,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) select:focus {
+  border-color: #c5a500 !important;
+  box-shadow: 0 0 0 3px rgba(214,182,0,.13) !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#report-fecha-desde) #report-cancel,
+body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) #tech-report-cancel {
+  background: #f1f2f4 !important;
+  border-color: #d6d9df !important;
+  color: #414750 !important;
+}
+@media(max-width:520px) {
+  body[data-page="ventas"] #modalBody:has(#report-fecha-desde) > div,
+  body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) > div {
+    padding: 60px 18px 20px !important;
+  }
+}
