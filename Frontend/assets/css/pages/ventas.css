@@ -3579,3 +3579,28 @@ body[data-page="ventas"] .sales-inline-icon {
 body[data-page="ventas"] button .sales-inline-icon {
   color: inherit !important;
 }
+
+
+/* Refuerzo de visibilidad de los iconos de acción, especialmente en modo claro. */
+body[data-page="ventas"] .sales-inline-icon {
+  width: 19px !important;
+  height: 19px !important;
+  flex: 0 0 19px !important;
+  stroke: currentColor !important;
+  stroke-width: 2.35 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+body.theme-light[data-page="ventas"] button.sales-inline-icon,
+body.theme-light[data-page="ventas"] button .sales-inline-icon {
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+body.theme-light[data-page="ventas"] #sales-oil-reminder .sales-inline-icon {
+  color: #242424 !important;
+  stroke: #242424 !important;
+}
