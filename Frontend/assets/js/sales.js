@@ -1806,7 +1806,7 @@ async function openMaintenanceServicesModal() {
       // Construir HTML del modal
       const mileageValue = currentSelection.mileage || currentMileage || '';
       const mileageInput = `
-        <div class="mb-4 rounded-xl border border-slate-600/50 dark:border-slate-600/50 theme-light:border-sky-200 bg-slate-800/40 dark:bg-slate-800/40 theme-light:bg-sky-50/80 p-4 border-l-4 border-l-cyan-500 dark:border-l-cyan-400 theme-light:border-l-cyan-600">
+        <div class="maintenance-mileage-panel mb-4 rounded-xl p-4">
           <label class="block text-sm font-semibold text-white dark:text-white theme-light:text-slate-900 mb-2 flex items-center gap-2"><span aria-hidden="true">🛣️</span> Kilometraje actual del vehículo</label>
           <input 
             type="number" 
@@ -1937,10 +1937,10 @@ async function openMaintenanceServicesModal() {
                   class="maintenance-service-checkbox absolute opacity-0 w-0 h-0 peer"
                   ${isChecked ? 'checked' : ''}
                 />
-                <div class="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border-2 border-slate-700/50 rounded-xl p-4 transition-all duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-900/20 peer-checked:shadow-lg peer-checked:shadow-blue-500/20 hover:border-slate-600 hover:shadow-md h-full">
+                <div class="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border-2 border-slate-700/50 rounded-xl p-4 transition-all duration-200 peer-checked:border-yellow-400 peer-checked:bg-yellow-400/10 peer-checked:shadow-lg peer-checked:shadow-yellow-500/10 hover:border-yellow-500/50 hover:shadow-md h-full">
                   <div class="flex items-start gap-3">
                     <div class="flex-shrink-0 mt-0.5">
-                      <div class="w-6 h-6 rounded-md border-2 border-slate-500/60 dark:border-slate-600 bg-white/10 dark:bg-white/10 theme-light:bg-white flex items-center justify-center transition-all duration-200 peer-checked:bg-blue-600 peer-checked:border-blue-500 group-hover:border-blue-400 theme-light:border-slate-300">
+                      <div class="w-6 h-6 rounded-md border-2 border-slate-500/60 dark:border-slate-600 bg-white/10 dark:bg-white/10 theme-light:bg-white flex items-center justify-center transition-all duration-200 peer-checked:bg-yellow-400 peer-checked:border-yellow-400 group-hover:border-yellow-400 theme-light:border-slate-300">
                         <svg class="w-4 h-4 text-white dark:text-white theme-light:text-white opacity-0 peer-checked:opacity-100 transition-opacity duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
                         </svg>
@@ -2043,11 +2043,11 @@ async function openMaintenanceServicesModal() {
               class="maintenance-service-checkbox absolute opacity-0 w-0 h-0 peer"
               ${isChecked ? 'checked' : ''}
             />
-            <div class="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border-2 border-slate-700/50 rounded-xl p-4 transition-all duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-900/20 peer-checked:shadow-lg peer-checked:shadow-blue-500/20 hover:border-slate-600 hover:shadow-md h-full">
+            <div class="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border-2 border-slate-700/50 rounded-xl p-4 transition-all duration-200 peer-checked:border-yellow-400 peer-checked:bg-yellow-400/10 peer-checked:shadow-lg peer-checked:shadow-yellow-500/10 hover:border-yellow-500/50 hover:shadow-md h-full">
               <div class="flex items-start gap-3">
                 <!-- Checkbox personalizado -->
                 <div class="flex-shrink-0 mt-0.5">
-                  <div class="w-6 h-6 rounded-md border-2 border-slate-500/60 dark:border-slate-600 bg-white/10 dark:bg-white/10 theme-light:bg-white flex items-center justify-center transition-all duration-200 peer-checked:bg-blue-600 peer-checked:border-blue-500 group-hover:border-blue-400 theme-light:border-slate-300">
+                  <div class="w-6 h-6 rounded-md border-2 border-slate-500/60 dark:border-slate-600 bg-white/10 dark:bg-white/10 theme-light:bg-white flex items-center justify-center transition-all duration-200 peer-checked:bg-yellow-400 peer-checked:border-yellow-400 group-hover:border-yellow-400 theme-light:border-slate-300">
                     <svg class="w-4 h-4 text-white dark:text-white theme-light:text-white opacity-0 peer-checked:opacity-100 transition-opacity duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
                     </svg>
@@ -2075,7 +2075,7 @@ async function openMaintenanceServicesModal() {
           </div>
           
           <!-- Barra de búsqueda -->
-          <div class="mb-4 relative">
+          <div class="maintenance-search-wrap mb-4 relative">
             <input 
               type="text" 
               id="maintenance-search" 
@@ -2087,7 +2087,7 @@ async function openMaintenanceServicesModal() {
             </svg>
           </div>
           
-          <div class="max-h-[500px] overflow-y-auto custom-scrollbar pr-2" id="maintenance-services-container">
+          <div class="maintenance-services-list pr-1" id="maintenance-services-container">
             ${priorityServices.length > 0 ? `
               <div class="mb-4">
                 <p class="text-xs text-slate-400 mb-3 font-bold uppercase tracking-wide flex items-center gap-2">
@@ -2145,11 +2145,11 @@ async function openMaintenanceServicesModal() {
       `;
 
       const modalHTML = `
-        <div class="p-6 flex flex-col h-full max-h-[90vh]">
+        <div class="maintenance-modal-shell p-6 flex flex-col h-full max-h-[90vh]">
           <div class="flex-1 overflow-y-auto overflow-x-hidden modal-body-scroll custom-scrollbar">
-            <div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
+            <div class="maintenance-modal-heading flex items-center justify-between mb-4 gap-3 flex-wrap">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="p-2 bg-blue-600/25 dark:bg-blue-600/25 theme-light:bg-sky-200 rounded-xl shrink-0 text-2xl leading-none" aria-hidden="true">🔧</div>
+                <div class="maintenance-heading-icon shrink-0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3 3-3Z"/></svg></div>
                 <div class="min-w-0">
                   <h2 class="text-xl sm:text-2xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0">Servicios de mantenimiento</h2>
                   <p class="text-sm text-slate-400 dark:text-slate-400 theme-light:text-slate-600 mt-1">Actualiza la planilla de mantenimiento del vehículo</p>
@@ -2168,7 +2168,7 @@ async function openMaintenanceServicesModal() {
             ${servicesHTML}
           </div>
           
-          <div class="flex gap-3 mt-4 pt-4 border-t border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-200 flex-shrink-0 bg-slate-800/95 dark:bg-slate-800/95 theme-light:bg-sky-50/95 sticky bottom-0 pb-2 -mx-1 px-1">
+          <div class="maintenance-modal-footer flex gap-3 mt-4 pt-4 border-t flex-shrink-0 sticky bottom-0 pb-2 -mx-1 px-1">
             <button 
               id="maintenance-skip" 
               class="flex-1 px-4 py-2.5 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-600 dark:hover:bg-slate-600 theme-light:bg-white theme-light:hover:bg-slate-100 text-white dark:text-white theme-light:text-slate-800 font-medium rounded-lg transition-all duration-200 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300"
@@ -2178,7 +2178,7 @@ async function openMaintenanceServicesModal() {
             <button 
               type="button"
               id="maintenance-continue" 
-              class="sales-main-btn flex-1 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-600 dark:to-blue-700 theme-light:from-blue-500 theme-light:to-blue-600 hover:from-blue-700 hover:to-blue-800 dark:hover:from-blue-700 dark:hover:to-blue-800 theme-light:hover:from-blue-600 theme-light:hover:to-blue-700 text-white font-semibold rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
+              class="maintenance-continue-btn sales-main-btn flex-1 px-4 py-2.5 text-white font-semibold rounded-lg transition-all duration-200"
             >
               Continuar
             </button>
@@ -2242,7 +2242,7 @@ async function openMaintenanceServicesModal() {
             border-color: rgb(37, 99, 235) !important;
           }
           .maintenance-service-card:hover .w-6 {
-            border-color: rgb(96, 165, 250) !important;
+            border-color: #d6b600 !important;
           }
         `;
         document.head.appendChild(style);
@@ -5123,7 +5123,7 @@ function renderSaleFinanceSummary(){
         </div>
         ${isDraft ? `
           <div class="flex items-center gap-2">
-            <button data-action="edit-discount" class="px-2 py-1 text-xs rounded-md bg-gradient-to-r from-violet-600/75 to-fuchsia-700/75 dark:from-violet-600/75 dark:to-fuchsia-700/75 theme-light:from-violet-500 theme-light:to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-800 dark:hover:from-violet-700 dark:hover:to-fuchsia-800 text-white border border-violet-500/45 dark:border-violet-500/45 shadow-sm">✏️ Editar</button>
+            <button data-action="edit-discount" class="sales-discount-edit px-2 py-1 text-xs rounded-md"><svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg> Editar</button>
             ${discountAmount > 0 ? `<button data-action="remove-discount" class="px-2 py-1 text-xs rounded-md bg-red-600/20 dark:bg-red-600/20 theme-light:bg-red-50 hover:bg-red-600/35 dark:hover:bg-red-600/35 theme-light:hover:bg-red-100 text-red-300 dark:text-red-300 theme-light:text-red-700 border border-red-600/30 dark:border-red-600/30 theme-light:border-red-200">🗑️ Quitar</button>` : ''}
           </div>
         ` : ''}
