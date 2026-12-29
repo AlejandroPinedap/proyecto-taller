@@ -3304,3 +3304,45 @@ body.theme-light[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .m
     padding:62px 15px 14px !important;
   }
 }
+
+
+/* Ajuste de espacio reservado para la X en Servicios de mantenimiento. */
+body[data-page="ventas"] #modal:has(.maintenance-modal-shell) > div {
+  width:min(980px,calc(100vw - 36px)) !important;
+  height:min(92dvh,960px) !important;
+  max-height:calc(100dvh - 28px) !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) > .maintenance-modal-shell {
+  padding:84px 30px 22px !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-heading {
+  justify-content:flex-start !important;
+  flex-wrap:nowrap !important;
+}
+body[data-page="ventas"] #modal:has(.maintenance-modal-shell) #modalClose {
+  top:18px !important;
+  right:20px !important;
+  width:38px !important;
+  height:38px !important;
+  z-index:60 !important;
+}
+body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-shell > .modal-body-scroll {
+  padding-top:2px !important;
+}
+@media(max-width:640px) {
+  body[data-page="ventas"] #modal:has(.maintenance-modal-shell) > div {
+    width:calc(100vw - 18px) !important;
+    height:calc(100dvh - 18px) !important;
+    max-height:calc(100dvh - 18px) !important;
+  }
+  body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) > .maintenance-modal-shell {
+    padding:76px 16px 16px !important;
+  }
+  body[data-page="ventas"] #modal:has(.maintenance-modal-shell) #modalClose {
+    top:14px !important;
+    right:15px !important;
+  }
+  body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-modal-heading {
+    flex-wrap:wrap !important;
+  }
+}
