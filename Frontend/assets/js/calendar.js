@@ -38,8 +38,9 @@ async function fetchAppointmentTechnicians() {
         : '#D4A900'
     }));
 
-    // Técnico temporal para poder probar la Agenda si la empresa aún no tiene técnicos válidos.
-    return normalized.length ? normalized : [testTechnician];
+    // Técnico temporal visible en el selector "Quién agenda", sin registrarlo en Nómina ni en la base de datos.
+    const hasTestTechnician = normalized.some(t => t.name === testTechnician.name);
+    return hasTestTechnician ? normalized : [...normalized, testTechnician];
   } catch (err) {
     console.warn('No fue posible cargar técnicos; se usará el técnico temporal de prueba.', err);
     return [testTechnician];
