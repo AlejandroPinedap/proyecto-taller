@@ -14368,17 +14368,17 @@ function showSpecialReport(reportData, fechaDesde, fechaHasta) {
 
   const reportContainer = document.createElement('div');
   reportContainer.id = 'report-container';
-  reportContainer.className = 'space-y-6';
+  reportContainer.className = 'sales-special-report space-y-6';
   reportContainer.innerHTML = `
-    <div class="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-600 dark:to-blue-700 theme-light:from-blue-500 theme-light:to-blue-600 rounded-xl shadow-lg border border-blue-500/50 p-6 mb-6">
+    <div class="sales-report-header rounded-xl p-6 mb-6">
       <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
         <div>
-          <h2 class="text-2xl font-bold text-white mb-2">📊 Reporte Especial de Ventas</h2>
-          <p class="text-blue-100 text-sm">Período: ${formatDateForDisplay(fechaDesde)} - ${formatDateForDisplay(fechaHasta)}</p>
+          <h2 class="sales-report-title text-2xl font-bold mb-2"><svg class="sales-report-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-5m4 5V7m4 9v-8m4 8v-4"></path></svg><span>Reporte Especial de Ventas</span></h2>
+          <p class="sales-report-period text-sm">Período: ${formatDateForDisplay(fechaDesde)} - ${formatDateForDisplay(fechaHasta)}</p>
         </div>
       </div>
-      <p class="text-blue-100 text-xs mt-3 mb-0">Solo cifras clave: lectura rápida, preparado para alto volumen de datos.</p>
-      <p class="text-blue-100/90 text-xs mt-2 mb-0">
+      <p class="sales-report-note text-xs mt-3 mb-0">Solo cifras clave: lectura rápida, preparado para alto volumen de datos.</p>
+      <p class="sales-report-date text-xs mt-2 mb-0">
         Fechas aplicadas en servidor (UTC): ${periodApplied.from || 'sin límite'} → ${periodApplied.to || 'sin límite'}
       </p>
     </div>
@@ -14434,7 +14434,7 @@ function showSpecialReport(reportData, fechaDesde, fechaHasta) {
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="bg-slate-800/50 dark:bg-slate-800/50 theme-light:bg-sky-50/90 rounded-xl shadow-lg border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/50 p-6">
-        <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-4">💸 Salidas</h3>
+        <h3 class="sales-report-section-title text-xl font-bold mb-4"><svg class="sales-report-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m7-14H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H5"></path></svg><span>Salidas</span></h3>
         <div class="space-y-2 text-sm">
           <div class="flex justify-between"><span class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Total salidas</span><span class="font-semibold text-red-400 dark:text-red-400 theme-light:text-red-700">${money(salidas.total)}</span></div>
           <div class="flex justify-between"><span class="text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Operativas</span><span class="font-semibold text-orange-400 dark:text-orange-400 theme-light:text-orange-700">${money(salidas.operativas)}</span></div>
@@ -14443,7 +14443,7 @@ function showSpecialReport(reportData, fechaDesde, fechaHasta) {
         </div>
       </div>
       <div class="bg-slate-800/50 dark:bg-slate-800/50 theme-light:bg-sky-50/90 rounded-xl shadow-lg border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/50 p-6">
-        <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-4">🏦 Dinero entrado por cuenta</h3>
+        <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-4"><svg class="sales-report-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10V7l7-4 7 4v3M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18"></path></svg><span>Dinero entrado por cuenta</span></h3>
         <div class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar">
           ${cuentas.map(c => `
             <div class="flex justify-between p-2 rounded-lg bg-slate-700/25 dark:bg-slate-700/25 theme-light:bg-white">
@@ -14456,7 +14456,7 @@ function showSpecialReport(reportData, fechaDesde, fechaHasta) {
       </div>
     </div>
     <div class="bg-slate-800/50 dark:bg-slate-800/50 theme-light:bg-sky-50/90 rounded-xl shadow-lg border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/50 p-6">
-      <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-4">💵 Caja actual por cuenta</h3>
+      <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-4"><svg class="sales-report-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM7 10h.01M17 14h.01M12 9a3 3 0 100 6 3 3 0 000-6z"></path></svg><span>Caja actual por cuenta</span></h3>
       <div class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar">
         ${(Array.isArray(cajaActual.cuentas) ? cajaActual.cuentas : []).map(c => `
           <div class="flex justify-between p-2 rounded-lg bg-slate-700/25 dark:bg-slate-700/25 theme-light:bg-white">
