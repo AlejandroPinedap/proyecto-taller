@@ -2119,3 +2119,14 @@ body.theme-light[data-page="ventas"] #modalBody:has(#disc-type) #disc-reason {
   body[data-page="ventas"] #modal:has(#disc-type) > div { width: calc(100vw - 24px) !important; max-height: calc(100vh - 24px) !important; }
   body[data-page="ventas"] #modalBody:has(#disc-type) > div { padding: 18px !important; }
 }
+
+/* Descuento: reservar un espacio propio para la X global de cierre. */
+body[data-page="ventas"] #modal:has(#disc-type) #modalBody > div {
+  padding-top: 62px !important;
+}
+body[data-page="ventas"] #modal:has(#disc-type) #modalClose {
+  position: absolute !important;
+  z-index: 30 !important;
+  top: 14px !important;
+  right: 14px !important;
+}
