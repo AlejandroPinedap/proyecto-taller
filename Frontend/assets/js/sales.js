@@ -12587,7 +12587,7 @@ async function createHistorialSaleCard(sale) {
           <span class="text-xs text-slate-400 dark:text-slate-400 theme-light:text-slate-600">Técnico:</span>
           <span class="text-sm text-blue-400 dark:text-blue-400 theme-light:text-blue-600 font-semibold">${htmlEscape(technician)}</span>
           <button class="btn-historial-edit-technician ml-1 p-1 text-blue-400 dark:text-blue-400 theme-light:text-blue-600 hover:text-blue-300 dark:hover:text-blue-300 theme-light:hover:text-blue-700 transition-colors" data-sale-id="${sale._id}" title="Editar técnico">
-            ✏️
+            <svg class="historial-technician-edit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg>
           </button>
         </div>
       </div>
