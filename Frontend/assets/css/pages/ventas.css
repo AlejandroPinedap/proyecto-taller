@@ -1556,3 +1556,28 @@ body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalClose 
     max-width: calc(100vw - 20px) !important;
   }
 }
+
+
+/* Agregar manual: reservar la X en el encabezado fijo para que nunca tape las filas al desplazarse. */
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div {
+  position: relative !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalClose {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  z-index: 80 !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) .sales-manual-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 70 !important;
+  padding-top: 14px !important;
+  padding-right: 54px !important;
+  background: var(--v-card, #252527) !important;
+}
+body.theme-light[data-page="ventas"] #modal:has(.sales-add-items-modal) .sales-manual-header {
+  background: #fff !important;
+}
