@@ -702,3 +702,248 @@ body[data-page="ventas"] #sales-body td {
 body[data-page="ventas"] #tab-ventas #sv-customer-mini {
   padding: .6rem .9rem !important;
 }
+
+/* ===== Modal "Nueva venta con placa" ===== */
+/* Solo presentación: conserva intactos los IDs y eventos del lector OCR/QR. */
+body[data-page="ventas"] #modal:has(#qr-video) > div {
+  width: min(920px, calc(100vw - 32px)) !important;
+  max-width: 920px !important;
+  max-height: calc(100dvh - 32px) !important;
+  margin: auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border: 1px solid var(--v-line, #38383b) !important;
+  border-radius: 18px !important;
+  background: var(--v-card, #252527) !important;
+  color: var(--v-text, #f5f5f5) !important;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .32) !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  padding: 0 !important;
+  color: var(--v-text, #f5f5f5);
+  scrollbar-width: thin;
+  scrollbar-color: #777 transparent;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) > .rounded-2xl {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--v-card, #252527) !important;
+  box-shadow: none !important;
+  color: var(--v-text, #f5f5f5) !important;
+}
+
+/* Encabezado */
+body[data-page="ventas"] #modalBody:has(#qr-video) > .rounded-2xl > div:first-child {
+  flex: 0 0 auto;
+  padding: 20px 26px !important;
+  background: var(--v-card, #252527) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--v-line, #38383b) !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) h3 {
+  margin: 0 !important;
+  color: var(--v-text, #f5f5f5) !important;
+  font-size: 1.12rem !important;
+  line-height: 1.35;
+  font-weight: 750 !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) h3 > span:first-child {
+  display: none;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) h3::before {
+  content: " ";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  vertical-align: 2px;
+  border-radius: 50%;
+  background: #ffd60a;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) h3 + p {
+  margin: 5px 0 0 !important;
+  color: var(--v-muted, #a9a9ad) !important;
+  font-size: .86rem !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) .flex.justify-between.items-center.mb-4 {
+  margin: 0 0 7px !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) .flex.justify-between.items-center.mb-4 > button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px !important;
+  border: 1px solid var(--v-line, #38383b) !important;
+  border-radius: 10px !important;
+  background: var(--v-btn, #2e2e30) !important;
+  color: var(--v-text, #f5f5f5) !important;
+  font-size: .78rem !important;
+  font-weight: 650 !important;
+  box-shadow: none !important;
+}
+
+/* Contenido y controles de cámara */
+body[data-page="ventas"] #modalBody:has(#qr-video) > .rounded-2xl > .p-6 {
+  min-height: 0;
+  padding: 22px 26px 24px !important;
+  background: var(--v-card, #252527) !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) label,
+body[data-page="ventas"] #modalBody:has(#qr-video) #qr-msg {
+  color: var(--v-muted, #a9a9ad) !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) select,
+body[data-page="ventas"] #modalBody:has(#qr-video) input:not([type="checkbox"]):not([type="radio"]) {
+  min-height: 44px;
+  border: 1px solid var(--v-line, #38383b) !important;
+  border-radius: 10px !important;
+  background: var(--v-btn, #2e2e30) !important;
+  color: var(--v-text, #f5f5f5) !important;
+  box-shadow: none !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) input::placeholder {
+  color: var(--v-muted, #a9a9ad) !important;
+  opacity: .85;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) :is(button#qr-single-mode, button#qr-multi-mode, button#qr-cancel-plate) {
+  background: var(--v-btn, #2e2e30) !important;
+  border: 1px solid var(--v-line, #38383b) !important;
+  color: var(--v-text, #f5f5f5) !important;
+  box-shadow: none !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) #qr-video {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) .relative.w-full.max-w-md {
+  width: min(100%, 560px) !important;
+  max-width: 560px !important;
+  min-height: 220px;
+  max-height: 42vh !important;
+  aspect-ratio: 4 / 3;
+  margin: 18px auto 0 !important;
+  border: 1px solid var(--v-line, #38383b) !important;
+  border-radius: 14px !important;
+  background: #111 !important;
+  box-shadow: none !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) .qr-hud {
+  border-color: #ffd60a !important;
+  border-width: 2px !important;
+  border-radius: 12px !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) #qr-capture-plate,
+body[data-page="ventas"] #modalBody:has(#qr-video) #qr-confirm-plate,
+body[data-page="ventas"] #modalBody:has(#qr-video) #qr-add-manual,
+body[data-page="ventas"] #modalBody:has(#qr-video) #qr-finish-multi {
+  border: 1px solid #ffd60a !important;
+  border-radius: 10px !important;
+  background: #ffd60a !important;
+  color: #1c1c1e !important;
+  font-weight: 750 !important;
+  box-shadow: none !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) #qr-capture-plate {
+  min-height: 42px;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) #qr-plate-confirm {
+  border: 1px solid #ffd60a !important;
+  border-radius: 12px !important;
+  background: var(--v-btn, #2e2e30) !important;
+  color: var(--v-text, #f5f5f5) !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) #qr-detected-plate {
+  color: #ffd60a !important;
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) #qr-history {
+  margin-top: 14px !important;
+  padding: 0;
+  color: var(--v-text, #f5f5f5);
+}
+
+body[data-page="ventas"] #modalBody:has(#qr-video) :is(button:focus-visible, input:focus-visible, select:focus-visible) {
+  outline: 2px solid #ffd60a !important;
+  outline-offset: 2px;
+}
+
+body.theme-light[data-page="ventas"] #modal:has(#qr-video) > div,
+body.theme-light[data-page="ventas"] #modalBody:has(#qr-video) > .rounded-2xl,
+body.theme-light[data-page="ventas"] #modalBody:has(#qr-video) > .rounded-2xl > div:first-child,
+body.theme-light[data-page="ventas"] #modalBody:has(#qr-video) > .rounded-2xl > .p-6 {
+  --v-card: #ffffff;
+  --v-btn: #f3f4f6;
+  --v-line: #e6e8eb;
+  --v-text: #242428;
+  --v-muted: #68717c;
+  background: #ffffff !important;
+  color: #242428 !important;
+}
+
+@media (max-width: 640px) {
+  body[data-page="ventas"] #modal:has(#qr-video) {
+    align-items: flex-end !important;
+    padding: 8px !important;
+  }
+
+  body[data-page="ventas"] #modal:has(#qr-video) > div {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 16px) !important;
+    border-radius: 16px !important;
+  }
+
+  body[data-page="ventas"] #modalBody:has(#qr-video) > .rounded-2xl > div:first-child {
+    padding: 16px !important;
+  }
+
+  body[data-page="ventas"] #modalBody:has(#qr-video) > .rounded-2xl > .p-6 {
+    padding: 16px !important;
+  }
+
+  body[data-page="ventas"] #modalBody:has(#qr-video) .relative.w-full.max-w-md {
+    min-height: 180px;
+    max-height: 36vh !important;
+    margin-top: 14px !important;
+  }
+
+  body[data-page="ventas"] #modalBody:has(#qr-video) #qr-manual {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
