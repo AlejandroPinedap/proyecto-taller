@@ -2804,3 +2804,9 @@ body.theme-light[data-page="ventas"] .sales-special-report .sales-report-kpi-car
 /* Importes del desglose de salidas: misma paleta neutra del reporte. */
 .sales-special-report .sales-report-outflow-value { color:#e6e7e9 !important; }
 body.theme-light[data-page="ventas"] .sales-special-report .sales-report-outflow-value { color:#303238 !important; }
+
+.technician-report-view .tech-report-title { display:flex; align-items:center; gap:10px; }
+.technician-report-view .tech-report-title .sales-inline-icon { width:23px; height:23px; flex:0 0 23px; fill:none; stroke:#ffd60a; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.technician-report-view button .sales-inline-icon { width:17px; height:17px; vertical-align:middle; margin-right:6px; }
+.technician-report-view #tech-report-volver { display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+.technician-report-view #tech-report-volver .sales-inline-icon { margin:0; }
