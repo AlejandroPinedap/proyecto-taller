@@ -930,7 +930,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png?v=20261209b">
   <script src="./assets/js/config.js?v=20261226a"></script>
   <link rel="stylesheet" href="./assets/css/pages/company-home.css?v=ventas1" />
-  <link rel="stylesheet" href="./assets/css/pages/ventas.css?v=19" />
+  <link rel="stylesheet" href="./assets/css/pages/ventas.css?v=20" />
 
 <style>
 .sales-inline-icon{display:inline-block;width:16px;height:16px;flex:0 0 16px;vertical-align:-3px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -1290,59 +1290,34 @@
 
             <!-- plantilla modal cliente/vehículo -->
             <template id="sales-cv-template">
-              <div class="bg-slate-800/50 dark:bg-slate-800/50 theme-light:bg-sky-50/90 rounded-xl shadow-xl border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/50 p-6">
-                <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-6">Cliente y vehículo</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div class="space-y-3">
-                    <input id="c-name" placeholder="Nombre/Empresa" class="w-full px-4 py-2.5 bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                    <input id="c-id" placeholder="Identificación" class="w-full px-4 py-2.5 bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                    <input id="c-phone" placeholder="Teléfono" class="w-full px-4 py-2.5 bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                    <input id="c-email" placeholder="Email" type="email" class="w-full px-4 py-2.5 bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                    <input id="c-address" placeholder="Dirección" class="w-full px-4 py-2.5 bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                  </div>
-                  <div class="space-y-3">
-                    <input id="v-plate" placeholder="Placa (ABC123)" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-2.5 bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                    <div class="relative">
-                      <label class="block text-xs font-medium text-slate-400 dark:text-slate-400 theme-light:text-slate-600 mb-1.5">Vehículo (opcional)</label>
-                      <input id="v-vehicle-search" placeholder="Buscar vehículo (marca, línea, cilindraje)..." class="w-full px-4 py-2.5 bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" />
-                      <div id="v-vehicle-dropdown" class="hidden absolute z-50 w-full mt-1 bg-slate-800 dark:bg-slate-800 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg max-h-48 overflow-y-auto overflow-x-hidden custom-scrollbar shadow-xl"></div>
-                      <input type="hidden" id="v-vehicle-id" />
-                      <div id="v-vehicle-selected" class="mt-1 text-xs text-slate-400 dark:text-slate-400 theme-light:text-slate-600"></div>
-                    </div>
-                    <input id="v-brand" placeholder="Marca" readonly class="w-full px-4 py-2.5 bg-slate-900/30 dark:bg-slate-900/30 theme-light:bg-sky-100 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-700 cursor-not-allowed">
-                    <input id="v-line" placeholder="Línea" readonly class="w-full px-4 py-2.5 bg-slate-900/30 dark:bg-slate-900/30 theme-light:bg-sky-100 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-700 cursor-not-allowed">
-                    <input id="v-engine" placeholder="Motor" readonly class="w-full px-4 py-2.5 bg-slate-900/30 dark:bg-slate-900/30 theme-light:bg-sky-100 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-700 cursor-not-allowed">
-                    <input id="v-year" placeholder="Año" type="number" class="w-full px-4 py-2.5 bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                    <div id="v-year-warning" class="hidden text-xs text-red-500 dark:text-red-400 theme-light:text-red-600 mt-1"></div>
-                    <input id="v-mile" placeholder="Kilometraje" type="number" class="w-full px-4 py-2.5 bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                  </div>
+              <div class="sales-cv-modal rounded-xl shadow-xl border p-6">
+                <header class="sales-cv-header"><div class="sales-cv-heading-mark" aria-hidden="true">✎</div><div><h3>Editar datos</h3><p>Actualiza la información del cliente y del vehículo de esta venta.</p></div></header>
+                <div class="sales-cv-grid">
+                  <section class="sales-cv-section"><div class="sales-cv-section-title"><span class="sales-cv-step">01</span><div><h4>Datos del cliente</h4><p>Información de contacto y facturación.</p></div></div>
+                    <div class="sales-cv-fields">
+                      <label class="sales-cv-field sales-cv-field-wide"><span>Nombre o empresa</span><input id="c-name" placeholder="Nombre completo o razón social" class="sales-cv-input"></label>
+                      <label class="sales-cv-field"><span>Identificación</span><input id="c-id" placeholder="Número de identificación" class="sales-cv-input"></label>
+                      <label class="sales-cv-field"><span>Teléfono</span><input id="c-phone" placeholder="Número de contacto" class="sales-cv-input"></label>
+                      <label class="sales-cv-field"><span>Correo electrónico</span><input id="c-email" type="email" placeholder="correo@ejemplo.com" class="sales-cv-input"></label>
+                      <label class="sales-cv-field"><span>Dirección</span><input id="c-address" placeholder="Dirección del cliente" class="sales-cv-input"></label>
+                    </div></section>
+                  <section class="sales-cv-section"><div class="sales-cv-section-title"><span class="sales-cv-step">02</span><div><h4>Datos del vehículo</h4><p>Placa, referencia y características.</p></div></div>
+                    <div class="sales-cv-fields">
+                      <label class="sales-cv-field sales-cv-field-wide"><span>Placa</span><input id="v-plate" placeholder="ABC123" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="sales-cv-input sales-cv-plate"></label>
+                      <div class="sales-cv-field sales-cv-field-wide sales-cv-search-wrap"><label for="v-vehicle-search">Buscar vehículo <em>Opcional</em></label><input id="v-vehicle-search" placeholder="Buscar por marca, línea o cilindraje..." class="sales-cv-input"><div id="v-vehicle-dropdown" class="hidden absolute z-50 w-full mt-1 rounded-lg max-h-48 overflow-y-auto overflow-x-hidden custom-scrollbar shadow-xl"></div><input type="hidden" id="v-vehicle-id"><div id="v-vehicle-selected" class="sales-cv-selected"></div></div>
+                      <label class="sales-cv-field"><span>Marca</span><input id="v-brand" placeholder="Se completa al elegir vehículo" readonly class="sales-cv-input sales-cv-readonly"></label>
+                      <label class="sales-cv-field"><span>Línea</span><input id="v-line" placeholder="Se completa al elegir vehículo" readonly class="sales-cv-input sales-cv-readonly"></label>
+                      <label class="sales-cv-field"><span>Motor / cilindraje</span><input id="v-engine" placeholder="Se completa al elegir vehículo" readonly class="sales-cv-input sales-cv-readonly"></label>
+                      <label class="sales-cv-field"><span>Año</span><input id="v-year" placeholder="Año del modelo" type="number" class="sales-cv-input"></label>
+                      <div id="v-year-warning" class="hidden sales-cv-warning sales-cv-field-wide"></div>
+                      <label class="sales-cv-field sales-cv-field-wide"><span>Kilometraje</span><input id="v-mile" placeholder="Kilometraje actual" type="number" class="sales-cv-input"></label>
+                    </div></section>
                 </div>
-                <div class="mt-6 p-4 bg-slate-900/30 dark:bg-slate-900/30 theme-light:bg-slate-100 rounded-lg border border-slate-700/30 dark:border-slate-700/30 theme-light:border-slate-200">
-                  <div class="flex items-center justify-between mb-2">
-                    <label class="block text-sm font-medium text-slate-300 dark:text-slate-300 theme-light:text-slate-700">Asociar a Empresa</label>
-                    <button type="button" id="cv-associate-company" class="sales-main-btn px-4 py-2 text-sm bg-gradient-to-r from-orange-600 to-orange-700 dark:from-orange-600 dark:to-orange-700 theme-light:from-orange-500 theme-light:to-orange-600 hover:from-orange-700 hover:to-orange-800 dark:hover:from-orange-700 dark:hover:to-orange-800 theme-light:hover:from-orange-600 theme-light:hover:to-orange-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200">
-                      <span id="cv-company-status">Seleccionar empresa</span>
-                    </button>
-                  </div>
-                  <div id="cv-company-info" class="hidden mt-2 p-2 bg-slate-800/50 dark:bg-slate-800/50 theme-light:bg-white rounded text-xs">
-                    <div class="flex items-center justify-between">
-                      <div>
-                        <span class="font-semibold text-slate-200 dark:text-slate-200 theme-light:text-slate-800" id="cv-company-name">—</span>
-                        <span class="ml-2 px-2 py-0.5 rounded text-xs" id="cv-company-type-badge"></span>
-                      </div>
-                      <button type="button" id="cv-remove-company" class="text-red-400 hover:text-red-300 text-xs">Desvincular</button>
-                    </div>
-                  </div>
-                  <p class="text-xs text-slate-400 dark:text-slate-400 theme-light:text-slate-600 mt-2">
-                    Asocia este cliente a una empresa para llevar cuentas y tracking. Las empresas recurrentes vinculan todas las ventas, las particulares solo esta orden.
-                  </p>
-                </div>
-                <div class="flex justify-end gap-3 mt-6">
-                  <button type="button" onclick="document.getElementById('modal').classList.add('hidden')" class="px-6 py-2.5 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-700 dark:hover:bg-slate-700 theme-light:bg-white theme-light:hover:bg-slate-100 text-white dark:text-white theme-light:text-slate-800 font-semibold rounded-lg transition-all duration-200 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300">Cancelar</button>
-                  <button type="button" id="sales-save-cv" class="sales-main-btn px-6 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-600 dark:to-blue-700 theme-light:from-blue-500 theme-light:to-blue-600 hover:from-blue-700 hover:to-blue-800 dark:hover:from-blue-700 dark:hover:to-blue-800 theme-light:hover:from-blue-600 theme-light:hover:to-blue-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200">Guardar</button>
-                </div>
+                <section class="sales-cv-company"><div class="sales-cv-company-copy"><div class="sales-cv-section-title"><span class="sales-cv-step">03</span><div><h4>Asociación a empresa</h4><p>Vincula esta venta a una cuenta empresarial.</p></div></div><p class="sales-cv-company-help">Las empresas recurrentes vinculan todas las ventas; las particulares solo esta orden.</p></div>
+                  <div class="sales-cv-company-actions"><button type="button" id="cv-associate-company" class="sales-cv-company-button"><span id="cv-company-status">Seleccionar empresa</span></button><div id="cv-company-info" class="hidden sales-cv-company-info"><div><span id="cv-company-name">—</span><span id="cv-company-type-badge" class="sales-cv-company-badge"></span></div><button type="button" id="cv-remove-company">Desvincular</button></div></div></section>
+                <footer class="sales-cv-footer"><button type="button" onclick="document.getElementById(&quot;modal&quot;).classList.add(&quot;hidden&quot;)" class="sales-cv-cancel">Cancelar</button><button type="button" id="sales-save-cv" class="sales-cv-save">Guardar cambios</button></footer>
               </div>
-            </template>
+            </template></template>
 
           </div><!-- /ventas-right -->
         </div><!-- /ventas-grid -->
