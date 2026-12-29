@@ -7,7 +7,7 @@ import { CUSTOMER_PORTAL_KEYS, sanitizeCustomerPortalConfig } from '../lib/custo
 const router = Router();
 const DEFAULT_APPOINTMENT_COLOR = '#2563EB';
 const CALENDAR_TEST_TECHNICIAN = 'TÉCNICO DE PRUEBA';
-const isDevelopmentWatch = process.argv.includes('--watch');
+const isDevelopmentWatch = process.execArgv.includes('--watch');
 const isValidHexColor = (value) => /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(String(value || '').trim());
 
 /**
