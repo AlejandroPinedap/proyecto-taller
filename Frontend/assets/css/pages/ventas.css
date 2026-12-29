@@ -2960,3 +2960,36 @@ body.theme-light[data-page="ventas"] .quote-picker-pagination button {
   .quote-picker-card-total { font-size:11px; }
   .quote-picker-footer { align-items:flex-start; }
 }
+
+
+/* Acción para desvincular la cotización seleccionada sin borrar ítems de la venta. */
+.quote-selection-bar {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; margin-bottom:8px; min-height:34px;
+}
+.quote-clear-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  flex:0 0 auto; min-height:32px; padding:6px 10px;
+  border:1px solid #55565d; border-radius:8px;
+  color:#d7d8dc; background:#303136;
+  font-size:11px; font-weight:650; line-height:1;
+  transition:background .16s,border-color .16s,color .16s,transform .16s;
+}
+.quote-clear-button:hover {
+  color:#fff; background:#3b3030; border-color:#a65a5a;
+  transform:translateY(-1px);
+}
+.quote-clear-button svg {
+  width:15px;height:15px;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+.quote-clear-button[hidden] { display:none !important; }
+body.theme-light[data-page="ventas"] .quote-clear-button {
+  color:#555b64; background:#f3f4f6; border-color:#d6d9df;
+}
+body.theme-light[data-page="ventas"] .quote-clear-button:hover {
+  color:#9f3434; background:#fff5f5; border-color:#d9a5a5;
+}
+@media(max-width:520px) {
+  .quote-selection-bar { align-items:flex-start; flex-direction:column; gap:7px; }
+}
