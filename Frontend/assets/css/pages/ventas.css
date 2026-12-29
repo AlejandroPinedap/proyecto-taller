@@ -1506,3 +1506,53 @@ body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #pri
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* Corrección de centrado y alineación: el panel y su scroll comparten exactamente el mismo ancho. */
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) {
+  justify-content: center !important;
+  align-items: center !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: min(1040px, calc(100vw - 48px)) !important;
+  max-width: min(1040px, calc(100vw - 48px)) !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalBody {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #68686d transparent;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalBody > .sales-add-items-modal,
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) .sales-add-items-modal:has(#manual-content) {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalClose {
+  right: 16px !important;
+  top: 16px !important;
+}
+@media (max-width: 760px) {
+  body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+  }
+}
