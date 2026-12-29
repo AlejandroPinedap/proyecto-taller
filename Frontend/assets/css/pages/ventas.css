@@ -1806,3 +1806,16 @@ body[data-page="ventas"] #sales-btn-set-discount:focus-visible {
   outline: 2px solid #ffd60a !important;
   outline-offset: 3px !important;
 }
+
+
+/* Ajuste fino: acercar el icono al texto y dar más aire al borde derecho. */
+body[data-page="ventas"] #sales-btn-add-advance,
+body[data-page="ventas"] #sales-btn-set-discount {
+  gap: 4px !important;
+  padding-left: 14px !important;
+  padding-right: 18px !important;
+}
+body[data-page="ventas"] #sales-btn-add-advance .sales-inline-icon,
+body[data-page="ventas"] #sales-btn-set-discount .sales-inline-icon {
+  margin-right: 0 !important;
+}
