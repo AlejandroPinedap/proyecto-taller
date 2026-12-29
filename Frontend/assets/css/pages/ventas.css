@@ -2745,3 +2745,35 @@ body.theme-light[data-page="ventas"] .sales-special-report .sales-report-section
   .sales-special-report .text-5xl { font-size:2.15rem; }
   .sales-special-report .text-6xl { font-size:2.4rem; }
 }
+
+
+/* Ajuste cromático y alineación de iconos del reporte especial. */
+.sales-special-report .sales-report-primary-value {
+  color: #f5d65b !important;
+  text-shadow: 0 1px 14px rgba(245,214,91,.08);
+}
+.sales-special-report .sales-report-metric-value {
+  color: #f0f1f3 !important;
+}
+.sales-special-report .sales-report-section-title {
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  min-height:28px;
+  line-height:1.25 !important;
+}
+.sales-special-report .sales-report-section-title .sales-report-icon {
+  display:block !important;
+  width:21px !important;
+  height:21px !important;
+  flex:0 0 21px !important;
+  margin:0 !important;
+  vertical-align:middle;
+}
+body.theme-light[data-page="ventas"] .sales-special-report .sales-report-primary-value {
+  color:#8b7100 !important;
+  text-shadow:none;
+}
+body.theme-light[data-page="ventas"] .sales-special-report .sales-report-metric-value {
+  color:#25272a !important;
+}
