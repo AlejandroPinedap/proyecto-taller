@@ -2494,3 +2494,24 @@ body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) #t
   body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) #tech-report-generar,
   body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) #tech-report-cancel { width: 100%; }
 }
+
+
+/* Reportes: eliminar la tarjeta interior y conservar un único contenedor. */
+body[data-page="ventas"] #modalBody:has(#report-fecha-desde) > div > div:first-child,
+body[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) > div > div:first-child {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.historial-technician-edit-icon {
+  display: block;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
