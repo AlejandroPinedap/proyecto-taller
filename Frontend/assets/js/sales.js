@@ -8293,88 +8293,108 @@ async function openPickerPrices(){
 // ---------- cotización → venta (mini) ----------
 async function loadQuote(){
   const node=document.createElement('div');
-  node.className='bg-slate-800/50 dark:bg-slate-800/50 theme-light:bg-sky-50/90 rounded-xl shadow-xl border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/50 p-6';
-  node.innerHTML=`<h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-6 text-center">Selecciona una cotización</h3>
-    <div class="flex flex-col sm:flex-row gap-3 mb-4">
-      <input id="qh-text" placeholder="Buscar por cliente/placa..." class="flex-1 px-4 py-2.5 bg-slate-900/50 dark:bg-slate-900/50 theme-light:bg-sky-50 border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300 rounded-lg text-white dark:text-white theme-light:text-slate-900 placeholder-slate-500 dark:placeholder-slate-500 theme-light:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" />
-      <button id="qh-apply" class="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-600 dark:to-blue-700 theme-light:from-blue-500 theme-light:to-blue-600 hover:from-blue-700 hover:to-blue-800 dark:hover:from-blue-700 dark:hover:to-blue-800 theme-light:hover:from-blue-600 theme-light:hover:to-blue-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200 whitespace-nowrap">Buscar</button>
+  node.className='quote-picker-modal';
+  node.innerHTML=`
+    <div class="quote-picker-heading">
+      <div class="quote-picker-heading-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg>
+      </div>
+      <div>
+        <h3>Usar cotización</h3>
+        <p>Busca y selecciona la cotización que deseas cargar en esta venta.</p>
+      </div>
     </div>
-    <div id="qh-list" class="custom-scrollbar space-y-2" style="max-height:400px; overflow-y:auto; margin-top:8px; padding-right:4px;"></div>
-    <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/50">
-      <div id="qh-meta" class="text-sm text-slate-400 dark:text-slate-400 theme-light:text-slate-600"></div>
-      <div class="flex gap-2">
-        <button id="qh-prev" class="px-4 py-2 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-700 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed text-white dark:text-white theme-light:text-slate-900 font-medium rounded-lg transition-all duration-200 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 theme-light:bg-sky-200 theme-light:hover:bg-slate-300" disabled>◀</button>
-        <button id="qh-next" class="px-4 py-2 bg-slate-700/50 dark:bg-slate-700/50 hover:bg-slate-700 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed text-white dark:text-white theme-light:text-slate-900 font-medium rounded-lg transition-all duration-200 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300 theme-light:bg-sky-200 theme-light:hover:bg-slate-300" disabled>▶</button>
+    <div class="quote-picker-search">
+      <div class="quote-picker-input-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+        <input id="qh-text" type="search" placeholder="Buscar por cliente o placa..." autocomplete="off" />
+      </div>
+      <button id="qh-apply" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+        Buscar
+      </button>
+    </div>
+    <div class="quote-picker-list-wrap">
+      <div class="quote-picker-list-label">Cotizaciones disponibles</div>
+      <div id="qh-list" class="quote-picker-list custom-scrollbar">
+        <div class="quote-picker-loading">Cargando cotizaciones...</div>
+      </div>
+    </div>
+    <div class="quote-picker-footer">
+      <div id="qh-meta" class="quote-picker-meta"></div>
+      <div class="quote-picker-pagination">
+        <button id="qh-prev" type="button" aria-label="Página anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button id="qh-next" type="button" aria-label="Página siguiente" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
     </div>`;
   openModal(node);
   const list=node.querySelector('#qh-list'); const q=node.querySelector('#qh-text');
-  const metaEl = node.querySelector('#qh-meta');
-  const btnPrev = node.querySelector('#qh-prev');
-  const btnNext = node.querySelector('#qh-next');
+  const metaEl=node.querySelector('#qh-meta');
+  const btnPrev=node.querySelector('#qh-prev');
+  const btnNext=node.querySelector('#qh-next');
   let page=1; const pageSize=25;
 
   async function fetchList(reset=false){
     if(reset) page=1;
-    const params = new URLSearchParams();
-    params.set('page', String(page));
-    params.set('pageSize', String(pageSize));
-    if(q.value) params.set('q', q.value);
+    const params=new URLSearchParams();
+    params.set('page',String(page));
+    params.set('pageSize',String(pageSize));
+    if(q.value.trim()) params.set('q',q.value.trim());
+    list.innerHTML='<div class="quote-picker-loading">Buscando cotizaciones...</div>';
     const url='?'+params.toString();
     let raw=null; let items=[]; let metadata=null;
     try{
-      raw = await API.quotesListRaw(url);
-      if (Array.isArray(raw)) { items = raw; metadata = null; }
-      else { items = raw.items||[]; metadata = raw.metadata||null; }
+      raw=await API.quotesListRaw(url);
+      if(Array.isArray(raw)){items=raw;metadata=null;}
+      else{items=raw.items||[];metadata=raw.metadata||null;}
     }catch(e){
-      list.innerHTML = `<div class="p-4 text-red-400 bg-red-900/20 rounded-lg border border-red-800/50">Error: ${e?.message||'No se pudo cargar'}</div>`; return;
+      list.innerHTML=`<div class="quote-picker-empty quote-picker-error">${htmlEscape(e?.message||'No se pudieron cargar las cotizaciones')}</div>`;
+      metaEl.textContent='';
+      btnPrev.disabled=true; btnNext.disabled=true;
+      return;
     }
     list.innerHTML='';
     items.forEach(qq=>{
       const card=document.createElement('button');
-      card.className='w-full text-left p-4 bg-slate-700/30 dark:bg-slate-700/30 theme-light:bg-sky-100 hover:bg-slate-700/50 dark:hover:bg-slate-700/50 theme-light:hover:bg-slate-200 border border-slate-600/30 dark:border-slate-600/30 theme-light:border-slate-300 rounded-lg transition-all duration-200 group';
+      card.type='button';
+      card.className='quote-picker-card';
+      const number=htmlEscape((qq.number||'').toString().padStart(5,'0'));
+      const client=htmlEscape(qq?.client?.name||qq?.customer?.name||'Sin nombre');
+      const plate=htmlEscape(qq?.vehicle?.plate||'Sin placa');
+      const itemCount=Array.isArray(qq?.items)?qq.items.length:0;
+      const total=Number(qq?.total||0);
       card.innerHTML=`
-        <div class="flex items-center justify-between">
-          <div class="flex-1">
-            <div class="text-sm font-semibold text-white dark:text-white theme-light:text-slate-900 group-hover:text-blue-400 dark:group-hover:text-blue-400 theme-light:group-hover:text-blue-600 transition-colors">
-              ${(qq.number||'').toString().padStart(5,'0')} - ${qq?.client?.name||qq?.customer?.name||'Sin nombre'}
-            </div>
-            <div class="text-xs text-slate-400 dark:text-slate-400 theme-light:text-slate-600 mt-1">
-              ${qq?.vehicle?.plate||'Sin placa'}
-            </div>
-          </div>
-          <div class="ml-4 text-slate-500 dark:text-slate-500 theme-light:text-slate-400 group-hover:text-blue-400 dark:group-hover:text-blue-400 theme-light:group-hover:text-blue-600 transition-colors">
-            →
-          </div>
-        </div>
-      `;
-      card.onclick = ()=>{ closeModal(); renderQuoteMini(qq); };
+        <span class="quote-picker-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+        <span class="quote-picker-card-main">
+          <span class="quote-picker-card-title">Cotización #${number}</span>
+          <span class="quote-picker-card-client">${client}</span>
+          <span class="quote-picker-card-meta"><span>Placa: ${plate}</span><span>${itemCount} ${itemCount===1?'artículo':'artículos'}</span></span>
+        </span>
+        <span class="quote-picker-card-total">${money(total)}</span>
+        <span class="quote-picker-card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>`;
+      card.onclick=()=>{closeModal();renderQuoteMini(qq);};
       list.appendChild(card);
     });
     if(items.length===0){
       const empty=document.createElement('div');
-      empty.className='p-6 text-center text-slate-400 dark:text-slate-400 theme-light:text-slate-600 bg-slate-800/30 dark:bg-slate-800/30 theme-light:bg-slate-50 rounded-lg border border-slate-700/30 dark:border-slate-700/30 theme-light:border-slate-300';
-      empty.textContent = 'No hay cotizaciones en esta página';
+      empty.className='quote-picker-empty';
+      empty.textContent='No se encontraron cotizaciones. Prueba con otro cliente o placa.';
       list.appendChild(empty);
     }
     if(metadata){
-      metaEl.textContent = `Página ${metadata.page} de ${metadata.pages} (Total ${metadata.total})`;
-      btnPrev.disabled = !metadata.hasPrev;
-      btnNext.disabled = !metadata.hasNext;
-    } else {
-      metaEl.textContent = `Página ${page}`;
-      btnPrev.disabled = page<=1;
-      btnNext.disabled = items.length < pageSize;
+      metaEl.textContent=`Página ${metadata.page} de ${metadata.pages} · ${metadata.total} cotizaciones`;
+      btnPrev.disabled=!metadata.hasPrev;
+      btnNext.disabled=!metadata.hasNext;
+    }else{
+      metaEl.textContent=`Página ${page}`;
+      btnPrev.disabled=page<=1;
+      btnNext.disabled=items.length<pageSize;
     }
   }
-  node.querySelector('#qh-apply').onclick = ()=> fetchList(true);
-  q.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      fetchList(true);
-    }
-  });
-  btnPrev.onclick = ()=>{ if(page>1){ page--; fetchList(); } };
-  btnNext.onclick = ()=>{ page++; fetchList(); };
+  node.querySelector('#qh-apply').onclick=()=>fetchList(true);
+  q.addEventListener('keydown',e=>{if(e.key==='Enter')fetchList(true);});
+  btnPrev.onclick=()=>{if(page>1){page--;fetchList();}};
+  btnNext.onclick=()=>{page++;fetchList();};
   fetchList();
 }
 function renderQuoteMini(q){
