@@ -1,0 +1,417 @@
+/* Ventas · rediseño visual por capas. No modifica lógica ni identificadores. */
+body[data-page="ventas"] {
+  --sales-accent: #eab308;
+  --sales-accent-hover: #ca8a04;
+  --sales-danger: #dc2626;
+  --sales-surface: #17191d;
+  --sales-surface-raised: #1f2228;
+  --sales-border: #343840;
+  --sales-muted: #a1a1aa;
+}
+body.theme-light[data-page="ventas"] {
+  --sales-surface: #ffffff;
+  --sales-surface-raised: #f7f7f8;
+  --sales-border: #e3e5e8;
+  --sales-muted: #71717a;
+}
+body[data-page="ventas"] #tab-ventas {
+  color: var(--text);
+}
+body[data-page="ventas"] #tab-ventas > div {
+  max-width: 1600px !important;
+  padding: 18px 22px 30px !important;
+}
+body[data-page="ventas"] #sales-nav-ventas,
+body[data-page="ventas"] #sales-nav-historial {
+  min-height: 38px;
+  padding: 8px 18px !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--muted) !important;
+}
+body[data-page="ventas"] #sales-nav-ventas.active,
+body[data-page="ventas"] #sales-nav-historial.active {
+  background: var(--sales-accent) !important;
+  border-color: var(--sales-accent) !important;
+  color: #18181b !important;
+  font-weight: 700 !important;
+}
+body[data-page="ventas"] #sales-nav-ventas:not(.active):hover,
+body[data-page="ventas"] #sales-nav-historial:not(.active):hover {
+  background: rgba(148,163,184,.12) !important;
+  color: var(--text) !important;
+}
+body[data-page="ventas"] #tab-ventas .bg-slate-800\/50,
+body.theme-light[data-page="ventas"] #tab-ventas .theme-light\:bg-sky-50\/90 {
+  background: var(--sales-surface) !important;
+  border-color: var(--sales-border) !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08) !important;
+}
+body.theme-light[data-page="ventas"] #tab-ventas .theme-light\:bg-sky-50\/90 {
+  background: var(--sales-surface) !important;
+}
+body[data-page="ventas"] #sales-capsules-bar {
+  padding: 12px 14px !important;
+  margin-bottom: 12px !important;
+}
+body[data-page="ventas"] #sales-capsules-bar > div {
+  gap: 12px !important;
+}
+body[data-page="ventas"] #sales-capsules {
+  min-width: 0;
+  gap: 8px !important;
+}
+body[data-page="ventas"] .sale-capsule {
+  min-width: 150px !important;
+  max-width: 210px !important;
+  padding: 9px 11px !important;
+  border-radius: 10px !important;
+  border-color: var(--sales-border) !important;
+  background: var(--sales-surface-raised) !important;
+}
+body[data-page="ventas"] .sale-capsule.active {
+  border-color: var(--sales-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--sales-accent) !important;
+}
+body[data-page="ventas"] .sale-capsule .sc-plate {
+  background: #34363b !important;
+  color: #fff !important;
+  border-radius: 5px !important;
+}
+body[data-page="ventas"] #sales-start,
+body[data-page="ventas"] #sales-start-qr,
+body[data-page="ventas"] #sales-add-unified,
+body[data-page="ventas"] #sales-print,
+body[data-page="ventas"] #sales-iva-toggle,
+body[data-page="ventas"] #sales-maintenance-services,
+body[data-page="ventas"] #sales-special-notes,
+body[data-page="ventas"] #sales-card-toggle,
+body[data-page="ventas"] #sales-configure-post-service,
+body[data-page="ventas"] #sv-print-wo,
+body[data-page="ventas"] #sv-edit-cv,
+body[data-page="ventas"] #sales-btn-add-advance,
+body[data-page="ventas"] #sales-btn-set-discount,
+body[data-page="ventas"] #sv-loadQuote,
+body[data-page="ventas"] #sv-applyQuoteCV,
+body[data-page="ventas"] #sv-q-to-sale {
+  background: var(--sales-surface-raised) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--sales-border) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 600 !important;
+}
+body[data-page="ventas"] #sales-start,
+body[data-page="ventas"] #sales-add-unified,
+body[data-page="ventas"] #sales-btn-add-advance,
+body[data-page="ventas"] #sv-q-to-sale {
+  background: var(--sales-accent) !important;
+  border-color: var(--sales-accent) !important;
+  color: #18181b !important;
+}
+body[data-page="ventas"] #sales-start:hover,
+body[data-page="ventas"] #sales-add-unified:hover,
+body[data-page="ventas"] #sales-btn-add-advance:hover,
+body[data-page="ventas"] #sv-q-to-sale:hover {
+  background: var(--sales-accent-hover) !important;
+}
+body[data-page="ventas"] #sales-close {
+  background: rgba(220,38,38,.12) !important;
+  color: #ef4444 !important;
+  border: 1px solid rgba(220,38,38,.35) !important;
+  box-shadow: none !important;
+}
+body[data-page="ventas"] #sales-actions-bar {
+  padding: 10px 12px !important;
+  margin-bottom: 14px !important;
+}
+body[data-page="ventas"] #sales-actions-bar > div {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+}
+body[data-page="ventas"] #sales-actions-bar button {
+  width: auto !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 8px 11px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+}
+body[data-page="ventas"] .sales-main-btn::before {
+  display: none !important;
+}
+body[data-page="ventas"] #sales-view-ventas > .grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr) !important;
+  gap: 12px !important;
+  align-items: start;
+}
+body[data-page="ventas"] #sales-view-ventas > .grid > div {
+  display: contents !important;
+}
+body[data-page="ventas"] #sv-customer-mini {
+  grid-column: 1 / -1;
+  order: 1;
+  padding: 12px 15px !important;
+  margin: 0 !important;
+}
+body[data-page="ventas"] #sv-quote-mini {
+  grid-column: 1;
+  order: 2;
+  padding: 12px !important;
+  margin: 0 !important;
+}
+body[data-page="ventas"] #sv-wo-card {
+  grid-column: 2;
+  order: 3;
+  padding: 12px !important;
+  margin: 0 !important;
+}
+body[data-page="ventas"] #sv-customer-mini + div {
+  grid-column: 1 / -1;
+  order: 4;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  min-width: 0;
+  padding: 14px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  background: var(--sales-surface) !important;
+  border: 1px solid var(--sales-border) !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08) !important;
+}
+body[data-page="ventas"] #sv-customer-mini + div > div:first-child {
+  order: 2;
+  padding: 12px 0 0 !important;
+  margin: 0 !important;
+  border-top: 1px solid var(--sales-border) !important;
+  border-bottom: 0 !important;
+}
+body[data-page="ventas"] #sv-customer-mini + div > .overflow-x-auto {
+  order: 1;
+  width: 100%;
+  min-width: 0;
+}
+body[data-page="ventas"] #sv-customer-mini > div {
+  gap: 12px !important;
+}
+body[data-page="ventas"] #sv-mini-plate {
+  background: rgba(234,179,8,.14) !important;
+  color: var(--sales-accent) !important;
+  border: 1px solid rgba(234,179,8,.32);
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em;
+}
+body[data-page="ventas"] #sv-quote-mini h3,
+body[data-page="ventas"] #sv-wo-card h3 {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+body[data-page="ventas"] #sv-q-header {
+  font-size: 12px !important;
+}
+body[data-page="ventas"] #sv-quote-mini .overflow-y-auto {
+  max-height: 300px !important;
+}
+body[data-page="ventas"] #sv-quote-mini table,
+body[data-page="ventas"] #sv-wo-card table,
+body[data-page="ventas"] #sales-view-ventas table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+body[data-page="ventas"] #sv-quote-mini th,
+body[data-page="ventas"] #sv-wo-card th,
+body[data-page="ventas"] #sales-view-ventas table thead th {
+  color: var(--sales-muted) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--sales-border) !important;
+}
+body[data-page="ventas"] #sales-view-ventas table td {
+  border-bottom: 1px solid rgba(148,163,184,.12);
+}
+body[data-page="ventas"] #sales-finance-summary {
+  background: var(--sales-surface-raised) !important;
+  border-color: var(--sales-border) !important;
+  border-radius: 9px !important;
+  padding: 12px !important;
+}
+body[data-page="ventas"] #sales-body input {
+  min-height: 34px;
+  border-radius: 7px !important;
+}
+body[data-page="ventas"] #sales-iva-row,
+body[data-page="ventas"] #sales-card-fee-row {
+  color: var(--muted);
+}
+body[data-page="ventas"] #sales-total {
+  color: var(--sales-accent) !important;
+  font-size: 20px !important;
+}
+body[data-page="ventas"] #sales-view-historial > div:first-child {
+  padding: 14px !important;
+  border-radius: 12px !important;
+  background: var(--sales-surface) !important;
+  border-color: var(--sales-border) !important;
+  box-shadow: none !important;
+}
+body[data-page="ventas"] #sales-view-historial label {
+  margin: 0 0 5px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--sales-muted) !important;
+}
+body[data-page="ventas"] #sales-view-historial input,
+body[data-page="ventas"] #sales-view-historial select {
+  min-height: 38px;
+  background: var(--sales-surface-raised) !important;
+  border: 1px solid var(--sales-border) !important;
+  border-radius: 8px !important;
+  color: var(--text) !important;
+}
+body[data-page="ventas"] #sales-view-historial button {
+  min-height: 36px;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+}
+body[data-page="ventas"] .historial-sale-card {
+  background: var(--sales-surface) !important;
+  border: 1px solid var(--sales-border) !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+}
+body[data-page="ventas"] #historial-pagination-controls button {
+  background: var(--sales-surface-raised) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--sales-border) !important;
+}
+body.theme-light[data-page="ventas"] #sales-view-ventas .text-white,
+body.theme-light[data-page="ventas"] #sales-view-historial .text-white {
+  color: #27272a !important;
+}
+body.theme-light[data-page="ventas"] #sales-view-ventas .text-slate-400,
+body.theme-light[data-page="ventas"] #sales-view-historial .text-slate-400 {
+  color: #71717a !important;
+}
+body.theme-light[data-page="ventas"] #sales-view-ventas .bg-slate-900\/35,
+body.theme-light[data-page="ventas"] #sales-view-ventas .bg-slate-900\/30 {
+  background: #f7f7f8 !important;
+}
+@media (max-width: 900px) {
+  body[data-page="ventas"] #tab-ventas > div {
+    padding: 12px 10px 22px !important;
+  }
+  body[data-page="ventas"] #sales-view-ventas > .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body[data-page="ventas"] #sv-customer-mini,
+  body[data-page="ventas"] #sv-quote-mini,
+  body[data-page="ventas"] #sv-wo-card,
+  body[data-page="ventas"] #sv-customer-mini + div {
+    grid-column: 1 !important;
+  }
+  body[data-page="ventas"] #sv-quote-mini { order: 2; }
+  body[data-page="ventas"] #sv-wo-card { order: 3; }
+  body[data-page="ventas"] #sv-customer-mini + div { order: 4; }
+}
+@media (max-width: 640px) {
+  body[data-page="ventas"] #sales-capsules-bar > div {
+    align-items: stretch !important;
+  }
+  body[data-page="ventas"] #sales-capsules {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  body[data-page="ventas"] #sales-capsules-bar > div > div:last-child {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  body[data-page="ventas"] #sales-capsules-bar > div > div:last-child button {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    min-height: 40px !important;
+  }
+  body[data-page="ventas"] #sales-actions-bar > div {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body[data-page="ventas"] #sales-actions-bar button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    padding: 7px 8px !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+  }
+  body[data-page="ventas"] #sv-customer-mini > div {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  body[data-page="ventas"] #sv-customer-mini > div > div:first-child {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 12px !important;
+  }
+  body[data-page="ventas"] #sv-customer-mini > div > div:first-child > div:first-child {
+    grid-column: 1 / -1;
+  }
+  body[data-page="ventas"] #sv-customer-mini > div > div:first-child > div:last-child {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+  }
+  body[data-page="ventas"] #sv-edit-cv {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  body[data-page="ventas"] #sv-quote-mini > div:first-child {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  body[data-page="ventas"] #sv-quote-mini > div:first-child > div {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+  body[data-page="ventas"] #sv-quote-mini > div:first-child > div button:last-child {
+    grid-column: 1 / -1;
+  }
+  body[data-page="ventas"] #sv-quote-mini .overflow-y-auto {
+    max-height: 260px !important;
+  }
+  body[data-page="ventas"] #sv-customer-mini + div {
+    padding: 10px !important;
+  }
+  body[data-page="ventas"] #sv-customer-mini + div > div:first-child {
+    padding-top: 10px !important;
+  }
+  body[data-page="ventas"] #sales-view-ventas .mobile-as-cards tr {
+    background: var(--sales-surface-raised) !important;
+    border-color: var(--sales-border) !important;
+    border-radius: 9px !important;
+    padding: 9px 11px !important;
+    margin-bottom: 8px !important;
+  }
+  body[data-page="ventas"] #sales-view-ventas .mobile-as-cards td {
+    padding: 5px 0 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="ventas"] #tab-ventas * {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
