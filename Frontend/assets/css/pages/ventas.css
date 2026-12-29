@@ -3614,3 +3614,15 @@ body.theme-light[data-page="ventas"] #sales-btn-set-discount .sales-inline-icon 
   color: #292b30 !important;
   stroke: #292b30 !important;
 }
+
+
+/* Contraste general de iconos SVG en controles claros de Ventas. */
+body.theme-light[data-page="ventas"] .sales-inline-icon {
+  color: #292b30 !important;
+  stroke: #292b30 !important;
+}
+/* Los botones principales mantienen iconos blancos porque usan fondos saturados. */
+body.theme-light[data-page="ventas"] .sales-main-btn .sales-inline-icon {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
