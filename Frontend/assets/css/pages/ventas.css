@@ -994,3 +994,39 @@ body[data-page="ventas"] #modalBody:has(#qr-video) .flex.justify-between.items-c
 body[data-page="ventas"] #modalBody:has(#qr-video) .flex.justify-between.items-center.mb-4 {
   justify-content: flex-start !important;
 }
+
+
+/* Selector correcto: #modalClose está dentro del panel, no directamente dentro de #modal. */
+body[data-page="ventas"] #modal:has(#qr-video) > div > #modalClose {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  inset: 16px 16px auto auto !important;
+  z-index: 10060 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: #c4c7ce !important;
+  box-shadow: none !important;
+  font-size: 25px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: background-color .18s ease, color .18s ease !important;
+}
+body[data-page="ventas"] #modal:has(#qr-video) > div > #modalClose:hover {
+  background: rgba(255,255,255,.09) !important;
+  color: #ffd60a !important;
+  transform: none !important;
+}
+body[data-page="ventas"] #modal:has(#qr-video) > div > #modalClose:focus-visible {
+  outline: 2px solid #ffd60a !important;
+  outline-offset: 2px !important;
+}
