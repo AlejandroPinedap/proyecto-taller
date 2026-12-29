@@ -1438,3 +1438,71 @@ body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-back-btn:foc
   body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #inventory-filter-sku,
   body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #inventory-filter-name { min-width: 0 !important; }
 }
+
+
+/* Agregar manual: ventana amplia y un único desplazamiento en el cuerpo del modal. */
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div {
+  width: min(1040px, calc(100vw - 48px)) !important;
+  max-width: 1040px !important;
+  max-height: calc(100dvh - 40px) !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalBody {
+  max-height: calc(100dvh - 40px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) .sales-add-items-modal:has(#manual-content) {
+  width: 100% !important;
+  max-width: 1040px !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) .sales-manual-view {
+  padding: 20px 28px 14px !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content {
+  max-height: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  padding-bottom: 4px !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #inventory-list,
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #prices-list {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #inventory-list,
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #prices-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #inventory-list > *,
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #prices-list > * {
+  min-width: 0 !important;
+  margin-bottom: 0 !important;
+}
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #inventory-list > div,
+body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #prices-list > div {
+  min-height: 76px;
+}
+@media (max-width: 760px) {
+  body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div {
+    width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 20px) !important;
+  }
+  body[data-page="ventas"] #modal:has(.sales-add-items-modal) > div > #modalBody {
+    max-height: calc(100dvh - 20px) !important;
+  }
+  body[data-page="ventas"] #modal:has(.sales-add-items-modal) .sales-manual-view {
+    padding: 16px 16px 12px !important;
+  }
+  body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #inventory-list,
+  body[data-page="ventas"] #modal:has(.sales-add-items-modal) #manual-content #prices-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
