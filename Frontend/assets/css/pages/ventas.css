@@ -3604,3 +3604,13 @@ body.theme-light[data-page="ventas"] #sales-oil-reminder .sales-inline-icon {
   color: #242424 !important;
   stroke: #242424 !important;
 }
+
+
+/* En modo claro, los iconos de las acciones financieras deben usar tinta oscura.
+   En modo oscuro conservan el color heredado del botón. */
+body.theme-light[data-page="ventas"] #sales-finance-summary .sales-inline-icon,
+body.theme-light[data-page="ventas"] #sales-btn-add-advance .sales-inline-icon,
+body.theme-light[data-page="ventas"] #sales-btn-set-discount .sales-inline-icon {
+  color: #292b30 !important;
+  stroke: #292b30 !important;
+}
