@@ -2523,6 +2523,184 @@ async function openMaintenanceServicesModal() {
   });
 }
 
+// ========================
+// RECORDATORIO DE CAMBIO DE ACEITE (botón independiente)
+// Se conserva separado del modal de Servicios de mantenimiento.
+// ========================
+const OIL_VISCOSITY_RE = /\b(\d{1,2})\s*[wW]\s*-?\s*(\d{2})\b/g;
+const OIL_BRANDS = [
+  'LIQUI MOLY', 'PETROBRAS', 'VALVOLINE', 'PENNZOIL', 'CASTROL',
+  'TERPEL', 'REPSOL', 'MOBIL', 'MOTUL', 'SHELL', 'TOTAL', 'ELF', 'GULF', 'YPF'
+];
+
+function showOilReminderNotice(title, message) {
+  return new Promise((resolve) => {
+    const overlay = document.createElement('div');
+    overlay.className = 'fixed inset-0 bg-black/70 dark:bg-black/70 theme-light:bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4';
+    overlay.style.zIndex = '10000';
+    overlay.innerHTML = `
+      <div class="bg-slate-800/95 dark:bg-slate-800/95 theme-light:bg-white rounded-2xl shadow-2xl border border-slate-700/50 theme-light:border-slate-300 w-full max-w-md p-6">
+        <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0">${title}</h3>
+        <p class="text-sm text-slate-300 dark:text-slate-300 theme-light:text-slate-700 mt-3 mb-6">${message}</p>
+        <button type="button" id="oil-reminder-notice-ok" class="w-full px-4 py-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 font-semibold rounded-lg">Entendido</button>
+      </div>`;
+    document.body.appendChild(overlay);
+    const close = () => { overlay.remove(); resolve(); };
+    overlay.querySelector('#oil-reminder-notice-ok').addEventListener('click', close);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  });
+}
+
+function showOilIntervalModal() {
+  return new Promise((resolve) => {
+    const overlay = document.createElement('div');
+    overlay.className = 'fixed inset-0 bg-black/70 dark:bg-black/70 theme-light:bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4';
+    overlay.style.zIndex = '10000';
+    overlay.innerHTML = `
+      <div class="bg-slate-800/95 dark:bg-slate-800/95 theme-light:bg-white rounded-2xl shadow-2xl border border-slate-700/50 theme-light:border-slate-300 w-full max-w-md p-6">
+        <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0">Próximo cambio</h3>
+        <p class="text-sm text-slate-300 dark:text-slate-300 theme-light:text-slate-700 mt-3 mb-5">Elige el intervalo para el sticker.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" data-interval="5000" class="px-4 py-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 font-semibold rounded-lg">5.000 km</button>
+          <button type="button" data-interval="10000" class="px-4 py-3 bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 font-semibold rounded-lg">10.000 km</button>
+        </div>
+        <button type="button" id="oil-interval-cancel" class="w-full mt-3 px-4 py-3 bg-slate-700/60 theme-light:bg-slate-200 text-white theme-light:text-slate-900 font-semibold rounded-lg">Cancelar</button>
+      </div>`;
+    document.body.appendChild(overlay);
+    const close = (value) => { overlay.remove(); resolve(value); };
+    overlay.querySelectorAll('[data-interval]').forEach((btn) => {
+      btn.addEventListener('click', () => close(Number(btn.dataset.interval)));
+    });
+    overlay.querySelector('#oil-interval-cancel').addEventListener('click', () => close(null));
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(null); });
+  });
+}
+
+function collectOilViscosities(texts) {
+  const found = new Set();
+  for (const text of texts) {
+    const raw = String(text || '');
+    OIL_VISCOSITY_RE.lastIndex = 0;
+    let match;
+    while ((match = OIL_VISCOSITY_RE.exec(raw))) found.add(`${match[1]}W${match[2]}`);
+  }
+  return [...found];
+}
+
+function collectOilBrands(texts) {
+  const found = new Set();
+  for (const text of texts) {
+    const raw = String(text || '').toUpperCase();
+    for (const brand of OIL_BRANDS) {
+      const pattern = new RegExp(`\\b${brand.replace(/\\s+/g, '\\\\s+')}\\b`);
+      if (pattern.test(raw)) found.add(brand);
+    }
+  }
+  return [...found];
+}
+
+async function detectSaleOilType(sale) {
+  const texts = [];
+  for (const item of sale?.items || []) {
+    texts.push(item?.name, item?.sku);
+    if (item?.source === 'price' && item?.refId) {
+      const price = await getPriceEntryCached(item.refId);
+      if (price?.type === 'combo' && Array.isArray(price.comboProducts)) {
+        for (const product of price.comboProducts) {
+          texts.push(product?.name, product?.itemId?.name, product?.itemId?.sku);
+        }
+      }
+    }
+  }
+  for (const slot of sale?.openSlots || []) {
+    texts.push(slot?.slotName, slot?.completedMeta?.name, slot?.completedMeta?.itemName);
+  }
+  const viscosities = collectOilViscosities(texts);
+  const brands = collectOilBrands(texts);
+  if (brands.length > 1 || viscosities.length > 1) return '';
+  return [
+    brands.length === 1 ? brands[0] : '',
+    viscosities.length === 1 ? viscosities[0] : ''
+  ].filter(Boolean).join(' ');
+}
+
+async function downloadOilChangeSticker(sale, oilType, intervalKm) {
+  const plate = String(sale?.vehicle?.plate || '').trim().toUpperCase();
+  const mileage = Number(sale?.vehicle?.mileage);
+  if (!plate) {
+    alert('No se pudo obtener la placa del vehículo. Por favor, verifica que la venta tenga un vehículo asociado.');
+    return;
+  }
+  const stickerData = {
+    saleId: sale._id,
+    vehicleId: sale.vehicle?.vehicleId || null,
+    plate,
+    mileage,
+    nextServiceMileage: mileage + intervalKm,
+    oilType: String(oilType || '').trim()
+  };
+  const apiBase = API.base || '';
+  const token = API.token.get();
+  const response = await fetch(`${apiBase}/api/v1/maintenance/generate-oil-change-sticker`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': token ? `Bearer ${token}` : '',
+      'Accept': 'application/pdf'
+    },
+    body: JSON.stringify(stickerData)
+  });
+  if (!response.ok) {
+    const errorText = await response.text();
+    alert(`Error al generar el sticker (${response.status}): ${errorText}`);
+    return;
+  }
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/pdf')) {
+    alert('Error: El servidor no devolvió un PDF válido. Por favor, intenta nuevamente.');
+    return;
+  }
+  const blob = await response.blob();
+  if (!blob.size) {
+    alert('Error: El PDF generado está vacío. Por favor, intenta nuevamente.');
+    return;
+  }
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ACEITE - ${plate}.pdf`;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+  }, 100);
+}
+
+async function startOilChangeReminder() {
+  if (!current) return;
+  if (!current?.vehicle?.vehicleId && !current?.vehicle?.plate) {
+    alert('Esta venta no tiene un vehículo asociado. Agrega un vehículo primero.');
+    return;
+  }
+  const mileage = Number(current.vehicle?.mileage);
+  if (!Number.isFinite(mileage) || mileage <= 0) {
+    await showOilReminderNotice('No hay km', 'Esta venta no tiene kilometraje. Agrégalo en los datos del vehículo.');
+    return;
+  }
+  const suggestedOil = await detectSaleOilType(current);
+  const oilType = await showOilTypeModal(suggestedOil);
+  if (oilType === null) return;
+  const intervalKm = await showOilIntervalModal();
+  if (!intervalKm) return;
+  try {
+    await downloadOilChangeSticker(current, oilType, intervalKm);
+  } catch (err) {
+    alert(`Error al generar el sticker: ${err.message || 'Error desconocido'}. Por favor, intenta nuevamente.`);
+  }
+}
+
 function getLaborLineItemName(tr) {
   if (!tr) return '';
   const el = tr.querySelector('[data-role="item-name"], .ecv-comm-item-name');
@@ -4193,7 +4371,7 @@ function setupInvestmentSection() {
 
 // Función helper para escapar HTML
 // Función para mostrar modal de tipo de aceite
-function showOilTypeModal() {
+function showOilTypeModal(defaultValue = '') {
   return new Promise((resolve) => {
     const overlay = document.createElement('div');
     overlay.className = 'fixed inset-0 bg-black/70 dark:bg-black/70 theme-light:bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4';
@@ -4253,6 +4431,7 @@ function showOilTypeModal() {
     document.body.appendChild(overlay);
     
     const input = modal.querySelector('#oilTypeInput');
+    input.value = String(defaultValue || '');
     const confirmBtn = modal.querySelector('#confirmOilBtn');
     const cancelBtn = modal.querySelector('#cancelOilBtn');
     
@@ -12026,6 +12205,30 @@ export function initSales(){
     if (!current) return;
     openSpecialNotesModal();
   });
+
+    // Botón independiente para el recordatorio de cambio de aceite
+  const oilReminderBtn = document.getElementById('sales-oil-reminder');
+  if (oilReminderBtn) {
+    const handleOilReminder = async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      try {
+        await startOilChangeReminder();
+      } catch (err) {
+        console.error('Error generando recordatorio de cambio de aceite:', err);
+        alert('Error al generar el recordatorio: ' + (err.message || 'Error desconocido'));
+      }
+    };
+    oilReminderBtn.addEventListener('click', handleOilReminder);
+    oilReminderBtn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      handleOilReminder(e);
+    });
+    oilReminderBtn.style.touchAction = 'manipulation';
+    oilReminderBtn.style.userSelect = 'none';
+    oilReminderBtn.style.webkitUserSelect = 'none';
+    oilReminderBtn.style.webkitTapHighlightColor = 'transparent';
+  }
 
   // Botón para abrir modal de servicios de mantenimiento
   const maintenanceBtn = document.getElementById('sales-maintenance-services');
