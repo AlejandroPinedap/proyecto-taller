@@ -2692,3 +2692,56 @@ body.theme-light[data-page="ventas"] #modalBody:has(#tech-report-fecha-desde) #t
     padding: 60px 18px 20px !important;
   }
 }
+
+
+/* Reporte especial de ventas: presentación unificada e iconografía SVG. */
+.sales-special-report { color: #e7e8eb; }
+.sales-special-report .sales-report-header {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,214,10,.3);
+  border-top: 3px solid #ffd60a;
+  background: linear-gradient(135deg,#292a2e 0%,#202124 58%,#1b1c1f 100%);
+  box-shadow: 0 14px 34px rgba(0,0,0,.2);
+}
+.sales-special-report .sales-report-title {
+  display:flex; align-items:center; gap:11px; color:#f7f7f8;
+  letter-spacing:-.025em;
+}
+.sales-special-report .sales-report-icon {
+  display:inline-block; flex:0 0 23px; width:23px; height:23px;
+  fill:none; stroke:#ffd60a; stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.sales-special-report .sales-report-period { color:#e4d58a; font-weight:600; }
+.sales-special-report .sales-report-note { color:#c5c6cb; }
+.sales-special-report .sales-report-date { color:#a7a8af; }
+.sales-special-report .sales-report-section-title {
+  display:flex; align-items:center; gap:10px; color:#f2f2f3;
+}
+.sales-special-report > .grid > div,
+.sales-special-report > div:not(.grid) {
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.sales-special-report > .grid > div:hover,
+.sales-special-report > div:not(.grid):hover {
+  border-color:rgba(255,214,10,.28);
+}
+.sales-special-report .custom-scrollbar { scrollbar-width:thin; }
+body.theme-light[data-page="ventas"] .sales-special-report { color:#27292d; }
+body.theme-light[data-page="ventas"] .sales-special-report .sales-report-header {
+  border-color:#e8dfb5; border-top-color:#d6b600;
+  background:linear-gradient(135deg,#fffdf4 0%,#fff 58%,#f7f7f8 100%);
+  box-shadow:0 12px 30px rgba(15,23,42,.08);
+}
+body.theme-light[data-page="ventas"] .sales-special-report .sales-report-title { color:#24262a; }
+body.theme-light[data-page="ventas"] .sales-special-report .sales-report-icon { stroke:#b99800; }
+body.theme-light[data-page="ventas"] .sales-special-report .sales-report-period { color:#756000; }
+body.theme-light[data-page="ventas"] .sales-special-report .sales-report-note,
+body.theme-light[data-page="ventas"] .sales-special-report .sales-report-date { color:#68717c; }
+body.theme-light[data-page="ventas"] .sales-special-report .sales-report-section-title { color:#25272a; }
+@media(max-width:640px) {
+  .sales-special-report .sales-report-header { padding:20px !important; }
+  .sales-special-report .text-5xl { font-size:2.15rem; }
+  .sales-special-report .text-6xl { font-size:2.4rem; }
+}
