@@ -4847,7 +4847,7 @@ async function renderSale(){
     actions.style.alignItems = 'stretch';
     
     const btnEditName = document.createElement('button');
-    btnEditName.innerHTML = '✏️ Editar Nombre';
+    btnEditName.innerHTML = '<svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg> Editar Nombre';
     btnEditName.className = 'sale-item-btn-edit-name';
     btnEditName.onclick = async () => {
       await openEditNameModal(it, tr);
@@ -12897,7 +12897,7 @@ async function openEditNameModal(item, tr) {
       <div class="space-y-6">
         <div class="rounded-xl p-4 border border-emerald-600/30 dark:border-emerald-600/30 theme-light:border-emerald-200 bg-gradient-to-br from-emerald-950/40 via-slate-900/45 to-slate-900/25 theme-light:from-emerald-50 theme-light:via-white theme-light:to-sky-50">
           <h2 class="text-2xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-2">
-            ✏️ Editar descripción
+            <svg class="sales-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg> Editar descripción
           </h2>
           <p class="text-sm text-slate-400 dark:text-slate-400 theme-light:text-slate-600">
             SKU: ${htmlEscape(item.sku || '—')}
@@ -15435,17 +15435,17 @@ async function printTechnicianReport(sales, fechaDesde, fechaHasta, tecnico) {
   
   // Detectar tema actual
   const isLightTheme = document.body.classList.contains('theme-light');
-  const bgColor = isLightTheme ? '#e0f2fe' : '#1e293b';
+  const bgColor = isLightTheme ? '#f4f5f6' : '#202124';
   const textColor = isLightTheme ? '#000000' : '#ffffff';
-  const cardBg = isLightTheme ? '#ffffff' : '#334155';
-  const borderColor = isLightTheme ? '#cbd5e1' : '#475569';
-  const headerBg = isLightTheme ? '#a855f7' : '#7c3aed';
-  const headerText = '#ffffff';
-  const statBg = isLightTheme ? '#f1f5f9' : '#475569';
-  const statText = isLightTheme ? '#000000' : '#ffffff';
-  const tagBg = isLightTheme ? '#e0f2fe' : '#475569';
-  const tagBorder = isLightTheme ? '#bae6fd' : '#64748b';
-  const tagText = isLightTheme ? '#000000' : '#ffffff';
+  const cardBg = isLightTheme ? '#ffffff' : '#292a2e';
+  const borderColor = isLightTheme ? '#dedfe3' : '#3b3c41';
+  const headerBg = isLightTheme ? '#fffdf4' : '#292a2e';
+  const headerText = isLightTheme ? '#25272a' : '#f4f4f5';
+  const statBg = isLightTheme ? '#f7f7f8' : '#303136';
+  const statText = isLightTheme ? '#25272a' : '#f1f1f2';
+  const tagBg = isLightTheme ? '#fffdf4' : '#34353a';
+  const tagBorder = isLightTheme ? '#e8dfb5' : '#4a4b50';
+  const tagText = isLightTheme ? '#383a3f' : '#e7e8eb';
   
   // Crear ventana de impresión
   const printWindow = window.open('', '_blank');
@@ -15478,7 +15478,7 @@ async function printTechnicianReport(sales, fechaDesde, fechaHasta, tecnico) {
           color: ${headerText};
           padding: 20px;
           border-radius: 8px;
-          border-bottom: 3px solid ${isLightTheme ? '#9333ea' : '#6d28d9'};
+          border-bottom: 3px solid ${isLightTheme ? '#b99800' : '#ffd60a'};
         }
         .header h1 {
           margin: 0;
@@ -15544,7 +15544,7 @@ async function printTechnicianReport(sales, fechaDesde, fechaHasta, tecnico) {
         .sale-total {
           font-size: 14px;
           font-weight: bold;
-          color: ${isLightTheme ? '#2563eb' : '#60a5fa'};
+          color: ${isLightTheme ? '#8b7100' : '#f1d76a'};
         }
         .services-combos {
           margin: 10px 0;
