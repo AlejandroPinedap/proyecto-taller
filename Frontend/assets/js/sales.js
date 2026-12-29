@@ -5226,7 +5226,7 @@ async function openAdvancePaymentModal(){
     <div class="rounded-xl p-4 border border-emerald-700/30 dark:border-emerald-700/30 theme-light:border-emerald-200 bg-gradient-to-br from-emerald-950/40 via-slate-900/50 to-slate-900/30 theme-light:from-emerald-50 theme-light:via-white theme-light:to-sky-50">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0 flex items-center gap-2 flex-wrap"><span class="text-2xl shrink-0 leading-none" aria-hidden="true">💵</span> Agregar abono</h3>
+          <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 m-0 flex items-center gap-2 flex-wrap"><svg class="shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h2"/></svg> Agregar abono</h3>
           <p class="text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mt-1">Se registra en flujo de caja según la cuenta seleccionada.</p>
         </div>
         <button type="button" id="adv-close" class="shrink-0 px-3 py-2 rounded-lg bg-slate-700/50 dark:bg-slate-700/50 theme-light:bg-white hover:bg-slate-600 dark:hover:bg-slate-600 theme-light:hover:bg-slate-100 text-white dark:text-white theme-light:text-slate-700 border border-slate-600/50 dark:border-slate-600/50 theme-light:border-slate-300">✕</button>
