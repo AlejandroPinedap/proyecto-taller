@@ -3501,3 +3501,63 @@ body.theme-light[data-page="ventas"] .sales-edit-cancel{color:#414750;background
  body[data-page="ventas"] .sales-edit-title{font-size:19px}
  body[data-page="ventas"] .sales-edit-actions>*{flex:1}
 }
+
+
+/* Recordatorio de cambio de aceite — modales corporativos */
+.oil-reminder-overlay {
+  position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(0,0,0,.72); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+}
+.oil-reminder-dialog {
+  width: min(100%, 500px); padding: 26px; border-radius: 20px; color: #f4f4f5;
+  background: #252527; border: 1px solid #414145; border-top: 3px solid #facc15;
+  box-shadow: 0 24px 70px rgba(0,0,0,.42); animation: oilReminderIn .18s ease-out;
+}
+@keyframes oilReminderIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.oil-reminder-hero { display: flex; align-items: center; gap: 14px; padding-bottom: 19px; border-bottom: 1px solid rgba(250,204,21,.22); }
+.oil-reminder-hero-icon { width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center; border-radius: 13px; color: #facc15; background: rgba(250,204,21,.11); border: 1px solid rgba(250,204,21,.25); }
+.oil-reminder-hero-icon svg { width: 24px; height: 24px; }
+.oil-reminder-hero h3 { margin: 0; color: inherit; font-size: 19px; line-height: 1.25; font-weight: 750; }
+.oil-reminder-hero p { margin: 5px 0 0; color: #a1a1aa; font-size: 12px; }
+.oil-reminder-message { margin: 19px 0; color: #d4d4d8; font-size: 14px; line-height: 1.6; }
+.oil-reminder-field { display: grid; gap: 8px; margin: 20px 0 24px; }
+.oil-reminder-field label { color: #e4e4e7; font-size: 13px; font-weight: 650; }
+.oil-reminder-field input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border-radius: 10px; border: 1px solid #52525b; outline: none; background: #18181b; color: #fafafa; font: inherit; transition: border-color .16s, box-shadow .16s; }
+.oil-reminder-field input:focus { border-color: #facc15; box-shadow: 0 0 0 3px rgba(250,204,21,.14); }
+.oil-reminder-field input.is-invalid { border-color: #ef4444; }
+.oil-reminder-field small { color: #a1a1aa; font-size: 11px; }
+.oil-reminder-intervals { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 20px 0 22px; }
+.oil-reminder-intervals button { min-height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 13px; border: 1px solid #55555b; background: #303034; color: #f4f4f5; cursor: pointer; transition: .16s ease; }
+.oil-reminder-intervals button:hover, .oil-reminder-intervals button:focus-visible { outline: none; border-color: #facc15; background: rgba(250,204,21,.1); transform: translateY(-1px); }
+.oil-reminder-intervals strong { color: #facc15; font-size: 24px; line-height: 1.2; }
+.oil-reminder-intervals span { color: #a1a1aa; font-size: 12px; }
+.oil-reminder-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; }
+.oil-reminder-actions button { min-height: 44px; padding: 0 18px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: .16s ease; }
+.oil-reminder-actions svg { width: 17px; height: 17px; }
+.oil-reminder-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #18181b; background: #facc15; border: 1px solid #facc15; }
+.oil-reminder-primary:hover { background: #eab308; border-color: #eab308; }
+.oil-reminder-secondary { color: #e4e4e7; background: #38383d; border: 1px solid #52525b; }
+.oil-reminder-secondary:hover { background: #45454b; border-color: #71717a; }
+.theme-light .oil-reminder-dialog { color: #27272a; background: #fafafa; border-color: #dedee2; border-top-color: #eab308; box-shadow: 0 24px 60px rgba(24,24,27,.2); }
+.theme-light .oil-reminder-hero { border-bottom-color: #f3e5a4; }
+.theme-light .oil-reminder-hero-icon { color: #a16207; background: #fff8db; border-color: #f3df8a; }
+.theme-light .oil-reminder-hero p, .theme-light .oil-reminder-field small { color: #71717a; }
+.theme-light .oil-reminder-message { color: #52525b; }
+.theme-light .oil-reminder-field label { color: #3f3f46; }
+.theme-light .oil-reminder-field input { color: #27272a; background: #fff; border-color: #d4d4d8; }
+.theme-light .oil-reminder-intervals button { color: #27272a; background: #fff; border-color: #dedee2; }
+.theme-light .oil-reminder-intervals button:hover, .theme-light .oil-reminder-intervals button:focus-visible { background: #fff9e6; border-color: #eab308; }
+.theme-light .oil-reminder-intervals strong { color: #a16207; }
+.theme-light .oil-reminder-intervals span { color: #71717a; }
+.theme-light .oil-reminder-secondary { color: #3f3f46; background: #f4f4f5; border-color: #d4d4d8; }
+.theme-light .oil-reminder-secondary:hover { background: #e4e4e7; }
+@media (max-width: 520px) {
+  .oil-reminder-overlay { padding: 14px; }
+  .oil-reminder-dialog { padding: 21px 18px; border-radius: 17px; }
+  .oil-reminder-hero h3 { font-size: 17px; }
+  .oil-reminder-intervals { gap: 9px; }
+  .oil-reminder-intervals button { min-height: 84px; }
+  .oil-reminder-intervals strong { font-size: 21px; }
+  .oil-reminder-actions { flex-direction: column-reverse; }
+  .oil-reminder-actions button { width: 100%; }
+}
