@@ -1030,3 +1030,44 @@ body[data-page="ventas"] #modal:has(#qr-video) > div > #modalClose:focus-visible
   outline: 2px solid #ffd60a !important;
   outline-offset: 2px !important;
 }
+
+
+/* Botón Agregar: acción principal compacta y coherente con el diseño corporativo. */
+body[data-page="ventas"] #tab-ventas #vx-items-head #sales-add-unified {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 104px;
+  min-height: 38px !important;
+  padding: .5rem 1rem !important;
+  border: 1px solid #ffd60a !important;
+  border-radius: 10px !important;
+  background: #ffd60a !important;
+  color: #202124 !important;
+  font-size: .84rem !important;
+  font-weight: 750 !important;
+  line-height: 1.2 !important;
+  letter-spacing: .01em;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease !important;
+}
+body[data-page="ventas"] #tab-ventas #vx-items-head #sales-add-unified:hover {
+  background: #ffe45c !important;
+  border-color: #ffe45c !important;
+  color: #202124 !important;
+  box-shadow: 0 2px 8px rgba(255,214,10,.16) !important;
+  transform: none !important;
+}
+body[data-page="ventas"] #tab-ventas #vx-items-head #sales-add-unified:focus-visible {
+  outline: 2px solid #ffd60a !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 640px) {
+  body[data-page="ventas"] #tab-ventas #vx-items-head #sales-add-unified {
+    min-width: 92px;
+    min-height: 36px !important;
+    padding: .45rem .85rem !important;
+  }
+}
