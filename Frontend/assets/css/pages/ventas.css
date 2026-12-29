@@ -3353,3 +3353,95 @@ body[data-page="ventas"] #modalBody:has(.maintenance-modal-shell) .maintenance-m
   margin-top:68px !important;
   margin-bottom:8px !important;
 }
+
+/* Modales de Notas especiales y Mensaje post-servicio: acabado unificado. */
+body[data-page="ventas"] #modal:has(.sales-special-notes-modal) > div,
+body[data-page="ventas"] #modal:has(.sales-post-service-modal) > div {
+ display:flex!important;flex-direction:column!important;width:min(720px,calc(100vw - 36px))!important;max-width:720px!important;
+ height:auto!important;max-height:calc(100dvh - 32px)!important;min-height:0!important;overflow:hidden!important;
+ background:#252527!important;border:1px solid #414248!important;border-radius:18px!important;
+}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal),
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) {
+ flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;
+ overflow-x:hidden!important;overflow-y:auto!important;padding:78px 26px 24px!important;
+ color:#ededee!important;background:#252527!important;scrollbar-width:thin!important;scrollbar-color:#77777d transparent!important;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal)::-webkit-scrollbar,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal)::-webkit-scrollbar{width:8px}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal)::-webkit-scrollbar-thumb,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal)::-webkit-scrollbar-thumb{background:#77777d;border:2px solid transparent;background-clip:padding-box;border-radius:20px}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) > .sales-special-notes-modal,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) > .sales-post-service-modal{max-height:none!important;overflow:visible!important;padding:0 2px 2px 0!important;color:#ededee!important}
+body[data-page="ventas"] #modal:has(.sales-special-notes-modal) #modalClose,
+body[data-page="ventas"] #modal:has(.sales-post-service-modal) #modalClose{top:17px!important;right:18px!important;width:38px!important;height:38px!important;z-index:60!important;background:#ffd60a!important;color:#242424!important;border:1px solid #d8b900!important;border-radius:10px!important;font-size:25px!important}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-hero,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-hero{display:flex;flex-direction:column;gap:8px;padding:18px 19px!important;border:1px solid rgba(255,214,10,.25)!important;border-left:3px solid #ffd60a!important;border-radius:13px!important;background:linear-gradient(145deg,#303034,#26272b)!important}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-hero h3,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-hero h3{color:#f5f5f5!important;letter-spacing:-.02em}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-hero p,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-hero p{color:#bfc0c5!important;line-height:1.55}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-heading-icon,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-heading-icon{display:flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;color:#ffd60a;background:rgba(255,214,10,.1);border:1px solid rgba(255,214,10,.25)}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-heading-icon svg,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-heading-icon svg,
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-mini-icon svg,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-mini-icon svg,
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-button-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-mini-icon,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-mini-icon{display:inline-flex;align-items:center;justify-content:center;color:#ffd60a;flex:0 0 auto}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-info-panel,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-info-panel,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-field-panel{color:#e6e6e8!important;background:#2b2c30!important;border:1px solid #414248!important;border-left:3px solid #d6b600!important}
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) pre{margin-top:10px!important;padding:14px!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;color:#d0d0d4!important;background:#1d1e21!important;border:1px solid #44454b!important;border-radius:9px!important;line-height:1.65}
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) label{color:#e6e6e8!important}
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) #ps-rating-link,
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) #sn-note-input{min-height:46px!important;padding:11px 13px!important;color:#f3f3f4!important;background:#1d1e21!important;border:1px solid #4a4b51!important;border-radius:9px!important;outline:none!important;box-shadow:none!important}
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) #ps-rating-link:focus,
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) #sn-note-input:focus{border-color:#d6b600!important;box-shadow:0 0 0 3px rgba(255,214,10,.12)!important}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-add,
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-primary,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:#252525!important;background:linear-gradient(180deg,#ffe34d,#ffd000)!important;border:1px solid #dfc000!important;border-radius:9px!important;box-shadow:0 3px 10px rgba(255,214,10,.12)!important;font-weight:700!important}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-add:hover,
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-primary:hover,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-secondary,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-secondary{min-height:44px;color:#e3e3e6!important;background:#34353a!important;border:1px solid #505158!important;border-radius:9px!important}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-actions,
+body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-actions{border-top:1px solid #414248!important;gap:10px;padding-top:16px;margin-top:20px}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-special-note-item{color:#ececef;background:#2c2d31;border:1px solid #44454b;border-left:3px solid #d6b600}
+body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-note-remove{color:#ffb4b4;background:#482b2d;border:1px solid #714044}
+body.theme-light[data-page="ventas"] #modal:has(.sales-special-notes-modal) > div,
+body.theme-light[data-page="ventas"] #modal:has(.sales-post-service-modal) > div,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal),
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal){background:#f7f7f8!important;color:#292b30!important}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) > .sales-special-notes-modal,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) > .sales-post-service-modal{color:#292b30!important}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-hero,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-hero{background:linear-gradient(145deg,#fffdf1,#fff)!important;border-color:#e5d98d!important}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-hero h3,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-hero h3{color:#292b30!important}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-hero p,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-hero p{color:#626b76!important}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-info-panel,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-info-panel,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-field-panel{color:#34373d!important;background:#fff!important;border-color:#e0e2e6!important;border-left-color:#c5a500!important}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) pre{color:#4d5560!important;background:#f4f5f6!important;border-color:#dfe1e5!important}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) label{color:#34373d!important}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) #ps-rating-link,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) #sn-note-input{color:#292b30!important;background:#fff!important;border-color:#d5d8de!important}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-special-note-item{color:#292b30;background:#fff;border-color:#e0e2e6;border-left-color:#c5a500}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-note-remove{color:#a62e35;background:#fff0f0;border-color:#efcccc}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-secondary,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-secondary{color:#414750!important;background:#f0f1f3!important;border-color:#d6d9df!important}
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-actions,
+body.theme-light[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-actions{border-top-color:#e0e2e6!important}
+@media(max-width:640px){
+ body[data-page="ventas"] #modal:has(.sales-special-notes-modal) > div,
+ body[data-page="ventas"] #modal:has(.sales-post-service-modal) > div{width:calc(100vw - 18px)!important;max-height:calc(100dvh - 18px)!important}
+ body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal),
+ body[data-page="ventas"] #modalBody:has(.sales-post-service-modal){padding:72px 15px 18px!important}
+ body[data-page="ventas"] #modalBody:has(.sales-special-notes-modal) .sales-modal-actions,
+ body[data-page="ventas"] #modalBody:has(.sales-post-service-modal) .sales-modal-actions{gap:8px}
+}
