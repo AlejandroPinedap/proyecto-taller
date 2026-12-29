@@ -1,0 +1,704 @@
+/* Ventas: ubicación junto al menú */
+body[data-page="ventas"] #appSection #tab-ventas {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1rem;
+}
+
+/* Las ventanas quedan por encima del menú y la barra superior */
+body[data-page="ventas"] #appSection #modal {
+  z-index: 3000;
+}
+
+@media (min-width: 768px) {
+
+  /* El menú queda sobre la barra superior para que el logo se vea completo */
+  body[data-page="ventas"] #appSection #companySidebar {
+    z-index: 1001;
+  }
+
+  body[data-page="ventas"] #appSection #tab-ventas {
+    width: 0;
+    box-sizing: border-box;
+  }
+
+  body[data-page="ventas"] #appHeader,
+  body[data-page="ventas"] #appHeader .home-header-shell {
+    margin: 0 !important;
+  }
+
+  body[data-page="ventas"] #appHeader {
+    padding: 0 !important;
+  }
+}
+
+body[data-page="ventas"] #appSection #tab-ventas>* {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+body[data-page="ventas"] #appSection#appSection:not(.hidden) {
+  box-sizing: border-box;
+}
+
+/* Barra superior: solo los iconos nuevos, en cualquier ancho */
+body[data-page="ventas"] #appHeader#appHeader :is(#notifBell, #notifBellMobile, .js-open-public-catalog, #logoutBtn, #themeToggle, #themeToggleMobile) {
+  font-size: 0 !important;
+}
+
+body[data-page="ventas"] #appHeader#appHeader .home-header-actions .js-open-public-catalog::after {
+  font-size: .95rem !important;
+}
+
+body[data-page="ventas"] #appHeader#appHeader #themeToggleMobile::before {
+  content: "";
+  display: block;
+  width: 19px;
+  height: 19px;
+  margin: auto;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Sin azul en la campana ni en el fondo claro */
+body.theme-light[data-page="ventas"] {
+  background: #eef0f3 !important;
+}
+
+body.theme-light[data-page="ventas"] #appHeader#appHeader :is(#notifBell, #notifBellMobile) {
+  background: #f3f4f6 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Ventanas emergentes por encima del menú */
+body[data-page="ventas"] .fixed.z-50 {
+  z-index: 3000 !important;
+}
+
+/* ===== Fase 2: paneles y botones ===== */
+body[data-page="ventas"] {
+  --v-card: #252527;
+  --v-btn: #2e2e30;
+  --v-line: #38383b;
+  --v-text: #f5f5f5;
+  --v-muted: #a9a9ad;
+}
+
+body.theme-light[data-page="ventas"] {
+  --v-card: #fff;
+  --v-btn: #f3f4f6;
+  --v-line: #e6e8eb;
+  --v-text: #252a32;
+  --v-muted: #68717c;
+}
+
+body.theme-dark[data-page="ventas"],
+body.theme-dark[data-page="ventas"] #appSection#appSection:not(.hidden) {
+  background: #222224 !important;
+}
+
+body[data-page="ventas"] #appSection #tab-ventas :is(div, section)[class*="rounded"] {
+  background: var(--v-card) !important;
+  background-image: none !important;
+  border-color: var(--v-line) !important;
+  box-shadow: none !important;
+  color: var(--v-text);
+}
+
+body[data-page="ventas"] #appSection #tab-ventas :is(h2, h3, h4, th, td, label) {
+  color: var(--v-text) !important;
+}
+
+body[data-page="ventas"] #appSection #tab-ventas :is(th, td) {
+  border-color: var(--v-line) !important;
+}
+
+body[data-page="ventas"] #appSection #tab-ventas thead tr,
+body[data-page="ventas"] #appSection #tab-ventas thead th {
+  background: var(--v-btn) !important;
+}
+
+body[data-page="ventas"] #appSection #tab-ventas select,
+body[data-page="ventas"] #appSection #tab-ventas input {
+  background-color: var(--v-btn) !important;
+  color: var(--v-text) !important;
+  border: 1px solid var(--v-line) !important;
+  border-radius: 10px;
+}
+
+body[data-page="ventas"] #appSection #tab-ventas button {
+  background: var(--v-btn) !important;
+  background-image: none !important;
+  color: var(--v-text) !important;
+  border: 1px solid var(--v-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+body[data-page="ventas"] #appSection #tab-ventas button::before,
+body[data-page="ventas"] #appSection #tab-ventas button::after {
+  display: none;
+}
+
+body[data-page="ventas"] #appSection #tab-ventas button:hover {
+  border-color: #ffd60a !important;
+}
+
+body[data-page="ventas"] #appSection #tab-ventas button:focus-visible {
+  outline: 2px solid #ffd60a;
+  outline-offset: 2px;
+}
+
+body[data-page="ventas"] #appSection #tab-ventas :is(#sales-start, #sales-add-unified, #sales-nav-ventas.active, #sales-nav-ventas[class*="bg-blue-600"], #sales-nav-historial.active, #sales-nav-historial[class*="bg-blue-600"]) {
+  background: #ffd60a !important;
+  border-color: #ffd60a !important;
+  color: #1c1c1e !important;
+}
+
+body[data-page="ventas"] #appSection #tab-ventas #sales-close {
+  background: #d9040c !important;
+  border-color: #d9040c !important;
+  color: #fff !important;
+}
+
+/* ===== Fase 2: paneles, botones y tablas ===== */
+body[data-page="ventas"] {
+  --v-card: #252527;
+  --v-soft: #2e2e30;
+  --v-line: #38383b;
+  --v-text: #f5f5f5;
+  --v-muted: #a9a9ad;
+}
+
+body.theme-light[data-page="ventas"] {
+  --v-card: #fff;
+  --v-soft: #f3f4f6;
+  --v-line: #e6e8eb;
+  --v-text: #252a32;
+  --v-muted: #68717c;
+  background: #eef0f3 !important;
+}
+
+body.theme-dark[data-page="ventas"] {
+  background: #222224 !important;
+}
+
+body[data-page="ventas"] #appSection#appSection:not(.hidden) {
+  box-sizing: border-box;
+  background: transparent !important;
+}
+
+/* Paneles planos */
+body[data-page="ventas"] #tab-ventas :is(div, section)[class*="rounded"][class*="border"],
+body[data-page="ventas"] #tab-ventas :is(div, section)[class*="rounded"][class*="shadow"] {
+  background: var(--v-card) !important;
+  background-image: none !important;
+  border-color: var(--v-line) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: var(--v-text);
+}
+
+body[data-page="ventas"] #tab-ventas :is(h2, h3, h4) {
+  color: var(--v-text) !important;
+}
+
+body[data-page="ventas"] #tab-ventas :is(table, thead, tbody, tr, th, td) {
+  background: transparent !important;
+  border-color: var(--v-line) !important;
+  color: var(--v-text) !important;
+}
+
+body[data-page="ventas"] #tab-ventas th {
+  color: var(--v-muted) !important;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+body[data-page="ventas"] #tab-ventas :is(input, select, textarea) {
+  background: var(--v-soft) !important;
+  color: var(--v-text) !important;
+  border: 1px solid var(--v-line) !important;
+  border-radius: 10px !important;
+}
+
+/* Botones: grises; amarillo lo principal; rojo cerrar */
+body[data-page="ventas"] #tab-ventas button {
+  background: var(--v-soft) !important;
+  background-image: none !important;
+  color: var(--v-text) !important;
+  border: 1px solid var(--v-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+}
+
+body[data-page="ventas"] #tab-ventas button:hover {
+  border-color: #ffd60a !important;
+}
+
+body[data-page="ventas"] #tab-ventas button:focus-visible {
+  outline: 2px solid #ffd60a;
+  outline-offset: 2px;
+}
+
+body[data-page="ventas"] #tab-ventas button:is(#sales-start, #sales-add-unified, #sales-nav-ventas.active, #sales-nav-historial.active) {
+  background: #ffd60a !important;
+  border-color: #ffd60a !important;
+  color: #1c1c1e !important;
+}
+
+body[data-page="ventas"] #tab-ventas button#sales-close {
+  background: #d9040c !important;
+  border-color: #d9040c !important;
+  color: #fff !important;
+}
+
+/* IVA y Tarjeta activados: se mantienen en verde */
+body[data-page="ventas"] #tab-ventas button:is(#sales-iva-toggle, #sales-card-toggle).from-green-600 {
+  background: #15803d !important;
+  border-color: #22c55e !important;
+  color: #fff !important;
+}
+
+/* ===== Distribución: venta a la izquierda, acciones a la derecha ===== */
+@media (min-width: 1100px) {
+  body[data-page="ventas"] #tab-ventas>div {
+    max-width: none !important;
+    padding: .8rem !important;
+  }
+
+  body[data-page="ventas"] #sales-view-ventas:not(.hidden) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    grid-template-areas: "abiertas abiertas" "venta acciones";
+    gap: .8rem;
+    align-items: start;
+  }
+
+  body[data-page="ventas"] #sales-view-ventas>* {
+    margin: 0 !important;
+  }
+
+  body[data-page="ventas"] #sales-capsules-bar {
+    grid-area: abiertas;
+  }
+
+  body[data-page="ventas"] #sales-actions-bar {
+    grid-area: acciones;
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  body[data-page="ventas"] #sales-actions-bar>div {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+  }
+
+  body[data-page="ventas"] #sales-actions-bar button {
+    width: 100%;
+    min-height: 40px;
+    white-space: normal;
+  }
+
+  body[data-page="ventas"] #sales-actions-bar #sales-close {
+    order: 9;
+    margin-top: .6rem;
+  }
+
+  body[data-page="ventas"] #sales-view-ventas>div.grid {
+    grid-area: venta;
+    display: flex !important;
+    flex-direction: column;
+    gap: .8rem;
+  }
+
+  body[data-page="ventas"] #sales-view-ventas>div.grid>div:last-child {
+    order: -1;
+  }
+
+  body[data-page="ventas"] #sales-view-ventas>div.grid>div:first-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+    align-items: start;
+  }
+
+  body[data-page="ventas"] #sales-view-ventas>div.grid>div:first-child>* {
+    margin: 0 !important;
+  }
+
+  /* Total siempre a la vista */
+  body[data-page="ventas"] #tab-ventas tfoot td {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background: var(--v-soft) !important;
+  }
+}
+
+/* Acciones compactas para que todas queden a la vista */
+@media (min-width: 1100px) {
+  body[data-page="ventas"] #sales-actions-bar#sales-actions-bar {
+    padding: .5rem !important;
+    max-height: calc(100dvh / .85 - 6rem);
+    overflow-y: auto;
+  }
+
+  body[data-page="ventas"] #sales-actions-bar#sales-actions-bar>div {
+    gap: .35rem !important;
+    padding: 0 !important;
+  }
+
+  body[data-page="ventas"] #sales-actions-bar#sales-actions-bar button {
+    min-height: 34px;
+    padding: .35rem .5rem !important;
+    font-size: .82rem;
+  }
+
+  body[data-page="ventas"] #sales-actions-bar#sales-actions-bar #sales-close {
+    margin-top: .3rem;
+    flex: none;
+  }
+}
+
+/* ===== Organización con panel de resumen ===== */
+body[data-page="ventas"] #sales-view-ventas.vx #sales-actions-bar {
+  display: none !important;
+}
+
+body[data-page="ventas"] #vx-resumen {
+  background: var(--v-card);
+  border-radius: 14px;
+  padding: 1rem;
+  color: var(--v-text);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+body[data-page="ventas"] #vx-resumen .vx-label {
+  margin: .3rem 0 0;
+  color: var(--v-muted);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+body[data-page="ventas"] #vx-total {
+  margin: 0;
+  padding-bottom: .6rem;
+  border-bottom: 3px solid #ffd60a;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+body[data-page="ventas"] #vx-finanzas>div {
+  padding: .6rem !important;
+  font-size: .82rem;
+}
+
+body[data-page="ventas"] #vx-finanzas>div:empty {
+  display: none;
+}
+
+body[data-page="ventas"] #vx-resumen .vx-par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .4rem;
+}
+
+body[data-page="ventas"] :is(#vx-fin, #vx-mas) {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+body[data-page="ventas"] #vx-resumen summary {
+  cursor: pointer;
+  color: var(--v-muted);
+  font-size: .85rem;
+  padding: .3rem 0;
+}
+
+body[data-page="ventas"] #vx-mas {
+  padding-top: .4rem;
+}
+
+body[data-page="ventas"] #tab-ventas #vx-resumen button {
+  width: 100%;
+  min-height: 36px;
+  padding: .35rem .5rem;
+  font-size: .82rem;
+  font-weight: 650;
+  white-space: normal;
+}
+
+body[data-page="ventas"] #tab-ventas #vx-resumen button#sales-close {
+  min-height: 42px;
+  font-size: .9rem;
+}
+
+body[data-page="ventas"] #vx-items-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+  margin-bottom: .6rem;
+}
+
+body[data-page="ventas"] #vx-items-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+body[data-page="ventas"] #tab-ventas #vx-items-head button {
+  padding: .45rem 1.1rem;
+}
+
+/* La tarjeta de ítems ya no repite el resumen de arriba */
+body[data-page="ventas"] #sales-view-ventas.vx div:has(> .grid > .lg\:col-span-2):not(#vx-resumen) {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  body[data-page="ventas"] #sales-view-ventas.vx:not(.hidden) {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+  }
+
+  body[data-page="ventas"] #vx-resumen {
+    grid-area: acciones;
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100dvh / .85 - 6.5rem);
+    overflow-y: auto;
+  }
+
+  body[data-page="ventas"] #tab-ventas tfoot td {
+    position: static;
+  }
+}
+
+/* Resumen del panel: una fila por dato, sin montarse */
+body[data-page="ventas"] #vx-finanzas #sales-finance-summary .flex.justify-between {
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+body[data-page="ventas"] #vx-finanzas #sales-finance-summary .flex-1 {
+  flex: 1 1 100%;
+}
+
+body[data-page="ventas"] #vx-finanzas #sales-finance-summary .grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 2px !important;
+}
+
+body[data-page="ventas"] #vx-finanzas #sales-finance-summary .grid>div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .3rem 0 !important;
+  border-width: 0 0 1px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+body[data-page="ventas"] #vx-finanzas #sales-finance-summary .text-right {
+  flex: 1 1 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  text-align: left;
+}
+
+body[data-page="ventas"] #vx-finanzas #sales-finance-summary .text-right * {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+body[data-page="ventas"] #vx-finanzas #sales-finance-summary .text-right :first-child {
+  font-size: .8rem;
+}
+
+/* ===== Barra superior de la venta, minimalista ===== */
+body[data-page="ventas"] #tab-ventas>div {
+  padding-top: .5rem !important;
+}
+
+body[data-page="ventas"] #tab-ventas>div>div:first-child:not(.sales-view) {
+  background: transparent !important;
+  border: 0 !important;
+  margin-bottom: .4rem !important;
+}
+
+body[data-page="ventas"] #tab-ventas>div>div:first-child:not(.sales-view)>div {
+  padding: 0 !important;
+}
+
+body[data-page="ventas"] #tab-ventas #sales-capsules-bar#sales-capsules-bar {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+body[data-page="ventas"] #sales-capsules-bar>div {
+  align-items: center !important;
+}
+
+body[data-page="ventas"] #tab-ventas #sales-capsules .sale-capsule {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: .6rem;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 0 .4rem 0 .8rem !important;
+  background: var(--v-card) !important;
+  border: 1px solid var(--v-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: var(--v-text);
+  cursor: pointer;
+}
+
+body[data-page="ventas"] #tab-ventas #sales-capsules .sale-capsule.active {
+  border-color: #ffd60a !important;
+  box-shadow: inset 0 -3px 0 #ffd60a !important;
+}
+
+body[data-page="ventas"] #sales-capsules .sale-capsule::before,
+body[data-page="ventas"] #sales-capsules .sale-capsule::after {
+  display: none !important;
+}
+
+body[data-page="ventas"] #sales-capsules .sc-top {
+  display: contents;
+}
+
+body[data-page="ventas"] #sales-capsules :is(.sc-plate, .sc-veh, .sc-tech, .sc-total) {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  font-size: .82rem !important;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--v-muted) !important;
+}
+
+body[data-page="ventas"] #sales-capsules .sc-plate {
+  font-weight: 800;
+  color: var(--v-text) !important;
+}
+
+body[data-page="ventas"] #sales-capsules .sc-veh {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-page="ventas"] #sales-capsules .sc-total {
+  font-weight: 800;
+  color: var(--v-text) !important;
+}
+
+body[data-page="ventas"] #tab-ventas #sales-capsules .sc-close {
+  position: static !important;
+  order: 9;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--v-muted) !important;
+}
+
+body[data-page="ventas"] #tab-ventas #sales-capsules .sc-close:hover {
+  color: #ef3b41 !important;
+}
+
+body[data-page="ventas"] #sales-capsules .sale-capsule>*,
+body[data-page="ventas"] #sales-capsules .sc-top>* {
+  position: static !important;
+  align-self: center !important;
+  top: auto;
+  transform: none !important;
+}
+
+/* ===== Menos carga visual ===== */
+body[data-page="ventas"] .vx-fold>summary {
+  cursor: pointer;
+  color: var(--v-muted);
+  font-size: .85rem;
+  font-weight: 650;
+  padding: .45rem .2rem;
+}
+
+body[data-page="ventas"] .vx-fold>summary:hover {
+  color: var(--v-text);
+}
+
+body[data-page="ventas"] #sales-view-ventas.vx>div.grid>div:first-child {
+  align-items: start;
+}
+
+body[data-page="ventas"] #vx-resumen#vx-resumen {
+  max-height: none;
+  overflow: visible;
+  position: static;
+  gap: .4rem;
+}
+
+/* El total ya está grande en el panel */
+@media (min-width: 1100px) {
+  body[data-page="ventas"] #sales-view-ventas.vx tfoot tr:last-child {
+    display: none;
+  }
+}
+
+/* Acciones de cada ítem en una sola línea y discretas */
+body[data-page="ventas"] #sales-body td:last-child>div {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .25rem;
+}
+
+body[data-page="ventas"] #tab-ventas #sales-body td:last-child button {
+  width: auto !important;
+  min-height: 28px;
+  margin: 0;
+  padding: .2rem .5rem !important;
+  font-size: .72rem;
+  background: transparent !important;
+}
+
+body[data-page="ventas"] #sales-body td {
+  padding-top: .5rem !important;
+  padding-bottom: .5rem !important;
+}
+
+/* Zona de datos del cliente más baja */
+body[data-page="ventas"] #tab-ventas #sv-customer-mini {
+  padding: .6rem .9rem !important;
+}
