@@ -1009,6 +1009,16 @@ body:is([data-page="home"], [data-page="notas"]) .company-shortcut {
     align-items: center;
   }
 
+  body:is([data-page="home"], [data-page="notas"]) #appSection.sidebar-expanded #companySidebar .nav-tab {
+    padding-right: 2.25rem !important;
+  }
+
+  body:is([data-page="home"], [data-page="notas"]) #appSection.sidebar-expanded #companySidebar .nav-tab .sidebar-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
   body:is([data-page="home"], [data-page="notas"]) #appSection.sidebar-expanded #companySidebar .nav-tab:not(.active)::after {
     content: "";
     position: absolute;
