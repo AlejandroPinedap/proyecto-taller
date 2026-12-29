@@ -14384,17 +14384,17 @@ function showSpecialReport(reportData, fechaDesde, fechaHasta) {
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="rounded-xl border border-emerald-500/40 bg-gradient-to-br from-emerald-900/35 to-slate-900/40 theme-light:from-emerald-50 theme-light:to-white p-6 shadow-lg">
+      <div class="sales-report-kpi-card rounded-xl border p-6 shadow-lg">
         <div class="text-sm text-emerald-200 dark:text-emerald-200 theme-light:text-emerald-700 font-semibold mb-2">Movimiento de la empresa (período)</div>
         <div class="sales-report-primary-value text-5xl md:text-6xl font-extrabold leading-none tracking-tight">${money(movimientoPeriodo)}</div>
         <div class="text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mt-3">Entradas reales + salidas totales del período</div>
       </div>
-      <div class="rounded-xl border ${netoPeriodo >= 0 ? 'border-lime-500/40 bg-gradient-to-br from-lime-900/30 to-slate-900/40 theme-light:from-lime-50 theme-light:to-white' : 'border-rose-500/40 bg-gradient-to-br from-rose-900/30 to-slate-900/40 theme-light:from-rose-50 theme-light:to-white'} p-6 shadow-lg">
+      <div class="sales-report-kpi-card rounded-xl border p-6 shadow-lg">
         <div class="text-sm ${netoPeriodo >= 0 ? 'text-lime-200 dark:text-lime-200 theme-light:text-lime-700' : 'text-rose-200 dark:text-rose-200 theme-light:text-rose-700'} font-semibold mb-2">Neto del período</div>
         <div class="sales-report-primary-value text-5xl md:text-6xl font-extrabold leading-none tracking-tight">${money(netoPeriodo)}</div>
         <div class="text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mt-3">Entradas reales - salidas reales (operativas + inversión)</div>
       </div>
-      <div class="rounded-xl border border-cyan-500/40 bg-gradient-to-br from-cyan-900/30 to-slate-900/40 theme-light:from-cyan-50 theme-light:to-white p-6 shadow-lg">
+      <div class="sales-report-kpi-card rounded-xl border p-6 shadow-lg">
         <div class="text-sm text-cyan-200 dark:text-cyan-200 theme-light:text-cyan-700 font-semibold mb-2">Valor actual en caja (al momento)</div>
         <div class="sales-report-primary-value text-5xl md:text-6xl font-extrabold leading-none tracking-tight">${money(cajaActual.total || 0)}</div>
         <div class="text-xs text-slate-300 dark:text-slate-300 theme-light:text-slate-600 mt-3">Suma de saldos actuales de todas las cuentas</div>
@@ -14456,7 +14456,7 @@ function showSpecialReport(reportData, fechaDesde, fechaHasta) {
       </div>
     </div>
     <div class="bg-slate-800/50 dark:bg-slate-800/50 theme-light:bg-sky-50/90 rounded-xl shadow-lg border border-slate-700/50 dark:border-slate-700/50 theme-light:border-slate-300/50 p-6">
-      <h3 class="text-xl font-bold text-white dark:text-white theme-light:text-slate-900 mb-4"><svg class="sales-report-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM7 10h.01M17 14h.01M12 9a3 3 0 100 6 3 3 0 000-6z"></path></svg><span>Caja actual por cuenta</span></h3>
+      <h3 class="sales-report-section-title text-xl font-bold mb-4"><svg class="sales-report-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM7 10h.01M17 14h.01M12 9a3 3 0 100 6 3 3 0 000-6z"></path></svg><span>Caja actual por cuenta</span></h3>
       <div class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar">
         ${(Array.isArray(cajaActual.cuentas) ? cajaActual.cuentas : []).map(c => `
           <div class="flex justify-between p-2 rounded-lg bg-slate-700/25 dark:bg-slate-700/25 theme-light:bg-white">
