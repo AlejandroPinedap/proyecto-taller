@@ -3626,3 +3626,17 @@ body.theme-light[data-page="ventas"] .sales-main-btn .sales-inline-icon {
   color: #ffffff !important;
   stroke: #ffffff !important;
 }
+
+
+/* Modo claro: iconos oscuros en los botones de acciones que usan fondos claros. */
+body.theme-light[data-page="ventas"] #sales-start-qr .sales-inline-icon,
+body.theme-light[data-page="ventas"] #sv-edit-cv .sales-inline-icon,
+body.theme-light[data-page="ventas"] #sales-iva-toggle .sales-inline-icon,
+body.theme-light[data-page="ventas"] #sales-card-toggle .sales-inline-icon,
+body.theme-light[data-page="ventas"] #sales-print .sales-inline-icon,
+body.theme-light[data-page="ventas"] #sales-maintenance-services .sales-inline-icon,
+body.theme-light[data-page="ventas"] #sales-special-notes .sales-inline-icon,
+body.theme-light[data-page="ventas"] #sales-configure-post-service .sales-inline-icon {
+  color: #292b30 !important;
+  stroke: #292b30 !important;
+}
