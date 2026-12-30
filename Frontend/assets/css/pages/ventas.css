@@ -3973,3 +3973,198 @@ body[data-page="ventas"] .stock-allocation-stepper input::-webkit-inner-spin-but
     margin-inline: auto !important;
   }
 }
+
+/* Acabado corporativo para Cerrar venta y Editar cierre. */
+body[data-page="ventas"] #modal:has(#cv-payments-block) > div,
+body[data-page="ventas"] #modal:has(#ecv-payments-block) > div {
+  width: min(1040px, calc(100vw - 36px)) !important;
+  max-height: 92dvh !important;
+  overflow: hidden !important;
+  background: #252527 !important;
+  border: 1px solid #414145 !important;
+  border-top: 3px solid #facc15 !important;
+  border-radius: 18px !important;
+}
+body[data-page="ventas"] #modalBody:has(#cv-payments-block),
+body[data-page="ventas"] #modalBody:has(#ecv-payments-block) {
+  max-height: 92dvh !important;
+  overflow-y: auto !important;
+  padding: 76px 26px 26px !important;
+  background: #252527 !important;
+  color: #f4f4f5 !important;
+  scrollbar-width: thin;
+  scrollbar-color: #73737a transparent;
+}
+body[data-page="ventas"] #modalBody:has(#cv-payments-block) > div > div:first-child,
+body[data-page="ventas"] #modalBody:has(#ecv-payments-block) > div > div:first-child {
+  background: linear-gradient(135deg,#343438,#29292d) !important;
+  border: 1px solid #4a4a50 !important;
+  border-left: 3px solid #facc15 !important;
+  border-radius: 13px !important;
+}
+body[data-page="ventas"] #cv-payments-block,
+body[data-page="ventas"] #ecv-payments-block,
+body[data-page="ventas"] #cv-labor-commissions-block,
+body[data-page="ventas"] #ecv-labor-commissions-block,
+body[data-page="ventas"] #cv-investment-block {
+  background: #2d2d31 !important;
+  border: 1px solid #45454b !important;
+  border-left: 3px solid #d4a900 !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+}
+body[data-page="ventas"] #cv-payments-block *,
+body[data-page="ventas"] #ecv-payments-block *,
+body[data-page="ventas"] #cv-labor-commissions-block *,
+body[data-page="ventas"] #ecv-labor-commissions-block *,
+body[data-page="ventas"] #cv-investment-block * {
+  --tw-ring-color: #eab308;
+}
+body[data-page="ventas"] #modalBody:has(#cv-payments-block) input:not([type="checkbox"]),
+body[data-page="ventas"] #modalBody:has(#cv-payments-block) select,
+body[data-page="ventas"] #modalBody:has(#ecv-payments-block) input:not([type="checkbox"]),
+body[data-page="ventas"] #modalBody:has(#ecv-payments-block) select {
+  border-color: #505057 !important;
+  background-color: #222225 !important;
+  color: #f4f4f5 !important;
+  border-radius: 9px !important;
+}
+body[data-page="ventas"] #modalBody:has(#cv-payments-block) input:focus,
+body[data-page="ventas"] #modalBody:has(#cv-payments-block) select:focus,
+body[data-page="ventas"] #modalBody:has(#ecv-payments-block) input:focus,
+body[data-page="ventas"] #modalBody:has(#ecv-payments-block) select:focus {
+  border-color: #eab308 !important;
+  box-shadow: 0 0 0 2px rgba(234,179,8,.16) !important;
+}
+body[data-page="ventas"] #cv-add-commission,
+body[data-page="ventas"] #ecv-add-commission,
+body[data-page="ventas"] #cv-add-investment-from-list,
+body[data-page="ventas"] #cv-confirm,
+body[data-page="ventas"] #ecv-confirm {
+  background: linear-gradient(180deg,#ffe34d,#facc15) !important;
+  color: #252525 !important;
+  border: 1px solid #eab308 !important;
+  box-shadow: 0 4px 12px rgba(250,204,21,.12) !important;
+}
+body[data-page="ventas"] #cv-add-payment,
+body[data-page="ventas"] #ecv-add-payment,
+body[data-page="ventas"] #cv-close-investment-menu,
+body[data-page="ventas"] #ecv-cancel {
+  background: #39393e !important;
+  color: #ededf0 !important;
+  border: 1px solid #55555c !important;
+}
+body[data-page="ventas"] #modal:has(#cv-payments-block) #modalClose,
+body[data-page="ventas"] #modal:has(#ecv-payments-block) #modalClose {
+  background: #facc15 !important;
+  color: #242424 !important;
+  border: 1px solid #eab308 !important;
+}
+body.theme-light[data-page="ventas"] #modal:has(#cv-payments-block) > div,
+body.theme-light[data-page="ventas"] #modal:has(#ecv-payments-block) > div,
+body.theme-light[data-page="ventas"] #modalBody:has(#cv-payments-block),
+body.theme-light[data-page="ventas"] #modalBody:has(#ecv-payments-block) {
+  background: #f7f7f8 !important;
+  color: #292b30 !important;
+  border-color: #dedee2 !important;
+}
+body.theme-light[data-page="ventas"] #cv-payments-block,
+body.theme-light[data-page="ventas"] #ecv-payments-block,
+body.theme-light[data-page="ventas"] #cv-labor-commissions-block,
+body.theme-light[data-page="ventas"] #ecv-labor-commissions-block,
+body.theme-light[data-page="ventas"] #cv-investment-block {
+  background: #fff !important;
+  border-color: #e0e2e6 !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#cv-payments-block) input:not([type="checkbox"]),
+body.theme-light[data-page="ventas"] #modalBody:has(#cv-payments-block) select,
+body.theme-light[data-page="ventas"] #modalBody:has(#ecv-payments-block) input:not([type="checkbox"]),
+body.theme-light[data-page="ventas"] #modalBody:has(#ecv-payments-block) select {
+  background: #fff !important;
+  color: #292b30 !important;
+  border-color: #d6d9df !important;
+}
+body.theme-light[data-page="ventas"] #cv-add-payment,
+body.theme-light[data-page="ventas"] #ecv-add-payment,
+body.theme-light[data-page="ventas"] #cv-close-investment-menu,
+body.theme-light[data-page="ventas"] #ecv-cancel {
+  background: #f0f1f3 !important;
+  color: #414750 !important;
+  border-color: #d6d9df !important;
+}
+body.theme-light[data-page="ventas"] #modal:has(#cv-payments-block) #modalClose,
+body.theme-light[data-page="ventas"] #modal:has(#ecv-payments-block) #modalClose {
+  background: #facc15 !important;
+  color: #242424 !important;
+}
+
+/* Acabado corporativo del modal Confirmar precio. */
+body[data-page="ventas"] #modal:has(#pc-price) > div {
+  width: min(760px,calc(100vw - 32px)) !important;
+  background: #252527 !important;
+  border: 1px solid #414145 !important;
+  border-top: 3px solid #facc15 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+}
+body[data-page="ventas"] #modalBody:has(#pc-price) {
+  max-height: 88dvh !important;
+  overflow-y: auto !important;
+  padding: 76px 26px 24px !important;
+  background: #252527 !important;
+  color: #f4f4f5 !important;
+}
+body[data-page="ventas"] #modalBody:has(#pc-price) > div > div:first-child {
+  background: linear-gradient(135deg,#343438,#29292d) !important;
+  border: 1px solid #4a4a50 !important;
+  border-left: 3px solid #facc15 !important;
+}
+body[data-page="ventas"] #modalBody:has(#pc-price) input#pc-price {
+  background: #202023 !important;
+  color: #fff !important;
+  border: 1px solid #55555b !important;
+  border-radius: 10px !important;
+}
+body[data-page="ventas"] #modalBody:has(#pc-price) #pc-confirm {
+  background: linear-gradient(180deg,#ffe34d,#facc15) !important;
+  color: #242424 !important;
+  border: 1px solid #eab308 !important;
+}
+body[data-page="ventas"] #modalBody:has(#pc-price) #pc-cancel {
+  background: #39393e !important;
+  color: #ededf0 !important;
+  border: 1px solid #55555c !important;
+}
+body.theme-light[data-page="ventas"] #modal:has(#pc-price) > div,
+body.theme-light[data-page="ventas"] #modalBody:has(#pc-price) {
+  background: #f7f7f8 !important;
+  color: #292b30 !important;
+  border-color: #dedee2 !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#pc-price) input#pc-price {
+  background: #fff !important;
+  color: #292b30 !important;
+  border-color: #d6d9df !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#pc-price) #pc-cancel {
+  background: #f0f1f3 !important;
+  color: #414750 !important;
+  border-color: #d6d9df !important;
+}
+body[data-page="ventas"] #modal:has(#pc-price) #modalClose {
+  background: #facc15 !important;
+  color: #242424 !important;
+  border-color: #eab308 !important;
+}
+@media (max-width: 640px) {
+  body[data-page="ventas"] #modalBody:has(#cv-payments-block),
+  body[data-page="ventas"] #modalBody:has(#ecv-payments-block),
+  body[data-page="ventas"] #modalBody:has(#pc-price) {
+    padding: 70px 14px 18px !important;
+  }
+  body[data-page="ventas"] #cv-labor-commissions-block > div:first-child,
+  body[data-page="ventas"] #ecv-labor-commissions-block > div:first-child {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+}
