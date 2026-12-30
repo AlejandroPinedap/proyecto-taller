@@ -4168,3 +4168,120 @@ body[data-page="ventas"] #modal:has(#pc-price) #modalClose {
     flex-direction: column !important;
   }
 }
+
+/* Lector QR y captura de placa: paleta corporativa. */
+body[data-page="ventas"] #modal:has(#qr-video) > div {
+  width: min(820px,calc(100vw - 32px)) !important;
+  max-height: 92dvh !important;
+  overflow: hidden !important;
+  background: #252527 !important;
+  border: 1px solid #414145 !important;
+  border-top: 3px solid #facc15 !important;
+  border-radius: 18px !important;
+}
+body[data-page="ventas"] #modalBody:has(#qr-video) {
+  max-height: 92dvh !important;
+  overflow-y: auto !important;
+  padding: 76px 24px 24px !important;
+  background: #252527 !important;
+  color: #f4f4f5 !important;
+}
+body[data-page="ventas"] #modalBody:has(#qr-video) > div {
+  background: #252527 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+body[data-page="ventas"] #modalBody:has(#qr-video) > div > div:first-child {
+  background: linear-gradient(135deg,#343438,#29292d) !important;
+  border: 1px solid #4a4a50 !important;
+  border-left: 3px solid #facc15 !important;
+  border-radius: 13px !important;
+}
+body[data-page="ventas"] #qr-cam,
+body[data-page="ventas"] #qr-manual {
+  background: #202023 !important;
+  color: #f4f4f5 !important;
+  border: 1px solid #505057 !important;
+  border-radius: 9px !important;
+}
+body[data-page="ventas"] #qr-cam:focus,
+body[data-page="ventas"] #qr-manual:focus {
+  border-color: #eab308 !important;
+  box-shadow: 0 0 0 2px rgba(234,179,8,.16) !important;
+}
+body[data-page="ventas"] #qr-video + canvas,
+body[data-page="ventas"] #qr-video {
+  background: #111113;
+}
+body[data-page="ventas"] .qr-hud {
+  border-color: #facc15 !important;
+  box-shadow: 0 0 0 999px rgba(0,0,0,.12);
+}
+body[data-page="ventas"] #qr-single-mode,
+body[data-page="ventas"] #qr-multi-mode,
+body[data-page="ventas"] #qr-cancel-plate {
+  background: #39393e !important;
+  color: #ededf0 !important;
+  border: 1px solid #55555c !important;
+}
+body[data-page="ventas"] #qr-finish-multi,
+body[data-page="ventas"] #qr-capture-plate,
+body[data-page="ventas"] #qr-confirm-plate,
+body[data-page="ventas"] #qr-add-manual {
+  background: linear-gradient(180deg,#ffe34d,#facc15) !important;
+  color: #242424 !important;
+  border: 1px solid #eab308 !important;
+}
+body[data-page="ventas"] #qr-plate-confirm {
+  background: #2d2d31 !important;
+  border: 1px solid #555057 !important;
+  border-left: 3px solid #facc15 !important;
+}
+body[data-page="ventas"] #qr-detected-plate {
+  color: #facc15 !important;
+}
+body[data-page="ventas"] #qr-history {
+  color: #c9c9ce !important;
+}
+body[data-page="ventas"] #modal:has(#qr-video) #modalClose {
+  background: #facc15 !important;
+  color: #242424 !important;
+  border-color: #eab308 !important;
+}
+body.theme-light[data-page="ventas"] #modal:has(#qr-video) > div,
+body.theme-light[data-page="ventas"] #modalBody:has(#qr-video) {
+  background: #f7f7f8 !important;
+  color: #292b30 !important;
+  border-color: #dedee2 !important;
+}
+body.theme-light[data-page="ventas"] #modalBody:has(#qr-video) > div {
+  background: #f7f7f8 !important;
+}
+body.theme-light[data-page="ventas"] #qr-cam,
+body.theme-light[data-page="ventas"] #qr-manual {
+  background: #fff !important;
+  color: #292b30 !important;
+  border-color: #d6d9df !important;
+}
+body.theme-light[data-page="ventas"] #qr-single-mode,
+body.theme-light[data-page="ventas"] #qr-multi-mode,
+body.theme-light[data-page="ventas"] #qr-cancel-plate {
+  background: #f0f1f3 !important;
+  color: #414750 !important;
+  border-color: #d6d9df !important;
+}
+body.theme-light[data-page="ventas"] #qr-plate-confirm {
+  background: #fff !important;
+  border-color: #e0e2e6 !important;
+}
+body.theme-light[data-page="ventas"] #qr-detected-plate {
+  color: #946b00 !important;
+}
+@media (max-width: 600px) {
+  body[data-page="ventas"] #modalBody:has(#qr-video) {
+    padding: 70px 14px 18px !important;
+  }
+  body[data-page="ventas"] #qr-manual {
+    min-width: 0;
+  }
+}
