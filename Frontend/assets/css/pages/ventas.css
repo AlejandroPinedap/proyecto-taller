@@ -3640,3 +3640,16 @@ body.theme-light[data-page="ventas"] #sales-configure-post-service .sales-inline
   color: #292b30 !important;
   stroke: #292b30 !important;
 }
+
+
+/* Historial: contraste de iconos en modo claro. */
+body.theme-light[data-page="ventas"] #historial-filtrar .sales-inline-icon,
+body.theme-light[data-page="ventas"] #historial-exportar-reporte .sales-inline-icon,
+body.theme-light[data-page="ventas"] #historial-reporte-tecnicos .sales-inline-icon,
+body.theme-light[data-page="ventas"] .historial-sale-card .historial-action-icon,
+body.theme-light[data-page="ventas"] .historial-sale-card .sales-inline-icon,
+body.theme-light[data-page="ventas"] .historial-technician-edit-icon {
+  color: #292b30 !important;
+  stroke: #292b30 !important;
+  opacity: 1 !important;
+}
