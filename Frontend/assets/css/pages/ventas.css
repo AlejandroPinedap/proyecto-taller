@@ -3913,3 +3913,63 @@ body.theme-light[data-page="ventas"] #stock-source-cancel {
     flex: 1;
   }
 }
+
+/* Alineación precisa del control de cantidad en selector de compras. */
+body[data-page="ventas"] .stock-allocation-row {
+  align-items: center !important;
+}
+body[data-page="ventas"] .stock-allocation-stepper {
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: 34px 42px 34px !important;
+  align-items: center !important;
+  justify-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-width: 126px !important;
+  height: 48px !important;
+  padding: 6px !important;
+  margin: 0 !important;
+}
+body[data-page="ventas"] .stock-allocation-stepper button {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+}
+body[data-page="ventas"] .stock-allocation-stepper input {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 42px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 32px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+body[data-page="ventas"] .stock-allocation-stepper input::-webkit-outer-spin-button,
+body[data-page="ventas"] .stock-allocation-stepper input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+@media (max-width: 600px) {
+  body[data-page="ventas"] .stock-allocation-row {
+    align-items: center !important;
+  }
+  body[data-page="ventas"] .stock-allocation-stepper {
+    align-self: center !important;
+    margin-inline: auto !important;
+  }
+}
